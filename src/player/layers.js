@@ -169,6 +169,9 @@ void main(){
     vec3 front=texture2D(twill,map).rgb;
     vec3 back=texture2D(twill,map+vec2(.5,0.)).rgb;
     dye=mix(back,front,ss(-23.,18.,z))*(.92+.31*shade);
+    // Nightloom: the suit's trousers read charcoal with a deep-indigo cast,
+    // not blue denim. Keep the painted marks; pull their hue to the suit.
+    dye=mix(dye,luma(dye)*vec3(.9,.86,1.14),.68)*.92;
     float aa=clamp(.45*fwidth(z),.07,4.);
     float seam=z+9.+8.*ss(831.,471.,rest.y)+3.4*sin(.017*rest.y);
     float outer=ss(10.,26.,mark.x);
@@ -372,7 +375,7 @@ void main(){
     float strand=ss(.20,.40,edge+.08*tooth+.087*outside);
     float scrape=ss(.105,.41,dot(N,vec3(-.81,.13,.57))+.09*tooth);
     float denimLight=(.36+signal*.55)*hem*(.43+.55*max(thigh,calf))*ao;
-    vec3 dyeLight=mix(vec3(.124,.235,.586),vec3(.104,.32,.62),night);
+    vec3 dyeLight=mix(vec3(.17,.155,.27),vec3(.15,.15,.29),night);
     float chalk=ss(.05,.47,sin(bias*.94+.04*mark.x)+.34*tooth);
     c+=dyeLight*denimLight*(.28+.52*strand)*(.32+.39*scrape+.27*outside)*
        (.82+.18*chalk)*(1.-.72*lamp);

@@ -8,8 +8,8 @@ import { framed, fullGame } from './src/card.js'
 // HTML and need absolute URLs, so the page head is written for one address:
 // change `origin` in a fork.
 const site={
-  // Set NIGHTLOOM_ORIGIN at build time to the deployed address (e.g. on Vercel).
-  origin:(process.env.NIGHTLOOM_ORIGIN||(process.env.VERCEL_PROJECT_PRODUCTION_URL?'https://'+process.env.VERCEL_PROJECT_PRODUCTION_URL:'https://nightloom.vercel.app')).replace(/\/$/,''),
+  // The deployed address. Set NIGHTLOOM_ORIGIN at build time to override it.
+  origin:(process.env.NIGHTLOOM_ORIGIN||'https://nightloom-three.vercel.app').replace(/\/$/,''),
   title:'NIGHTLOOM',
   description:'Spin amber silk between towers through a painted city at night. Free in your browser: explore, or race the clock.',
   image:'share/card.jpg',

@@ -24,7 +24,11 @@ export const spoken = n => n.toLocaleString('en')+' playing now, open leaderboar
 
 // The count, or null when it cannot be had: no database, an error, a slow
 // answer or no network.
-export async function ask(get = globalThis.fetch) {
+// Nightloom has no live-count server: without a play origin named at build
+// time it answers "no count" and never touches the network.
+const LIVE = typeof __PLAY_ORIGIN__ !== 'undefined' && !!__PLAY_ORIGIN__
+export async function ask(get = globalThis.fetch, {live = LIVE} = {}) {
+  if (!live) return null
   const control = new AbortController()
   const timer = setTimeout(()=>control.abort(),8000)
   try {
