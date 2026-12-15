@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NIGHTLOOM</title>
+<link rel="canonical" href="https://nightloom-three.vercel.app/">
+<meta name="description" content="Spin amber silk between towers through a painted city at night. Free in your browser: explore, or race the clock.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NIGHTLOOM">
+<meta property="og:title" content="NIGHTLOOM">
+<meta property="og:description" content="Spin amber silk between towers through a painted city at night. Free in your browser: explore, or race the clock.">
+<meta property="og:url" content="https://nightloom-three.vercel.app/">
+<meta property="og:image" content="https://nightloom-three.vercel.app/share.jpg?v=986218cc5d">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Nightloom hero stands on a rooftop over a painted city, amber silk at the ready.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="NIGHTLOOM">
+<meta name="twitter:description" content="Spin amber silk between towers through a painted city at night. Free in your browser: explore, or race the clock.">
+<meta name="twitter:image" content="https://nightloom-three.vercel.app/share.jpg?v=986218cc5d">
+<meta name="twitter:image:alt" content="The Nightloom hero stands on a rooftop over a painted city, amber silk at the ready.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#121118">
+<link rel="icon" href="./favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" crossorigin href="./assets/index-SPysgxOh.css">
+<style>
+#poster{position:fixed;inset:0;z-index:20;display:grid;place-items:center;width:100%;border:0;padding:0;cursor:pointer;
+  background:#121118 url(./share.jpg?v=986218cc5d) center/cover no-repeat}
+#poster span{display:flex;align-items:center;gap:.5em;padding:.55em 1.2em .55em 1em;border-radius:2em;
+  background:#ffb22e;color:#121118;font:700 clamp(16px,3.4vmin,24px)/1 system-ui,sans-serif;
+  box-shadow:0 .2em 1.4em #12111888}
+#poster span::before{content:"";border-style:solid;border-width:.5em 0 .5em .8em;border-color:transparent #121118}
+#poster:hover span,#poster:focus-visible span{background:#ffd27a}
+#open-full{position:fixed;z-index:30;top:env(safe-area-inset-top,0px);right:env(safe-area-inset-right,0px);
+  display:flex;align-items:center;min-width:44px;height:44px;padding:0 6px;color:#f3ead8;text-decoration:none;
+  font:600 14px/1 system-ui,sans-serif;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#open-full>span{display:flex;align-items:center;gap:6px;padding:7px 11px 7px 9px;border-radius:2em;
+  background:#121118c4;box-shadow:0 1px 6px #12111866}
+#open-full svg{width:16px;height:16px;flex:none;color:#ffb22e}
+#open-full:hover>span,#open-full:focus-visible>span{background:#121118f2}
+@media (max-width:419px){
+  #open-full{width:44px;padding:0;justify-content:center}
+  #open-full>span{padding:7px;gap:0}
+  #open-full .label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+}
+/* On a short card the jump button comes up close: the link keeps clear of it. */
+@media (max-width:419px) and (max-height:260px){#open-full{height:34px}}
+</style>
+</head>
+<body>
+<canvas id="scene" aria-label="Move with WASD, hold Shift to sprint, press Space to jump, hold E to swing, and press Escape for all controls."></canvas>
+<div id="dawn">
+  <div id="dawn-panel">
+    <p id="dawn-kicker">Issue #1 &middot; After Dark</p>
+    <h1 id="dawn-title">NIGHTLOOM</h1>
+    <svg viewBox="0 0 300 40" id="dawn-progress" role="progressbar" aria-label="Loading NIGHTLOOM"
+         aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <defs>
+        <pattern id="hatch" width="8" height="8" patternTransform="rotate(-35)" patternUnits="userSpaceOnUse">
+          <rect width="4" height="8" fill="#ffd27a"/>
+        </pattern>
+      </defs>
+      <rect x="6" y="12" width="290" height="24" fill="#07060b"/>
+      <rect x="1" y="7" width="290" height="24" fill="#1b1828" stroke="#07060b" stroke-width="2.5"/>
+      <g class="progress">
+        <rect x="3" y="9" width="286" height="20" fill="#ffb22e"/>
+        <rect x="3" y="9" width="286" height="20" fill="url(#hatch)" opacity=".55"/>
+      </g>
+      <path d="M3 19h286" stroke="#07060b" stroke-width="1" stroke-dasharray="2 5" opacity=".5"/>
+    </svg>
+  <div id="dawn-percent" aria-hidden="true">0%</div>
+  </div>
+  <div id="dawn-message" role="status"></div>
+  <button type="button" hidden>Try again</button>
+  <noscript>Enable JavaScript to play.</noscript>
+</div>
+<script>
+// The title and the percentage show once their type is ready, or in a
+// plain heavy italic if it is slow to come: never one face, then the other.
+(()=>{
+  const dawn=document.getElementById('dawn'),set=type=>{if(!dawn.dataset.type)dawn.dataset.type=type}
+  if(!document.fonts)return set('plain')
+  document.fonts.load("400 1em Bangers",'NIGHTLOOM 0123456789%').then(f=>set(f.length?'ready':'plain'),()=>set('plain'))
+  setTimeout(()=>set('plain'),2500)
+})()
+</script>
+<script>
+{
+  const start=()=>{
+    const game=document.createElement('script')
+    game.type='module'
+    game.src="./assets/index-Y-SFj3wZ.js"
+    document.head.append(game)
+  }
+  if(!(function framed(view = globalThis) {
+  try {
+    return view.top !== view.self;
+  } catch {
+    return true;
+  }
+})())start()
+  else{
+    document.body.insertAdjacentHTML('afterbegin',"<a id=\"open-full\" href=\"https://nightloom-three.vercel.app/\" target=\"_blank\" rel=\"noopener\" aria-label=\"Open full game\"><span><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10.4 4.3 4.4 4.6l-.3 15.3 15.4-.4.3-6\"/><path d=\"m13.7 3.7 6.6-.3-.2 6.6M20.2 3.6l-8.9 8.9\"/></svg><span class=\"label\">Open full game</span></span></a>")
+    const poster=document.createElement('button')
+    poster.type='button'
+    poster.id='poster'
+    poster.innerHTML='<span>Tap to play</span>'
+    poster.onclick=()=>{
+      // A frame without its own origin cannot load the scene: play in a tab.
+      if(self.origin==='null')return void open('./','_blank','noopener')
+      poster.remove()
+      start()
+    }
+    document.body.append(poster)
+  }
+}
+</script>
+</body></html>
