@@ -7,6 +7,7 @@ uniform vec2 stepSize;
 uniform float nearZ,farZ,focus,paint,night,vision,inkLoad;
 uniform vec3 sunRay;
 uniform vec4 press,extra,burst,dash,panel;
+uniform vec2 loom;
 varying vec2 point;
 vec4 filmDepths;
 float actorMask;
@@ -273,6 +274,19 @@ void main(){
   work=edgeActor(work,p,z);
   work=impressionInk(work,p,q,dots,grain);
   if(extra.x>.001)work=flourishes(work,p,grain);
+  #ifndef SHORT_TRACE
+  // NIGHTLOOM: a light comic screen in the shadows, and at speed the color
+  // plates slip apart towards the frame's edges (misregistration).
+  float shadeDots=1.-smoothstep(.12,.5,gray(work));
+  work*=1.-loom.x*.085*shadeDots*clamp(dots+.2,0.,1.)*(1.-.6*actorMask);
+  if(loom.y>.01){
+    vec2 slip=(p-.5)*loom.y*.0065+vec2(loom.y*.0012,0.);
+    vec3 here=texture2D(film,p).rgb;
+    float r=texture2D(film,p+slip).r, b=texture2D(film,p-slip).b;
+    vec3 shift=vec3(r-here.r,0.,b-here.b)/(1.+gray(here));
+    work+=shift*.55*(1.-.7*actorMask);
+  }
+  #endif
   col=mix(col,work,paint);
   gl_FragColor=vec4(filmic(max(col,vec3(0.))),1.);
 }

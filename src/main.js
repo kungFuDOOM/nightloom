@@ -7,6 +7,8 @@ import {play,beat} from './game/play.js'
 import {controls} from './game/controls.js'
 import {outfitPanel} from './game/input/outfits.js'
 import {createSound} from './sound.js'
+import {comic} from './game/comic.js'
+import {loomSpeed} from './render/loom.js'
 import {cameraAssist} from './game/input/assist.js'
 import {haptics} from './game/input/haptics.js'
 import {study} from './study.js'
@@ -92,6 +94,8 @@ function fastest(){
 }
 
 function realtime(ctx,game,wardrobe){
+  const pops=comic()
+  pops.card()
   const sound=createSound()
   const assist=cameraAssist(),pulse=haptics()
   // Sound and music are on by default. Browsers let them start on the first key or tap.
@@ -275,6 +279,11 @@ function realtime(ctx,game,wardrobe){
         report?.stage('input')
       }
       game.step(input,ui.look(beat))
+      {
+        const speed=game.motor.velocity.length()
+        pops.step(game.motor.action,speed,beat,game.state.paused)
+        loomSpeed(game.state.paused?0:speed,beat)
+      }
       ui.feel?.(game.motor.action)
       stats?.step(input,ui.device,game.motor.action,game.challengeOn,game.finished,beat,clock)
       attempts?.step(!!(input.x||input.y||input.jump||input.grip||input.dive),beat)

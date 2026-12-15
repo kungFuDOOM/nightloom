@@ -16,7 +16,8 @@ const executablePath=process.env.CHROME||readdirSync(cache).filter(n=>n.startsWi
   .map(n=>join(cache,n,'chrome-linux/chrome')).find(existsSync)
 const browser=await chromium.launch({executablePath,args:['--use-angle=swiftshader','--enable-unsafe-swiftshader',
   '--disable-dev-shm-usage','--enable-webgl','--ignore-gpu-blocklist']})
-const page=await browser.newPage({viewport:{width:1280,height:720}})
+const [vw,vh]=(process.env.VIEW||'1280x720').split('x').map(Number)
+const page=await browser.newPage({viewport:{width:vw,height:vh}})
 const errors=[]
 page.on('console',m=>{if(m.type()==='error')errors.push(m.text())})
 page.on('pageerror',e=>errors.push(String(e)))
