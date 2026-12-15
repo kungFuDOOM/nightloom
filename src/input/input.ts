@@ -5,23 +5,31 @@ export class Input {
   zipPressed = false;
   glidePressed = false;
   crawlPressed = false;
+  swingPressed = false;
   jumpHeld = false;
   touchJumpHeld = false;
+  mouseSwing = false;
+  touchSwing = false;
+  touchDive = false;
   lookDX = 0;
   lookDY = 0;
+  lastLook = 0;
 
   constructor(canvas: HTMLElement, enableMouse: boolean) {
     window.addEventListener('keydown', (e) => this.onKey(e, true));
     window.addEventListener('keyup', (e) => this.onKey(e, false));
-    window.addEventListener('blur', () => { this.keys.clear(); this.jumpHeld = false; });
+    window.addEventListener('blur', () => { this.keys.clear(); this.jumpHeld = false; this.mouseSwing = false; });
     if (enableMouse) {
       canvas.addEventListener('mousedown', (e) => {
         if (document.pointerLockElement !== canvas) {
           canvas.requestPointerLock?.();
-        } else if (e.button === 0 || e.button === 2) {
+        } else if (e.button === 0) {
+          this.mouseSwing = true; this.swingPressed = true;
+        } else if (e.button === 2) {
           this.zipPressed = true;
         }
       });
+      window.addEventListener('mouseup', (e) => { if (e.button === 0) this.mouseSwing = false; });
       window.addEventListener('mousemove', (e) => {
         if (document.pointerLockElement === canvas || (e.buttons & 1)) {
           this.lookDX += e.movementX;
@@ -42,6 +50,7 @@ export class Input {
     else if (c === 'ShiftLeft' || c === 'ShiftRight' || c === 'KeyF') this.zipPressed = true;
     else if (c === 'ControlLeft' || c === 'ControlRight' || c === 'KeyG') this.glidePressed = true;
     else if (c === 'KeyC' || c === 'KeyQ') this.crawlPressed = true;
+    else if (c === 'KeyE') this.swingPressed = true;
   }
 
   getMove(): { x: number; y: number } {
@@ -55,13 +64,16 @@ export class Input {
   }
 
   isJumpHeld() { return this.jumpHeld || this.touchJumpHeld; }
+  isSwingHeld() { return this.mouseSwing || this.touchSwing || this.keys.has('KeyE'); }
+  isDiveHeld() { return this.touchDive || this.keys.has('KeyX') || this.keys.has('KeyZ'); }
 
   clearEdges() {
-    this.jumpPressed = this.zipPressed = this.glidePressed = this.crawlPressed = false;
+    this.jumpPressed = this.zipPressed = this.glidePressed = this.crawlPressed = this.swingPressed = false;
   }
 
   takeLook(): { dx: number; dy: number } {
     const r = { dx: this.lookDX, dy: this.lookDY };
+    if (r.dx || r.dy) this.lastLook = performance.now();
     this.lookDX = this.lookDY = 0;
     return r;
   }

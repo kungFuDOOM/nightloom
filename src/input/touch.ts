@@ -27,7 +27,9 @@ export class TouchControls {
       <button class="tbtn t-jump" data-a="jump">JUMP</button>
       <button class="tbtn t-zip" data-a="zip">ZIP</button>
       <button class="tbtn t-glide" data-a="glide">GLIDE</button>
-      <button class="tbtn t-crawl" data-a="crawl">GRIP</button>`;
+      <button class="tbtn t-crawl" data-a="crawl">GRIP</button>
+      <button class="tbtn t-swing" data-a="swing">SWING</button>
+      <button class="tbtn t-dive" data-a="dive">DIVE</button>`;
     parent.appendChild(this.root);
     this.base = this.root.querySelector('.stick-base') as HTMLDivElement;
     this.knob = this.root.querySelector('.stick-knob') as HTMLDivElement;
@@ -41,11 +43,15 @@ export class TouchControls {
         else if (a === 'zip') input.zipPressed = true;
         else if (a === 'glide') input.glidePressed = true;
         else if (a === 'crawl') input.crawlPressed = true;
+        else if (a === 'swing') { input.swingPressed = true; input.touchSwing = true; }
+        else if (a === 'dive') input.touchDive = true;
       });
       const up = (e: Event) => {
         e.preventDefault();
         b.classList.remove('down');
         if (a === 'jump') input.touchJumpHeld = false;
+        if (a === 'swing') input.touchSwing = false;
+        if (a === 'dive') input.touchDive = false;
       };
       b.addEventListener('pointerup', up);
       b.addEventListener('pointercancel', up);

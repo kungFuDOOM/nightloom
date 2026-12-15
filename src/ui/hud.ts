@@ -10,12 +10,12 @@ export class Hud {
     const el = document.createElement('div');
     el.id = 'hud';
     const legend = touch
-      ? `<b>Left stick</b> move · <b>Right side drag</b> look<br><b>JUMP</b> (into a wall = climb) · <b>ZIP</b> to reticle · <b>GLIDE</b> (over vents = lift) · <b>GRIP</b> grab/release wall`
+      ? `<b>Left stick</b> move · <b>Right drag</b> look · hold <b>SWING</b> to swing, release to launch<br><b>ZIP</b> to reticle · <b>GLIDE</b> (vents lift) · hold <b>DIVE</b> in air · <b>GRIP</b> wall`
       : `<b>WASD</b> move · <b>Space</b> jump · <b>Mouse</b> look (click to capture)<br>
-         <b>Shift / F / Click</b> silk zip to reticle · <b>Ctrl / G</b> glide toggle<br>
-         <b>C / Q</b> grab / release wall · walk or jump into a wall to crawl · <b>Space</b> on wall = jump off`;
+         hold <b>Left click / E</b> silk swing (release = launch) · <b>Right click / Shift / F</b> zip to reticle<br>
+         <b>G / Ctrl</b> glide · hold <b>X / Z</b> dive · <b>C / Q</b> grab wall · run along a wall = wall-run`;
     el.innerHTML = `
-      <div id="title"><h1>Nightloom</h1><h2>Movement Prototype</h2></div>
+      <div id="title"><h1>Nightloom</h1><h2>Brooklyn · Dusk</h2></div>
       <div id="state">Grounded</div>
       <div id="quality-label" title="Click to switch quality tier">Quality: ${q.tier === 'high' ? 'High' : 'Low'}</div>
       <div id="reticle"></div>

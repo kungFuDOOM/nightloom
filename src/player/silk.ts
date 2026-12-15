@@ -9,11 +9,11 @@ export class Silk {
   private segs: Seg[] = [];
   private active: Seg | null = null;
   private tmpDir = new THREE.Vector3();
-  private geo = new THREE.CylinderGeometry(0.035, 0.035, 1, 5, 1, true);
+  private geo = new THREE.CylinderGeometry(0.05, 0.05, 1, 6, 1, true);
 
   constructor(private scene: THREE.Scene) {
     for (let i = 0; i < 4; i++) {
-      const mat = new THREE.MeshBasicMaterial({ color: 0xd8ecff, transparent: true, opacity: 0, depthWrite: false });
+      const mat = new THREE.MeshBasicMaterial({ color: new THREE.Color().setRGB(2.4, 1.9, 1.1, THREE.LinearSRGBColorSpace), transparent: true, opacity: 0, depthWrite: false });
       const mesh = new THREE.Mesh(this.geo, mat);
       mesh.visible = false; mesh.frustumCulled = false;
       scene.add(mesh);

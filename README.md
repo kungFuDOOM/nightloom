@@ -1,78 +1,109 @@
-# Nightloom — Movement Prototype
+# Nightloom
 
-**Nightloom** is an original open-world Brooklyn superhero game concept. You play **Rafi**, a hero from Park Slope who is strongest at night. This repo is **STEP 1: a movement prototype only** — not a finished game. There is no story, combat, enemies, or progression yet.
+**Nightloom** is an original open-world Brooklyn superhero game in Three.js + Vite + TypeScript. You play **Rafi Vasquez** (Nightloom), a 20-year-old from Park Slope who is strongest at dusk and night. This is **STEP 2**: a modeled, rigged hero, a Blender-built Brooklyn kit, a comic-film look, and fluid traversal. There's no story, combat or enemies yet.
 
-- Original IP. No third-party characters, names, logos, code, models, textures, or music.
-- Movement is original: **wall-crawl**, point-to-point **silk zip lines**, and **heat-glide** on rising air from vents/subway grates. There is no pendulum web-swinging.
-- **All art is gray-box primitives** (boxes, planes, a capsule hero, emissive pads, tiny procedural canvas window textures). No downloaded assets.
-- Custom AABB/raycast collision (no physics engine).
+- Original IP only. No third-party characters, names, logos, code, models, textures, fonts or music.
+- **Every asset is generated**: Blender 4.2 Python scripts in `blender/` build and export the GLBs in `public/models/`. Sky, halftone, lit windows and the like are shader code. Nothing is downloaded.
+- Custom AABB/raycast collision on a uniform grid (no physics engine).
 
 ## Run
 
 ```bash
 npm install
-npm run dev        # dev server (binds to all interfaces, port 5173)
+npm run dev        # dev server (all interfaces, port 5173)
 npm run build      # type-check + production build into dist/
-npm run preview    # serve dist/ (or: npx vite preview --host 0.0.0.0 --port 4173)
+npm run preview    # serve dist/ (port 4173)
 ```
 
-Append `?touch=1` to force the touch UI on desktop, `?touch=0` to force it off, and `?quality=low` / `?quality=high` to force a quality tier.
+URL overrides: `?quality=low|high` forces a quality tier, and `?touch=1` / `?touch=0` forces the touch UI on or off.
+
+### Rebuilding the assets (optional, GLBs are committed)
+
+```bash
+blender -b --factory-startup --python blender/hero_nightloom.py   # -> public/models/nightloom.glb (+ /tmp/hero_*.png previews)
+blender -b --factory-startup --python blender/kit_buildings.py    # -> public/models/kit.glb + kit.json (colliders)
+blender -b --factory-startup --python blender/kit_props.py        # -> public/models/props.glb
+```
 
 ## Controls
 
-### PC (keyboard + mouse)
+### PC
 
 | Input | Action |
 | --- | --- |
-| `W A S D` / arrows | Move (on a wall: up / left / down / right along the wall) |
-| Mouse | Orbit camera (click the canvas to capture the mouse, `Esc` to release; click-drag also works) |
-| `Space` | Jump (on a wall: jump off; while gliding: cancel glide) |
-| `Shift` or `F` (or left/right click while captured) | **Silk zip** to the reticle target |
-| `Ctrl` or `G` | **Glide** toggle (while airborne; also from a wall, or while standing on a vent). `G` is safer than `Ctrl` since `Ctrl+W` closes a browser tab |
-| `C` or `Q` | Grab the nearest wall / release it |
-| Walk or jump into a wall | Auto-attach and **wall-crawl** (walking into it for ~0.3 s, or jumping into it, or airborne contact) |
+| `W A S D` / arrows | Move (on a wall: climb in any direction) |
+| Mouse | Camera (click the canvas to capture the mouse, `Esc` releases it) |
+| `Space` | Jump (coyote time + input buffer). On a wall: wall-jump. While swinging: release with an extra kick |
+| **Hold Left mouse** or **hold `E`** | **Silk swing**: attaches to a building edge ahead and above. Release to launch |
+| Right mouse / `Shift` / `F` | **Silk zip** to the reticle (cyan = valid) |
+| `G` / `Ctrl` | Heat-glide toggle (vents lift you) |
+| **Hold `X`** (or `Z`) in the air | **Dive**. Release (or near the ground) to pull out and convert height into speed |
+| `C` / `Q` | Grab / release the nearest wall |
 
-### Touch (phones / tablets)
+### Touch
 
-- **Left side drag**: floating virtual joystick (move)
-- **Right side drag**: look / aim
-- **JUMP**, **ZIP**, **GLIDE** large buttons, plus a small **GRIP** button (grab/release wall). Jumping into a wall also attaches.
-- The touch UI auto-shows on coarse-pointer / mobile user-agent / narrow viewports (or `?touch=1`). Browser gestures (scroll, pinch, long-press menu) are suppressed.
+- Left side: floating joystick. Right side: drag to look.
+- Buttons: **JUMP**, **SWING** (hold), **ZIP**, **GLIDE**, **DIVE** (hold), **GRIP**.
 
 ### Moves
 
-- **Wall-crawl**: climb in any direction on a building face; crawl around building corners and alley edges; climbing past the ledge mantles you onto the roof; reach the ground and you step off. HUD shows `Crawling`.
-- **Silk zip**: the center reticle turns **cyan** when the aimed point is a valid solid surface in range (≈3–48 m) with a clear straight path, **red** when out of range. Zip travels a straight (slightly arced) line and lands/attaches (roof/ground → standing, wall → crawling). Chain zips by pressing zip again during the last ~45% of a zip (presses are buffered ~0.45 s). `Jump` mid-zip cancels it and keeps your momentum. No cooldown.
-- **Heat-glide**: slow forward drift and slow fall. Over an amber vent pad a translucent heat column lifts you (up to ~30 m at street vents). Inside a column you slow down so you can ride it up; leave it and you glide on at full speed. Cancel with Jump, or by touching the ground or a wall. There are 8 street/alley vents plus one on a mid-rise rooftop; they're close enough to chain.
+- **Pendulum swing**: the silk anchors at the closest point on a tall building near an ideal spot about 45° up-forward, with a line-of-sight check. The silk is an inextensible pendulum constraint, so momentum carries through. You get a boost near the bottom of the arc, input steers the heading, and the rope reels in to keep the arc above the street. Releasing gives a launch bonus (FWOOSH!). Chain swings by holding again in the air.
+- **Wall-run / wall-climb**: hitting a wall at a glancing angle while fast starts a wall-run along it. Wall-runs carry around outer corners on a smooth arc and switch walls at inside corners. Head-on contact climbs instead, and run-up speed becomes upward climb speed. Climbing wraps around outer corners on a smooth arc and slides into inside corners. You mantle over ledges from climbing, wall-running or the air.
+- **Silk zip**: point-to-point and chainable. Jump cancels it and keeps your momentum.
+- **Heat-glide**: momentum-preserving glide with steering. Amber vent columns give updrafts. There are 24 vents: street grates plus a rooftop vent on the deco towers.
+- **Dive**: fast downward dive. Pulling out converts vertical speed into forward speed.
+- **Feel**: acceleration and deceleration curves, momentum carried on landing, coyote time, jump buffer, air control that never kills momentum, and smoothed hero orientation (slerped tilt for glide, dive, swing and wall-run).
+- **Camera**: critically damped spring follow. FOV widens with speed, framing widens while swinging, and the camera pulls back and up in narrow alleys. It auto-follows behind fast motion when you aren't steering it, and shakes on hard landings.
+
+## Art
+
+- **Hero** (`blender/hero_nightloom.py`): stylized humanoid lofted from tapered superelliptic cross-sections. Charcoal and deep-indigo woven suit with glowing amber threads down the arms, legs and spine, a hooded half-mask with amber eye lenses, and a trailing scarf strip.
+  - About 6.2k tris, 22 bones (including a 3-bone scarf chain) with proximity skin weights.
+  - Clips: `idle run wallrun jump fall swing climb glide dive zip land`.
+  - Driven by an `AnimationMixer` with crossfades, and stepped **on twos** (12 fps pose updates).
+- **Brooklyn kit** (`blender/kit_buildings.py`, `blender/kit_props.py`), each with a LOD1 where noted:
+  - 3 Park Slope brownstone variants: recessed windows with sashes, lintels and sills, arched doorways, stoops with iron railings, bracketed cornices, rusticated bases, a bay window, and roof chimneys and hatches. Each has a LOD1.
+  - A setback Art-Deco tower and a DUMBO brick warehouse with arched windows and a rooftop sign. Each has a LOD1.
+  - Street lamp, tree (with LOD1), rooftop AC unit, water tower (with LOD1), and a blade shop sign.
+- **City**: a 4×4 grid of blocks (16 blocks). The north row is the Downtown/DUMBO district with towers. Brownstone rows are back-to-back with backyard gaps, some blocks have mid-block alleys, and streets have sidewalks, curbs, lane paint, crosswalks, trees and lamps.
+  - Everything is drawn with `InstancedMesh`, with per-instance frustum culling and distance-based LOD every frame. Instance tints vary the brick.
+  - Colliders come from `kit.json` and are invisible AABBs matching the models.
+- **Comic-film look**:
+  - Toon materials with 4 stepped bands.
+  - Inverted-hull ink outlines, instanced on buildings and skinned on the hero.
+  - Painterly posterized dusk sky (teal / magenta / orange) and custom height fog.
+  - UnrealBloom on signs, lit windows, silk and amber threads; ACES tone mapping.
+  - Comic pass: Ben-Day halftone in shadows, CMYK-style misregistration that grows with speed, split-tone grading, speed lines, vignette, grain.
+  - Comic SFX popups: SWISH!, FWOOSH!, ZZIP!, SKRRT!, KIK!, VWOOM!, WHOOSH!, KRA-THOOM!.
 
 ## Quality tiers
 
-Auto-detected (mobile UA / coarse pointer → **Low**, otherwise **High**); the HUD label (top right, clickable) shows and toggles the tier by reloading with `?quality=`.
+The tier is auto-detected (mobile UA or coarse pointer → Low). The HUD label toggles it.
 
 | | Low | High |
 | --- | --- | --- |
 | Pixel ratio cap | 1 | 2 |
-| Antialiasing | off | on |
-| Shadows | off | 2048 PCF soft sun shadows |
-| Materials | Lambert | Standard + per-vent point lights |
-| Fog / draw distance | short | long |
-| Vent particles | few | more |
+| MSAA (composer) | off | 4× |
+| Shadows | off | 2048 PCF soft |
+| Bloom | off | on |
+| Building ink outlines | off (hero only) | on |
+| LOD switch / draw distance | 60 m / 230 m | 110 m / 420 m |
 
 ## Project layout
 
 ```
-src/main.ts            boot, loop, wiring
-src/world/             gray-box city, AABB colliders, raycasts, vents, procedural textures
-src/player/            player controller (crawl/zip/glide), zip aim, silk lines, vent FX, camera rig
-src/input/             keyboard/mouse input, touch controls
-src/quality/           quality tier detection
-src/ui/                HUD
+blender/               Blender scripts (hero, buildings kit, props)
+public/models/         exported GLBs + kit.json colliders
+src/main.ts            boot, loop, wiring, animation state selection, SFX events
+src/render/            toon/outline/window/fog shaders, sky, post-processing
+src/world/             collision grid (world.ts), city layout + instancing/LOD (city.ts)
+src/player/            movement controller, swing anchors, hero model, silk, camera rig, vent FX
+src/input/ src/ui/     keyboard/mouse/touch input, HUD, comic SFX popups
 ```
 
-## Known limitations / next steps
+## Known limitations
 
-- Park Slope slice with real street layout and block art; more than ~4 blocks of gray-box
-- Combat, enemies, night-power mechanics, story
-- Corner wrap is a short snap-tween, not a smooth rotation; roof edges and inside corners are basic
-- No animation (capsule only), no audio, no gamepad
-- Camera collision is a simple pull-in; very tight alleys can crowd the camera
+- Swing anchors only exist on tall buildings. Over open streets far from buildings you get no anchor (the reticle doesn't preview swing anchors yet).
+- Colliders are AABBs: cornices, bay windows and the deco tower's piers stick out a little beyond the collision volume.
+- Hero animations are hand-keyed procedurally and are serviceable, not polished.
+- No audio, combat, enemies or gamepad yet.
