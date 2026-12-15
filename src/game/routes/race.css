@@ -1,0 +1,334 @@
+/* Results card and leaderboard, inside the pause dialog. */
+.ink-controls dialog:has(.race:not([hidden])) {width:404px;margin:auto}
+.ink-controls .race {outline:none}
+/* The card is never taller than the screen: only the board's list scrolls. */
+.ink-controls article.race:not([hidden]) {
+  display:flex;
+  flex-direction:column;
+  max-height:calc(100dvh - var(--top) - var(--bottom) - 36px);
+  overflow-y:auto;
+}
+.ink-controls .race section:not([hidden]) {display:flex;flex-direction:column;gap:10px;min-height:0;flex:1 1 auto}
+.ink-controls .race section>* {flex:none}
+.ink-controls .race .credit {flex:none}
+.ink-controls .race .unsent {display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;color:#5a3340}
+.ink-controls .race .unsent[hidden] {display:none}
+.ink-controls .race .offer {min-height:40px;padding:0 12px;color:var(--sheet);background:var(--ink);
+  font:italic 800 18px/1 'Barlow Condensed',sans-serif;text-transform:uppercase}
+.ink-controls .race header {margin:0;padding-bottom:13px}
+/* The city and its course, under the card's title. */
+.ink-controls .race h2 .where {display:block;margin-top:5px;font:italic 800 16px/1 'Barlow Condensed',sans-serif;
+  letter-spacing:.02em;text-transform:uppercase;color:#73444b;white-space:nowrap}
+.ink-controls .race time,.ink-controls .race .time,.ink-controls .race .rank,.ink-controls .race .place {font-variant-numeric:tabular-nums}
+.ink-controls .race svg {width:18px;height:18px}
+.ink-controls .race button {min-height:44px}
+
+/* The card: the time, the rank, the name, and on. */
+.ink-controls .race .results {gap:14px}
+.ink-controls .race .clock {margin-top:2px}
+.ink-controls .race .clock time {
+  font:italic 800 66px/.86 'Barlow Condensed',sans-serif;
+  letter-spacing:-.01em;
+  text-shadow:-2px 1.5px #ff9f74;
+}
+/* One line, the same height whether the rank is in or on its way. */
+.ink-controls .race .standing {display:flex;align-items:center;gap:12px;flex-wrap:wrap;min-height:34px;margin:0}
+.ink-controls .race .place,.ink-controls .race .versus {font:italic 800 19px/1 'Barlow Condensed',sans-serif;text-transform:uppercase}
+.ink-controls .race .place:empty {display:none}
+.ink-controls .race .place.rank {
+  font-size:22px;
+  color:var(--sheet);
+  background:var(--ink);
+  padding:6px 12px 7px;
+  clip-path:polygon(0 8%,100% 0,98.6% 90%,1% 100%);
+}
+.ink-controls .race .place.wait,.ink-controls .race .versus {color:#73444b}
+.ink-controls .race .versus.ahead {
+  color:var(--ink);
+  background:#5fe3cb;
+  padding:4px 9px 5px;
+  clip-path:polygon(0 9%,100% 0,97% 88%,3% 100%);
+}
+
+/* An outfit the run opened: one short line tucked under the rank. */
+.ink-controls .race .prize {display:flex;align-items:center;gap:7px;margin:-6px 0 0;font:500 14px/1.2 Barlow,sans-serif;color:#5a3340}
+.ink-controls .race .prize b {color:var(--ink);font-weight:600}
+/* The names open the Outfit panel: a link-like control whose target
+   reaches past the line without making it taller. */
+.ink-controls .race .prize .wear {
+  display:inline-flex;
+  min-height:40px;
+  margin-block:-12px;
+  padding:0 4px;
+  font:600 14px/1.2 Barlow,sans-serif;
+  color:var(--ink);
+  text-decoration:underline;
+}
+.ink-controls .race .prize i {
+  flex:none;
+  width:16px;
+  height:16px;
+  border-radius:48% 53% 45% 56%;
+  background:linear-gradient(135deg,var(--main) 0 55%,var(--accent) 55%);
+  box-shadow:0 0 0 1.5px var(--ink);
+}
+
+/* Five rows of the board around the player. */
+.ink-controls .race .slice:not([hidden]) {min-height:150px}
+.ink-controls .race .slice li {grid-template-columns:44px 1fr auto;padding:4px 8px}
+.ink-controls .race .slice .date {display:none}
+
+/* The name, and Change to edit it in place. */
+.ink-controls .race :is(.who,.rename) {display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:15px;color:#5a3340}
+.ink-controls .race .who:not([hidden]) {min-height:48px}
+.ink-controls .race .who b {color:var(--ink);font-weight:500}
+.ink-controls .race .who.busy {opacity:.6;pointer-events:none}
+.ink-controls .race input {
+  flex:1;
+  min-width:0;
+  height:46px;
+  padding:0 12px;
+  /* Sixteen pixels or more, or a phone zooms the page on focus. */
+  font:italic 800 24px/1 'Barlow Condensed',sans-serif;
+  letter-spacing:.04em;
+  color:var(--ink);
+  background:#fff8e6;
+  border:2px solid var(--ink);
+  border-radius:0;
+  outline:none;
+  user-select:text;
+  -webkit-user-select:text;
+  pointer-events:auto;
+}
+.ink-controls .race input:focus {box-shadow:3px 3px var(--pop)}
+.ink-controls .race input::selection {background:var(--ink);color:var(--sheet)}
+.ink-controls .race .keep {
+  height:46px;
+  display:flex;
+  align-items:center;
+  gap:6px;
+  padding:0 14px;
+  color:var(--sheet);
+  background:var(--ink);
+  font:italic 800 20px/1 'Barlow Condensed',sans-serif;
+  text-transform:uppercase;
+}
+.ink-controls .race .keep svg {color:var(--sun)}
+.ink-controls .race .reload,.ink-controls .race .refresh,.ink-controls .race .change {
+  display:inline;
+  min-height:0;
+  padding:0;
+  text-decoration:underline;
+  font-weight:500;
+}
+.ink-controls .race .who .change {min-height:44px;padding:0 4px}
+.ink-controls .race .say {min-height:0;font:500 14px/1.25 Barlow,sans-serif;color:#5a3340}
+.ink-controls .race .say:empty {display:none}
+.ink-controls .race .say.bad {color:#b3262d}
+
+/* Get Updates, under the buttons. The label takes the card's own face. */
+.ink-controls .race .news {margin-top:2px}
+/* Clear of the pinned buttons' edge on short screens, so the separator shows. */
+@media (max-height:575px) {
+  .ink-controls .race .results>.news {margin-top:8px}
+}
+
+.ink-controls .race footer {display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ink-controls .race footer button,.ink-controls .race .tabs button {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  padding:0 8px;
+  border:2px solid var(--ink);
+  font:italic 800 21px/1 'Barlow Condensed',sans-serif;
+  text-transform:uppercase;
+}
+.ink-controls .race footer button {min-height:50px}
+.ink-controls .race footer .again {color:var(--sheet);background:var(--ink)}
+.ink-controls .race footer .again svg {color:var(--sun)}
+.ink-controls .race footer button:is(:hover,:active) {background:#db845b55}
+.ink-controls .race footer .again:is(:hover,:active) {background:#473150}
+
+/* Rows: rank, name, time and date. */
+.ink-controls .race ol {list-style:none;margin:0;padding:0}
+.ink-controls .race li {
+  display:grid;
+  grid-template-columns:34px 1fr auto 52px;
+  align-items:baseline;
+  gap:8px;
+  padding:5px 6px;
+  border-top:1px solid #54304c41;
+}
+.ink-controls .race li .rank {font:italic 800 18px/1 'Barlow Condensed',sans-serif;color:#73444b}
+.ink-controls .race li .name {overflow:hidden;text-overflow:ellipsis;white-space:pre;font-weight:500}
+.ink-controls .race li .time {font:italic 800 19px/1 'Barlow Condensed',sans-serif}
+.ink-controls .race li .date {font-size:12px;color:#73444b;text-align:right;white-space:nowrap}
+.ink-controls .race li.own {background:var(--ink);color:var(--sheet);border-color:transparent}
+.ink-controls .race li.own :is(.rank,.date) {color:var(--sun)}
+.ink-controls .race li.own.would {background:#ffbf78;color:var(--ink)}
+.ink-controls .race li.own.would :is(.rank,.date) {color:#73444b}
+/* Leaderboard. The list scrolls; the header, tabs and own row stay put. */
+.ink-controls .race .tabs {display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ink-controls .race .tabs [aria-selected="true"] {color:var(--sheet);background:var(--ink)}
+.ink-controls .race .list {
+  height:min(46vh,372px);
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  touch-action:pan-y;
+  -webkit-overflow-scrolling:touch;
+  pointer-events:auto;
+  outline:none;
+}
+.ink-controls .race .list:focus-visible,.ink-controls.controller .race .list:focus {outline:2px solid var(--pop);outline-offset:2px}
+.ink-controls .race .list li:first-child {border-top:0}
+/* How many have played, in either city, at the top above the city tabs. */
+.ink-controls .race .everyone {margin:-2px 0 0;font:italic 800 18px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;color:var(--ink);font-variant-numeric:tabular-nums}
+/* The course, and how many names the board holds, above its rows. */
+.ink-controls .race .over {display:flex;gap:.45em;margin-top:-4px;font:italic 800 16px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;color:#73444b}
+.ink-controls .race .over:has(.course:empty):has(.count[hidden]) {display:none}
+.ink-controls .race .course:not(:empty)+.count:not([hidden])::before {content:'·';margin-right:.45em}
+.ink-controls .race .count {font:italic 800 16px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;color:#73444b;font-variant-numeric:tabular-nums}
+.ink-controls .race .state {padding:18px 6px;text-align:center;color:#73444b}
+.ink-controls .race .state:empty {display:none}
+.ink-controls .race .mine {display:grid;gap:3px}
+.ink-controls .race .mine .label {font:italic 800 15px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;color:#73444b}
+.ink-controls .race .rename input {flex:1;height:44px;font-size:22px}
+.ink-controls .race .rename .keep {height:44px;font-size:19px}
+
+@media (max-width:420px) {
+  .ink-controls .race .clock time {font-size:58px}
+  .ink-controls .race footer button {font-size:19px;padding:0 4px}
+  .ink-controls .race li {grid-template-columns:30px 1fr auto 46px;gap:6px}
+}
+/* Short screens. The time, the rank, the name with Change and both buttons
+   always show. What gives way first is the credit, then the rows around the
+   player, then spacing and type. If the card still overflows, its body
+   scrolls and the buttons stay pinned at the foot of it. */
+@media (max-height:575px) {
+  .ink-controls .race .credit {display:none}
+  .ink-controls .race .results footer {position:sticky;bottom:0;z-index:1;background:var(--sheet);box-shadow:0 0 0 8px var(--sheet)}
+  .ink-controls .race .list {height:auto;flex:1 1 auto;min-height:64px}
+  .ink-controls .race .board {gap:7px}
+}
+/* A phone on its side: the time, rank and name on the left, the rows around
+   the player on the right, the buttons across the foot. */
+@media (max-height:575px) and (min-width:540px) {
+  .ink-controls dialog:has(.race .slice:not([hidden])):has(.race .results:not([hidden])) {width:640px}
+  .ink-controls .race .results:not([hidden]):has(>.slice:not([hidden])) {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    grid-template-rows:auto auto auto auto 1fr auto auto;
+    grid-template-areas:"head head" "clock slice" "stand slice" "who slice" "say slice" "foot foot" "news news";
+    column-gap:20px;
+    row-gap:8px;
+  }
+  .ink-controls .race .results>header {grid-area:head}
+  .ink-controls .race .results>.clock {grid-area:clock}
+  .ink-controls .race .results>.standing {grid-area:stand}
+  .ink-controls .race .results>.slice {grid-area:slice;align-self:center;min-height:0}
+  .ink-controls .race .results>.who {grid-area:who}
+  .ink-controls .race .results>.say {grid-area:say}
+  .ink-controls .race .results>footer {grid-area:foot}
+  .ink-controls .race .results>.news {grid-area:news}
+  .ink-controls .race .results {gap:9px}
+  .ink-controls .race .clock time {font-size:52px}
+  .ink-controls .race .results:not([hidden]):has(>.slice:not([hidden])):has(>.prize:not([hidden])) {
+    grid-template-rows:auto auto auto auto auto 1fr auto auto;
+    grid-template-areas:"head head" "clock slice" "stand slice" "prize slice" "who slice" "say slice" "foot foot" "news news";
+  }
+  .ink-controls .race .results>.prize {grid-area:prize;margin:0}
+}
+/* Lower than a large phone on its side, the outfit line gives way first. */
+@media (max-height:380px) and (min-width:540px) {
+  .ink-controls .race .results>.prize {display:none}
+}
+@media (max-height:400px) and (min-width:540px) {
+  .ink-controls .race header {padding-bottom:9px}
+  .ink-controls .race h2 {font-size:34px}
+  .ink-controls .race header button {height:36px;min-height:36px}
+  .ink-controls .race .results:not([hidden]) {row-gap:6px}
+  .ink-controls .race .clock time {font-size:46px}
+  .ink-controls .race .standing {min-height:30px}
+  .ink-controls .race .who:not([hidden]) {min-height:42px}
+  .ink-controls .race :is(.who,.rename) input,.ink-controls .race :is(.who,.rename) .keep {height:42px}
+  .ink-controls .race .who .change {min-height:42px}
+  .ink-controls .race footer button {min-height:44px}
+  .ink-controls .race .slice li {padding-block:3px}
+}
+/* A short, narrow frame: three rows around the player, then none. */
+@media (max-height:520px) and (max-width:539px) {
+  .ink-controls .race .slice .far {display:none}
+  .ink-controls .race .slice:not([hidden]) {min-height:0}
+}
+@media (max-height:420px) and (max-width:539px) {
+  .ink-controls .race .slice {display:none}
+  .ink-controls .race .results {gap:8px}
+  .ink-controls .race .clock time {font-size:48px}
+}
+/* Smaller still: the rank beside the time, everything tight. */
+@media (max-height:300px) and (max-width:539px) {
+  .ink-controls dialog:has(.race:not([hidden])) {padding:4px}
+  .ink-controls article.race:not([hidden]) {padding:8px 12px;max-height:calc(100dvh - var(--top) - var(--bottom) - 26px)}
+  .ink-controls .race header {margin-bottom:2px;padding-bottom:6px}
+  .ink-controls .race h2 {font-size:26px}
+  .ink-controls .race header button {height:32px;min-height:32px;padding:0 10px}
+  .ink-controls .race .results:not([hidden]) {
+    display:grid;
+    grid-template-columns:auto minmax(0,1fr);
+    grid-template-areas:"head head" "clock stand" "who who" "say say" "foot foot" "news news";
+    gap:4px 12px;
+  }
+  .ink-controls .race .results>header {grid-area:head}
+  .ink-controls .race .results>.clock {grid-area:clock;align-self:center;margin:0}
+  .ink-controls .race .results>.standing {grid-area:stand;min-height:0}
+  .ink-controls .race .results>.who {grid-area:who}
+  .ink-controls .race .results>.say {grid-area:say}
+  .ink-controls .race .results>footer {grid-area:foot}
+  .ink-controls .race .results>.news {grid-area:news}
+  .ink-controls .race .clock time {font-size:38px}
+  .ink-controls .race .place.rank {font-size:18px;padding:3px 9px 4px}
+  .ink-controls .race .who:not([hidden]) {min-height:38px}
+  .ink-controls .race :is(.who,.rename) input,.ink-controls .race :is(.who,.rename) .keep {height:38px}
+  .ink-controls .race :is(.who,.rename) .change {min-height:38px}
+  .ink-controls .race footer button {min-height:40px}
+  .ink-controls .race button {min-height:32px}
+  .ink-controls .race .list {min-height:40px}
+  /* The leaderboard: the total, the city tabs, the course line and the
+     rows close up, so the name and Change fit under them. */
+  .ink-controls .race section.board:not([hidden]) {gap:4px}
+  .ink-controls .race .everyone {margin:0;font-size:15px}
+  .ink-controls .race .tabs button {min-height:28px;height:28px;font-size:17px}
+  .ink-controls .race :is(.over,.count) {margin-top:0;font-size:14px}
+  .ink-controls .race .list {min-height:22px}
+  .ink-controls .race .list li {padding:3px 6px}
+  .ink-controls .race .board>header {padding-bottom:4px;margin-bottom:0}
+}
+/* With Get Updates under the card, short frames give way in this order:
+   the rows around the player (to three, then none), the small line under
+   the field, and on the smallest frames the sign-up itself. */
+@media (max-height:600px) and (max-width:539px) {
+  .ink-controls .race .results:has(>.news:not([hidden])) .slice .far {display:none}
+  .ink-controls .race .results:has(>.news:not([hidden])) .slice:not([hidden]) {min-height:0}
+}
+/* A small phone on its side: three rows on the right, Get Updates under
+   them, beside the name. */
+@media (max-height:340px) and (min-width:540px) {
+  .ink-controls .race .results:not([hidden]):has(>.slice:not([hidden])):has(>.news:not([hidden])) {
+    grid-template-rows:auto auto auto auto 1fr auto;
+    grid-template-areas:"head head" "clock slice" "stand slice" "who news" "say news" "foot foot";
+  }
+  .ink-controls .race .results:has(>.news:not([hidden])) .slice .far {display:none}
+  .ink-controls .race .results:not([hidden]):has(>.slice:not([hidden])):has(>.news:not([hidden])):has(>.prize:not([hidden])) {
+    grid-template-rows:auto auto auto auto auto 1fr auto;
+    grid-template-areas:"head head" "clock slice" "stand slice" "prize slice" "who news" "say news" "foot foot";
+  }
+  .ink-controls .race .results>.news {align-self:end}
+  .ink-controls .race .news small {display:none}
+  .ink-controls .race .news .signup {grid-template-columns:minmax(0,1fr)}
+  .ink-controls .race .news .signup :is(.join,.done) {grid-column:auto;grid-row:auto}
+}
+@media (max-height:300px) and (max-width:539px) {
+  .ink-controls .race .results>.news {display:none}
+  .ink-controls .race .results>.prize {display:none}
+}

@@ -1,0 +1,506 @@
+@import '@fontsource/barlow/latin-500.css';
+@import '@fontsource/barlow-condensed/latin-800-italic.css';
+
+.play-surface {
+  touch-action:none;
+  -webkit-touch-callout:none;
+  -webkit-tap-highlight-color:transparent;
+  cursor:grab;
+}
+.play-surface.looking {cursor:grabbing}
+.ink-controls {
+  --ink:#201b34;
+  --sheet:#ffedcf;
+  --sun:#ffbd75;
+  --pop:#ef6161;
+  --left:env(safe-area-inset-left,0px);
+  --right:env(safe-area-inset-right,0px);
+  --top:env(safe-area-inset-top,0px);
+  --bottom:env(safe-area-inset-bottom,0px);
+  position:fixed;
+  inset:0;
+  z-index:2;
+  pointer-events:none;
+  color:var(--sheet);
+  font:500 15px/1.3 Barlow,sans-serif;
+  user-select:none;
+  -webkit-user-select:none;
+  -webkit-touch-callout:none;
+  -webkit-tap-highlight-color:transparent;
+}
+.ink-controls [hidden],
+.ink-controls:not(.touch) .pad,
+.ink-controls.touch .cue,
+.ink-controls:not(.keys) .keys,
+.ink-controls:not(.controller) .gamepad,
+.ink-controls:not(.keys) button kbd {display:none!important}
+.ink-controls * {box-sizing:border-box}
+.ink-controls button {
+  font:inherit;
+  color:inherit;
+  background:none;
+  padding:0;
+  margin:0;
+  cursor:pointer;
+  pointer-events:auto;
+  touch-action:manipulation;
+  border:none;
+  border-radius:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  white-space:nowrap;
+}
+.ink-controls svg {width:21px;height:21px;fill:currentColor;pointer-events:none}
+.ink-controls .line {stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round}
+.ink-controls button:focus-visible,.ink-controls.controller button:focus {outline:2px solid var(--pop);outline-offset:3px}
+.ink-controls kbd {
+  font:italic 800 14px/1 'Barlow Condensed',sans-serif;
+  text-transform:uppercase;
+  letter-spacing:.03em;
+  border:1px solid;
+  border-radius:3px;
+  padding:2px 5px;
+  min-width:21px;
+  text-align:center;
+}
+.ink-controls .cue,.ink-controls output {
+  position:absolute;
+  bottom:calc(var(--bottom) + clamp(14px,4vh,42px));
+  left:50%;
+  transform:translateX(-50%);
+  padding:9px 22px 10px;
+  background:#161328df;
+  color:#fff3d8;
+  white-space:nowrap;
+  clip-path:polygon(.5% 5%,99.9% 0,99.2% 92%,97% 93%,98% 95%,0 100%,1% 34%);
+  font-size:14px;
+}
+.ink-controls output:empty {display:none}
+.ink-controls .cue {animation:ink-cue 7s ease both;transition:opacity .38s}
+.ink-controls .cue.done {animation:none;opacity:0}
+.ink-controls .cue>div,.ink-controls .cue span {display:flex;align-items:center;gap:6px}
+.ink-controls .cue i {font-style:normal}
+.ink-controls .cue :is(.keys,.gamepad) {gap:20px}
+.ink-controls .cue kbd {background:var(--sheet);color:var(--ink);border:0;padding:3px 6px}
+.ink-controls .cue span:nth-child(3) kbd {background:var(--sun)}
+.ink-controls .cue svg {color:var(--sun);width:20px}
+@keyframes ink-cue {
+  0%,8%,100% {opacity:0}
+  15%,89% {opacity:1}
+}
+/* A wide screen has room for one more key on the strip. */
+@media (max-width:1149px) {
+  .ink-controls .cue .roomy {display:none}
+}
+@media (max-width:990px) {
+  .ink-controls .cue :is(.keys,.gamepad) {gap:12px}
+}
+@media (max-width:820px) {
+  .ink-controls .cue .keys {display:grid;grid-template-columns:repeat(4,auto);gap:7px 12px}
+}
+@media (max-width:530px) {
+  .ink-controls .cue .keys {display:grid;grid-template-columns:repeat(3,auto);gap:7px 12px}
+  .ink-controls .cue .keys i {display:none}
+}
+@media (max-width:460px) {
+  .ink-controls .cue i {display:none}
+}
+@media (max-width:370px) {
+  .ink-controls .cue {padding-inline:10px}
+  .ink-controls .cue :is(.keys,.gamepad) {gap:7px;font-size:13px}
+}
+/* While paused, the strip shows again under the card for a keyboard or a
+   gamepad, less what the card shows with its own key, wherever there is
+   room for it below the card. Touch has its buttons on the screen. */
+.ink-controls dialog .cue {position:fixed;animation:none;opacity:1;pointer-events:none}
+.ink-controls dialog:not(.card) .cue,.ink-controls.touch dialog .cue,.ink-controls dialog .cue .menu-key {display:none}
+@media (max-height:575px) {
+  .ink-controls dialog .cue {display:none}
+}
+.ink-controls.touch :is(.cue,output) {
+  top:calc(16px + var(--top));
+  bottom:auto;
+  left:calc(50% + (var(--left) - var(--right))/2 - 12px);
+}
+
+/* Thumb pads. The centre travels under the thumb while the ring stays put. */
+.ink-controls .play button {
+  position:absolute;
+  touch-action:none;
+  opacity:.66;
+  color:#fff2d9;
+  transition:opacity .13s;
+}
+.ink-controls .rim {position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.ink-controls .play button svg:last-child {width:53%;height:53%}
+/* Under the city switcher, at the right edge (live.js puts it under the
+   count too). On a desktop it waits there unseen for a mouse. */
+.ink-controls .play .pause {
+  top:calc(var(--top) + 58px);
+  right:calc(var(--right) + 14px);
+  width:46px;
+  height:46px;
+  opacity:.65;
+}
+.ink-controls:not(.touch) .pause {opacity:0}
+/* In a frame, the page's link to the full game (src/card.js) holds the
+   top-right corner: pause moves below it, or beside it on a narrow card,
+   where the link shows its icon alone. */
+body:has(>#open-full) .ink-controls .play .pause {top:calc(var(--top) + 50px)}
+@media (max-width:419px) {
+  body:has(>#open-full) .ink-controls .play .pause {top:calc(var(--top) + 8px);right:calc(var(--right) + 48px);width:40px;height:40px}
+}
+.ink-controls .play button:focus-visible {opacity:1}
+@media (hover:hover) {
+  .ink-controls .play button:hover {opacity:1}
+}
+.ink-controls .play button.down {opacity:1;color:var(--sun)}
+.ink-controls .down .rim {transform:scale(1.08) rotate(-7deg)}
+.ink-controls .down .rim path:first-child {fill-opacity:.8}
+/* A pressed action button reads at a glance, past the thumb on it: it
+   swells, fills and glows, at once. */
+.ink-controls .pad button {transition:opacity .13s,transform .07s}
+.ink-controls .pad button.down {transform:scale(1.14);filter:drop-shadow(0 0 9px #ffb347cc)}
+.ink-controls .pad .down .rim path:first-child {fill:var(--sun);fill-opacity:.42}
+@media (prefers-reduced-motion:reduce) {
+  .ink-controls .pad button {transition:none}
+  .ink-controls .pad button.down {transform:none}
+}
+/* The action buttons are one cluster under the right thumb: Swing where
+   the thumb rests, Jump above it and Dive below, each a short slide from
+   Swing and clear of a sideways throw. `--u` scales the lot. */
+.ink-controls .pad {
+  --edge:clamp(18px,5vw,60px);
+  --base:clamp(20px,6vh,64px);
+  --bx:calc(var(--right) + var(--edge));
+  --by:calc(var(--bottom) + var(--base));
+  --u:1;
+}
+.ink-controls [data-hold="grip"] {
+  right:calc(var(--bx) + 22px*var(--u));
+  bottom:calc(var(--by) + 73px*var(--u));
+  width:calc(92px*var(--u));
+  height:calc(92px*var(--u));
+}
+.ink-controls [data-hold="jump"],.ink-controls [data-hold="dive"] {width:calc(62px*var(--u));height:calc(62px*var(--u))}
+.ink-controls [data-hold="jump"] {right:calc(var(--bx) + 6px*var(--u));bottom:calc(var(--by) + 174px*var(--u))}
+.ink-controls [data-hold="dive"] {right:calc(var(--bx) + 83px*var(--u));bottom:calc(var(--by) + 8px*var(--u))}
+.ink-controls .stick {
+  display:grid;
+  place-items:center;
+  position:absolute;
+  bottom:calc(var(--by) + 3px);
+  left:calc(var(--left) + var(--edge) + 8px);
+  width:104px;
+  height:104px;
+  opacity:.35;
+}
+.ink-controls .stick.moving {inset:-52px auto auto -52px;opacity:.73}
+.ink-controls .stick.run {color:var(--sun);opacity:.95}
+.ink-controls .stick i {
+  width:31px;
+  height:31px;
+  background:currentColor;
+  border-radius:48% 53% 45% 56%;
+  box-shadow:1px 1px 3px #190e31aa;
+}
+@media (max-width:370px) {
+  .ink-controls .pad {--edge:8px}
+  .ink-controls.touch .cue {left:42%;font-size:13px}
+}
+@media (max-height:350px) {
+  .ink-controls .pad {--base:10px;--u:.88}
+}
+/* Small frames: the cluster shrinks to stand clear of the pause button. */
+@media (max-height:300px) {
+  .ink-controls .pad {--u:.78}
+}
+@media (max-height:240px) {
+  .ink-controls .pad {--u:.6}
+}
+
+/* The pause card sits at the edge of a still frame. */
+.ink-controls dialog {
+  position:fixed;
+  color:var(--ink);
+  background:none;
+  pointer-events:auto;
+  border:none;
+  width:364px;
+  max-width:calc(100% - var(--left) - var(--right) - 20px);
+  max-height:calc(100% - var(--top) - var(--bottom) - 16px);
+  inset:var(--top) var(--right) var(--bottom) var(--left);
+  padding:9px;
+  margin:auto clamp(10px,5vw,96px) auto auto;
+  overflow:auto;
+  overscroll-behavior:contain;
+  touch-action:pan-y;
+}
+.ink-controls dialog::backdrop {background:#100c2461}
+.ink-controls article {
+  position:relative;
+  padding:24px 24px 20px;
+  background:radial-gradient(ellipse at 12% 18%,#fff5d9 7%,transparent 63%), var(--sheet);
+  box-shadow:-2px 2px #1d1a36,2px 2px #1d1a36,4px 6px var(--pop);
+  transform:rotate(-.55deg);
+}
+.ink-controls article::before {
+  content:'';
+  position:absolute;
+  inset:0;
+  background:radial-gradient(#b43d3755 .85px,transparent 1px) 0 0 / 4px 4px;
+  mask-image:linear-gradient(218deg,#0005 0%,transparent 23%,transparent 73%,#000b 100%);
+  pointer-events:none;
+}
+.ink-controls header {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin:0 0 6px;
+  padding-bottom:15px;
+  position:relative;
+}
+.ink-controls header::after {
+  content:'';
+  position:absolute;
+  height:5px;
+  background:var(--ink);
+  inset:auto 0 0;
+  clip-path:polygon(0 0,21% 22%,18% 9%,75% 38%,99% 28%,84% 46%,100% 62%,97% 86%,49% 76%,16% 71%,4% 100%,2% 76%);
+}
+.ink-controls h2 {
+  font:italic 800 41px/.94 'Barlow Condensed',sans-serif;
+  letter-spacing:-.025em;
+  text-transform:uppercase;
+  margin:0;
+  text-shadow:-1.8px 1px #ff9f74;
+}
+.ink-controls header button {
+  height:42px;
+  padding:0 13px;
+  color:var(--sheet);
+  background:var(--ink);
+  transform:rotate(1.1deg);
+}
+.ink-controls header button:is(:hover,:active) {background:#473150}
+.ink-controls header button svg {width:16px;color:var(--sun)}
+/* Restart and the Leaderboard: the two things to do, side by side and
+   alike, in the ink outline of the email field below. A third, when the
+   game offers a panel (overlay.js), stands with them: then all three put
+   the mark above the word, and a key in the corner. */
+.ink-controls .actions {display:flex;gap:10px;margin-top:14px}
+.ink-controls .actions button {
+  flex:1 1 0;
+  min-width:0;
+  height:48px;
+  padding:0 6px;
+  gap:7px;
+  position:relative;
+  color:var(--ink);
+  background:#fff8e6;
+  border:2px solid var(--ink);
+  font-size:16px;
+}
+.ink-controls .actions button:is(:hover,:active) {background:#ffe4bd}
+.ink-controls .actions :is(svg,kbd,.swatch) {flex-shrink:0}
+.ink-controls .actions svg {width:20px;height:20px}
+.ink-controls .actions span {overflow:hidden;text-overflow:ellipsis}
+.ink-controls.keys .actions button {justify-content:flex-start;padding-inline:10px}
+.ink-controls .actions kbd {margin-left:auto}
+/* The offered panel's swatch: what it gives (the portrait of the person playing), in a ring of ink. */
+.ink-controls .actions .swatch {width:20px;height:20px;border-radius:50%;border:2px solid var(--ink);background:var(--sun)}
+.ink-controls .actions[data-n="3"] {gap:8px}
+.ink-controls .actions[data-n="3"] button {flex-direction:column;justify-content:center;height:58px;gap:3px;font-size:14px;padding-inline:4px}
+.ink-controls .actions[data-n="3"] kbd {position:absolute;top:3px;right:3px;margin:0;font-size:11px;padding:1px 3px;min-width:0}
+/* The settings: round switches with a short name and the state under it,
+   in one row, or two when there are too many for one (overlay.js counts
+   those on show into --n). A switch that is on is lit; one that is off is
+   faded and its mark struck through. A choice, the sky or the graphics,
+   is lit either way. Each disc is a 44 pixel circle. */
+.ink-controls .settings {
+  --cols:var(--n,5);
+  display:grid;
+  grid-template-columns:repeat(var(--cols),minmax(0,1fr));
+  row-gap:4px;
+  margin:12px -5px 0;
+}
+.ink-controls .settings:is([data-n="7"],[data-n="8"]) {--cols:4}
+@media (max-width:409px) {
+  .ink-controls .settings[data-n="6"] {--cols:3}
+}
+.ink-controls .settings button {
+  flex-direction:column;
+  gap:0;
+  padding:2px 0;
+  white-space:nowrap;
+  color:var(--ink);
+}
+.ink-controls .settings button:is(:hover,:active) svg {box-shadow:0 0 0 3px #db845b55}
+.ink-controls .settings svg {
+  width:44px;
+  height:44px;
+  padding:11px;
+  margin-bottom:2px;
+  border-radius:50%;
+  background:#ffc98b;
+}
+.ink-controls .settings span {font-size:12.5px;line-height:1.1}
+.ink-controls .settings b {
+  font:italic 800 11px/1 'Barlow Condensed',sans-serif;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+}
+.ink-controls .settings .switch[aria-pressed="false"] {color:#73444b}
+.ink-controls .settings .switch[aria-pressed="false"] svg {background:none;box-shadow:inset 0 0 0 1.5px #73444b66;opacity:.8}
+.ink-controls .settings .switch[aria-pressed="false"] b {opacity:.8}
+/* The two links sit on one line, and wrap whole when they don't fit. Each
+   reaches 8px above and below its line, for a finger, without moving it. */
+.ink-controls .credit {grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;margin:12px 0 -6px;font-size:13px;line-height:1}
+.ink-controls .credit a {display:inline-block;margin:-8px 0;padding:12px 8px;color:#73444b;text-decoration:none}
+.ink-controls .credit .dot {color:#73444b99}
+.ink-controls .credit a:is(:hover,:focus-visible) {color:var(--ink);text-decoration:underline}
+/* The sign-up row, under the options, and the same field on the results card. */
+.ink-controls .news {grid-column:1/-1;position:relative;margin-top:12px;padding-top:13px}
+/* The separator: an ink stroke like the one under the heading. */
+.ink-controls .news::before {
+  content:'';
+  position:absolute;
+  inset:0 0 auto;
+  height:4px;
+  background:var(--ink);
+  clip-path:polygon(0 0,21% 22%,18% 9%,75% 38%,99% 28%,84% 46%,100% 62%,97% 86%,49% 76%,16% 71%,4% 100%,2% 76%);
+}
+.ink-controls .signup {position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+.ink-controls .signup label {
+  justify-self:start;
+  font:italic 800 25px/.95 'Barlow Condensed',sans-serif;
+  letter-spacing:-.01em;
+  color:var(--ink);
+  text-shadow:-1.4px 1px #ff9f74;
+}
+.ink-controls .signup .join {display:flex;gap:8px}
+.ink-controls form.signup input {
+  flex:1;
+  min-width:0;
+  height:42px;
+  padding:0 10px;
+  /* Sixteen pixels or more, or a phone zooms the page on focus. */
+  font:500 16px/1 Barlow,sans-serif;
+  letter-spacing:0;
+  color:var(--ink);
+  background:#fff8e6;
+  border:2px solid var(--ink);
+  border-radius:0;
+  outline:none;
+  user-select:text;
+  -webkit-user-select:text;
+  pointer-events:auto;
+}
+.ink-controls form.signup input:focus {box-shadow:3px 3px var(--pop)}
+.ink-controls form.signup input::placeholder {color:#73444b;opacity:.7}
+/* A field people never see or reach. */
+.ink-controls form.signup .hp {
+  position:absolute;
+  width:1px;
+  height:1px;
+  margin:-1px;
+  padding:0;
+  border:0;
+  overflow:hidden;
+  clip-path:inset(50%);
+  opacity:0;
+  pointer-events:none;
+}
+.ink-controls form.signup button {
+  height:42px;
+  min-height:42px;
+  padding:0 16px;
+  color:var(--sheet);
+  background:var(--ink);
+  font:italic 800 20px/1 'Barlow Condensed',sans-serif;
+  text-transform:uppercase;
+}
+.ink-controls form.signup button:is(:hover,:active) {background:#473150}
+.ink-controls form.signup button:disabled {opacity:.6;cursor:default}
+.ink-controls .signup small {font-size:12px;line-height:1.2;color:#73444b}
+.ink-controls .signup .said {font-size:14px;line-height:1.25;color:#5a3340}
+.ink-controls .signup .said:empty {display:none}
+.ink-controls .signup .said.bad {color:#b3262d}
+.ink-controls .signup .said.good {color:var(--ink)}
+/* Once on the list: the same room as the field and the small line, so nothing below moves. */
+.ink-controls .signup .done {
+  display:flex;
+  align-items:center;
+  min-height:62px;
+  font:italic 800 20px/1.1 'Barlow Condensed',sans-serif;
+  text-transform:uppercase;
+}
+.ink-controls .signup .done[hidden] {display:none}
+@media (max-width:720px) {
+  .ink-controls dialog {margin:auto}
+}
+/* A desktop screen: the card as narrow as ever, so each action's key sits
+   in its corner. */
+@media (min-width:540px) and (min-height:576px) {
+  .ink-controls .actions kbd {position:absolute;top:3px;right:3px;margin:0;font-size:11px;padding:1px 3px;min-width:0}
+}
+@media (max-width:370px) {
+  .ink-controls {font-size:14px}
+  .ink-controls article {padding:15px}
+  .ink-controls h2 {font-size:35px}
+  .ink-controls .actions {gap:8px}
+  .ink-controls .actions button {gap:5px;font-size:14px}
+  .ink-controls .actions svg {width:18px;height:18px}
+  .ink-controls .actions[data-n="3"] button {font-size:12.5px;padding-inline:2px}
+  .ink-controls .settings span {font-size:12px}
+}
+/* Too narrow for a key beside each action: a phone, or a small frame. */
+@media (max-width:539px) {
+  .ink-controls .actions kbd {display:none}
+  .ink-controls.keys .actions button {justify-content:center}
+}
+@media (max-height:655px) and (max-width:539px) {
+  .ink-controls article {padding-block:12px}
+  .ink-controls header {padding-bottom:10px}
+  .ink-controls .actions {margin-top:10px}
+  .ink-controls .settings {margin-top:8px}
+  .ink-controls .news {margin-top:8px;padding-top:11px}
+}
+/* On its side: one wider column, all the switches in one row, a lower
+   heading and Get Updates in one band, so the whole card fits a phone. */
+@media (max-height:575px) and (min-width:540px) {
+  .ink-controls dialog {width:600px;margin:auto}
+  .ink-controls article {padding:10px 18px 9px}
+  .ink-controls header {margin-bottom:2px;padding-bottom:7px}
+  .ink-controls h2 {font-size:31px}
+  .ink-controls header button {height:38px}
+  .ink-controls .actions {margin-top:8px}
+  .ink-controls .actions button {height:44px}
+  .ink-controls .actions[data-n="3"] button {flex-direction:row;height:44px;gap:6px}
+  .ink-controls .actions[data-n="3"] kbd {display:none}
+  .ink-controls .settings {--cols:var(--n,5);margin-top:6px}
+  .ink-controls .settings[data-n] {--cols:var(--n)}
+  /* On its side, Get Updates is one band: the label and small line left, the field right. */
+  .ink-controls .news {margin-top:6px;padding-top:9px}
+  .ink-controls .news .signup {grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:20px;row-gap:3px;align-items:center}
+  .ink-controls .news .signup .join,.ink-controls .news .signup .done {grid-column:2;grid-row:1/span 2}
+  .ink-controls .news .signup .done {min-height:42px}
+  .ink-controls .news .signup .said {grid-column:1/-1}
+  .ink-controls .credit {margin-top:4px}
+}
+@media (max-height:575px) and (min-width:540px) and (max-width:639px) {
+  .ink-controls {font-size:14px}
+  .ink-controls article {padding-inline:13px}
+  .ink-controls .actions {gap:8px}
+  .ink-controls .actions button {gap:5px;font-size:15px}
+  .ink-controls .settings span {font-size:12px}
+}
+@media (max-height:370px) and (min-width:540px) {
+  .ink-controls article {padding-block:8px 6px}
+}
+@media (prefers-reduced-motion:reduce) {
+  .ink-controls * {transition:none!important}
+  .ink-controls .cue {animation-timing-function:step-end}
+}

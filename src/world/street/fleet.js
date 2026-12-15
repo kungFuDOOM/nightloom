@@ -1,0 +1,693 @@
+import {
+  DoubleSide, DynamicDrawUsage, Frustum, InstancedBufferAttribute,
+  InstancedBufferGeometry, InstancedMesh, Matrix4, Mesh, PlaneGeometry,
+  ShaderMaterial, Sphere
+} from 'three'
+import { Batch, rng } from '../batch.js'
+import { motor, motorBend, motorPaint, motorShapes } from './motors.js'
+import { haul, haulBend, haulPaint, haulColors } from './haul.js'
+import { annex, avenue, grid, halfRoad, asphalt } from './map.js'
+import { nearby } from './nearby.js'
+import { roadSpray } from './spray.js'
+
+const bodyColors = [
+  0xe4e0cf,0xc1c5cc,0x898d9f,0x434468,0x4d657c,0x333c55,0x385f69,
+  0x902f41,0xc34542,0xd6cabd,0x474352,0x526488,0x735866,0x43736c
+]
+const choose = (a,r) => a[Math.floor(a.length*r())]
+// Compare the swatches together while the street is being laid out.
+// In particular, line up two silvers at one signal and their headlights
+// make them read as the same car, even when the shapes differ.
+const nearbyColors=(a,b)=>b!=null && Math.hypot((a>>16)-(b>>16),
+    ((a>>8)&255)-((b>>8)&255),(a&255)-(b&255))<87
+const enamelAccent=[0x993642,0x357674,0xc0966b,0x3b4f76,0xb4ccd1,0x774360,0xd36a48]
+function respray(car,lead,beside) {
+  if(car.type!=='sedan' && car.type!=='wagon')return
+  for(let j=0;j<enamelAccent.length;j++){
+    if(!nearbyColors(car.paint,lead?.paint) && !nearbyColors(car.paint,beside?.paint))break
+    car.paint=enamelAccent[(car.id*5+3*j)%enamelAccent.length]
+  }
+}
+export function separate(car,lead,beside) {
+  const a=lead?.type,b=beside?.type
+  const type=car.type
+  if((type===a || type===b) && (type==='sedan'||type==='wagon'||type==='taxi')) {
+    const canUseCab=a!=='taxi' && b!=='taxi'
+    if(a!=='sedan' && b!=='sedan') car.type='sedan'
+    else if(canUseCab && (a==='wagon'||b==='wagon'||beside&&car.id%3===0))car.type='taxi'
+    else car.type='wagon'
+    if(car.type==='taxi')car.paint=car.id%2 ? 0xfbc52f : 0xffae1a
+    else if(type==='taxi')car.paint=bodyColors[(car.id*19)%bodyColors.length]
+  }
+  respray(car,lead,beside)
+}
+export const enamel = (type,r) => {
+  if (type === 'bus') return choose([0xeee2ca,0xd8d8e2,0xdedbd2],r)
+  if (type === 'taxi') return choose([0xffae1a,0xf8bf23,0xec941c,0xfbc52f],r)
+  if (type === 'van') return choose([0xd4c6bb,0xf4e4c5,0xb2bfcd,0x436879,0x9a3a45],r)
+  return choose(bodyColors,r)
+}
+const dimensions = {
+  bus:[2.27,3.13,10.66], truck:[2.2,3.04,6.55], van:[2.12,2.27,5.5], wagon:[1.88,1.64,4.6],
+  taxi:[1.88,1.52,4.6], sedan:[1.88,1.46,4.6]
+}
+// Reserve the full curve of the bus nose in traffic. The rider's support
+// ends a little sooner, just where the roof rolls into the windscreen.
+const envelope={...dimensions,bus:[2.42,3.13,11]}
+export const halfLength=type=>envelope[type][2]/2
+// Hood height, cabin width and length, and the roof's offset from the
+// axles' midpoint. Parked vehicles can be climbed from the sidewalk.
+const cabins = {
+  taxi:[.934,1.55,2.12,-.263],
+  truck:[2.37,2.2,4.66,-.875],
+  sedan:[.946,1.53,2.19,-.283],
+  wagon:[.981,1.52,2.63,-.595],
+  van:[1.046,1.805,4.18,-.376]
+}
+
+function parkedBody(ctx,x,z,yaw,size,profile) {
+  const [w,h,d]=size, shape={yaw,grip:false,tag:'parked'}
+  const hood=profile?.[0]??h
+  ctx.solid(x,asphalt+hood/2,z,w,hood,d,shape)
+  if(profile) {
+    const [,width,length,center]=profile
+    ctx.solid(x+Math.sin(yaw)*center,asphalt+(h+hood)/2,z+Math.cos(yaw)*center,width,h-hood,length,shape)
+  }
+}
+
+function parked(ctx,edges,cars,r=rng(914),areas=nearby(338,28)) {
+  for (const e of edges) {
+    if (e.z === -110) continue
+    const start=cars.length
+    const trestle = e.z === -55 || e.z === -29
+    // Fit the pull-ins *between* the concrete shoes of the el columns.
+    const spaces = trestle ? [-18,-1,16] : [-18,-11,-4,3,10,17]
+    for (const slot of spaces) {
+      if (e.shelter && slot > 3 || r() < (e.dist < 75 ? .39 : e.outer ? .61 : .5)) continue
+      const type = choose(['sedan','sedan','wagon','sedan','van','wagon','sedan'], r)
+      const along = (trestle && e.face === 'N' ? -slot : slot) + (r()-.5)*.68
+      const out=5.27+.16*r(), yaw=e.yaw-Math.PI/2+.052*(r()-.5)
+      const dx=Math.sin(e.yaw), dz=Math.cos(e.yaw)
+      const x=e.x+along*dz+out*dx, z=e.z-along*dx+out*dz
+      const fx=Math.sin(yaw),fz=Math.cos(yaw)
+      const paint=enamel(type,r)
+      if(e.bike || e.works&&(slot===-11||slot===-4)) continue
+      const car={x,z,dx:fx,dz:fz,type,paint,id:cars.length}
+      if(cars.length>start)respray(car,cars.at(-1))
+      cars.push(car)
+      parkedBody(ctx,x,z,yaw,dimensions[type],cabins[type])
+    }
+    if(cars.length>start) areas.add({x:e.x,z:e.z,start,end:cars.length})
+  }
+  return areas
+}
+
+// Seconds after the start of the signal cycle for the specified approach.
+// Stagger neighboring junctions so the changes roll down a street in waves.
+export function phase(x,z,alongZ) {
+  return 6.2 + 2.8*Math.sin(.018*x+.028*z) - (alongZ ? 15 : 0)
+}
+const mod = (n,m) => n - m*Math.floor(n/m)
+
+function sideStreet(z,d,avenues) {
+  const stops = []
+  for (const x of (d === 1 ? avenues : [...avenues].reverse()))
+    stops.push([x*d-14.5,phase(x,z,false)])
+  stops.unshift([stops[0][0]-82,0])
+  stops.push([stops.at(-1)[0]+82,0])
+  const lane = z === -42 ? 2.28 : 1.82
+  return {
+    stops, near: Math.abs(z) < 60, side:true, center:z,
+    at(out,i,p) {
+      out[i]=p*d; out[i+1]=z+d*lane; out[i+2]=d; out[i+3]=0
+    }
+  }
+}
+
+// Pair two avenues with a pair of quarter circles on the waterfront.
+// The path parameter is arc length, zero where the first bend begins.
+function uptown(x,d,lane,crossings) {
+  const radius = 12 - d*lane, bend = radius*Math.PI/2, quay = 58
+  const last = bend*2 + quay
+  const stops = []
+  const opposite = x+82*d
+  for (const z of [...crossings].reverse())
+    stops.push([-108-z-halfRoad(z)-5.5,phase(x,z,true)])
+  stops.push([bend+quay-2.5,phase(opposite,-120,true)])
+  for (const z of crossings.slice(1))
+    stops.push([last+z+108-halfRoad(z)-5.5,phase(opposite,z,true)])
+  // At the unsignaled waterfront turns, let buses sweep wide first.
+  for (const j of [crossings.length-1,crossings.length]) {
+    if (d===1 && lane>4) stops[j][1]+=4
+    if (d===1 && lane<4) stops[j][0]-=4
+  }
+  stops.unshift([stops[0][0]-74,0])
+  stops.push([stops.at(-1)[0]+74,0])
+  return {
+    stops, lane, near: Math.abs(x-12)<50, turn:-d, curvature:-d/radius, bend, last, center:x+41*d,
+    at(out,i,p) {
+      let a,b,dx,dz
+      if (p<0) {
+        a=x+lane; b=-108-p; dx=0; dz=-1
+      } else if (p<bend) {
+        const t=p/radius
+        dx=d*Math.sin(t); dz=-Math.cos(t)
+        a=x+d*(12+radius*dz); b=-108-radius*dx*d
+      } else if (p<bend+quay) {
+        a=x+d*(12+p-bend); b=-108-radius; dx=d; dz=0
+      } else if (p<last) {
+        const t=(p-bend-quay)/radius
+        dx=d*Math.cos(t); dz=Math.sin(t)
+        a=opposite-d*(12-radius*dz); b=-108-radius*dx*d
+      } else {
+        a=opposite-lane; b=-108+p-last; dx=0; dz=1
+      }
+      out[i]=a;out[i+1]=b;out[i+2]=dx;out[i+3]=dz
+    }
+  }
+}
+
+// With one queue assigned to each block there is no need to step a
+// simulation. The same timestamp always gives the same poses, even on seek.
+// The queues of a path's blocks first..end: a queue of one to four cars a
+// block, a bus every fourth block on a bus line.
+export function convoys(r,cars,path,busLine,first,end,light=false,sparse=false) {
+  const {near}=path
+  for (let n=first;n<end;n++) {
+    const count = sparse ? 1 : light && !near ? choose([1,1,2,2,2],r)
+      : near ? choose([2,2,3,3,3,4,4],r) : choose([1,2,2,3],r)
+    const bus = busLine && mod(n-path.pad,4)===(path.side?3:1)
+    const group={path,n,line:[],delay:.08+r()*1.24,
+      pace:7.41+.17*Math.sin(cars.length*1.218+path.stops[path.pad+1][1])-(bus?.11:0)}
+    path.groups.push(group)
+    let tail=.6+r()*.6
+    for (let i=0;i<count;i++) {
+      const type=bus && i===0 ? 'bus' :
+        choose(['sedan','taxi','sedan','wagon','van','taxi','sedan','wagon','sedan'],r)
+      const half=halfLength(type), offset=tail+half
+      if (offset+half>29.5) break
+      const car={type,paint:enamel(type,r),offset,id:cars.length,near,curve:path.curvature??0,
+        lag:.041*offset+.09*Math.sin(cars.length*3.39)}
+      // The short delivery trucks take the roomier van slots. Keep a
+      // little more clearance to the windscreen of the car behind.
+      if(type==='van' && i===0 && (path.side||path.turn>0||path.curvature<-.1) && (cars.length*11)%19<11) {
+        car.type='truck'
+        car.paint=haulColors[(cars.length*37)%haulColors.length]
+      }
+      cars.push(car);group.line.push(car)
+      tail=offset+half+1.35+r()*1.24
+    }
+  }
+}
+
+export function traffic(borough=false) {
+  const {avenues,crossings}=grid(borough)
+  const r=rng(72641), paths=[], cars=[]
+  const xPad=(avenues.length-10)/2, zPad=crossings.length-10
+  const route=(...pass)=>convoys(r,cars,...pass)
+  // Address the core groups first. Their IDs and liveries stay constant
+  // as the avenue pairs continue past the original grid in both directions.
+  const extra=[], outer=[], inland=[]
+  function service(path,buses,coreStart=0,coreCount=0,sparse=false,extension=false,lead=0) {
+    paths.push(path)
+    path.groups=[]
+    const pad=(path.side?xPad:zPad)+lead, count=path.stops.length-1
+    path.pad=pad
+    // A whole convoy stays within a 30m tail of the current arc. This broad
+    // phase lets a camera or runner skip all but the nearby stretches.
+    path.bounds=new Float32Array(count*4)
+    for(let j=0;j<count;j++){
+      const a=path.stops[j][0]-30,b=path.stops[j+1][0]
+      path.at(path.bounds,4*j,(a+b)*.5)
+      path.bounds[4*j+2]=.5*(b-a)+1
+    }
+    // The inland stretch joins either end of an avenue pair. Seat those
+    // queues last so the older streets keep their vehicles.
+    if(lead){
+      inland.push([path,buses,0,lead,true,sparse])
+      inland.push([path,buses,count-lead,count,true,sparse])
+    }
+    if(extension){
+      outer.push([path,buses,lead,count-lead,true,sparse])
+      return
+    }
+    if(coreCount) route(path,buses,pad+coreStart,pad+coreStart+coreCount)
+    if(coreStart) extra.push([path,buses,pad,pad+coreStart,true,sparse])
+    extra.push([path,buses,pad+coreStart+coreCount,count-pad,true,sparse])
+    if(pad>lead){
+      outer.push([path,buses,lead,pad,true,sparse])
+      outer.push([path,buses,count-pad,count-lead,true,sparse])
+    }
+  }
+  const south=borough?annex:null
+  for (const d of [-1,1]) {
+    for (const z of crossings.slice(1))
+      service(sideStreet(z,d,avenues),z===-42,z<=257?2:0,z<=257?7:0,false,z>553)
+    // One extra pair at either edge joins the horizon traffic. The core
+    // pairings keep the same waterfront turns when the outer grid is active.
+    const extent=borough?12:4
+    for (let k=-extent;k<=extent;k+=2) {
+      const x=avenue(k+(d===1?0:1)), core=Math.abs(k)<=2, extension=Math.abs(k)>4
+      const far=south && k>=south.west && k<=south.east
+      const lanes=far?[...crossings,...south.crossings]:crossings, lead=far?south.crossings.length:0
+      service(uptown(x,d,1.58,lanes),false,core?4:0,core?13:0,false,extension,lead)
+      if (k===0) service(uptown(x,d,4.66,lanes),true,4,13,false,false,lead)
+      else service(uptown(x,d,4.66,lanes),true,0,0,true,extension,lead)
+    }
+  }
+  for(const pass of extra) route(...pass)
+  for(const pass of outer) route(...pass)
+  if(south) for (const d of [-1,1]) for (const z of south.crossings) {
+    const path=sideStreet(z,d,south.avenues)
+    service(path,false,0,0,false,true)
+    inland.push(outer.pop())
+  }
+  for(const pass of inland) route(...pass)
+  // Give each queue a mix of makes. Work only within the common short
+  // wheelbase so the reservations, turn clearances and timings stay put.
+  let adjacent
+  for(const path of paths){
+    if(path.lane<4)adjacent=new Map(path.groups.map(g=>[g.n,g.line]))
+    for(const {line,n} of path.groups){
+      const parallel=path.lane>4 ? adjacent.get(n) : null
+      for(let j=0;j<line.length;j++) separate(line[j],line[j-1],parallel?.[j])
+    }
+  }
+  return {cars,positions:drive(paths)}
+}
+
+// The poses of the queues on these paths at a time: each queue takes a
+// signal cycle a block, from one stop to the next.
+export function drive(paths) {
+  return function positions(out,time,meters,speed,motion,around,radius=120,active) {
+    if(active) active.length=0
+    const step=Math.floor(time/30), elapsed=time-step*30
+    for (const path of paths) {
+      if(around && Math.abs((path.side?around.z:around.x)-path.center)>radius+(path.side?3:47)) continue
+      const {stops,bounds,groups}=path
+      for (let i=0;i<groups.length;i++) {
+        const {n,line,delay,pace:cruise}=groups[i]
+        // Test the next or previous green as well since the clock of
+        // a junction can be advanced relative to grid time.
+        let j=mod(step+n,stops.length-1)
+        let seconds=elapsed+stops[j][1]-delay
+        if (seconds<0) {
+          j=mod(j-1,stops.length-1)
+          seconds=elapsed+30+stops[j][1]-delay
+        } else if (elapsed-30+stops[j+1][1]-delay>=0) {
+          j=mod(j+1,stops.length-1)
+          seconds=elapsed-30+stops[j][1]-delay
+        }
+        if(around){
+          const dx=bounds[j*4]-around.x,dz=bounds[j*4+1]-around.z
+          if(dx*dx+dz*dz>(radius+bounds[j*4+2])**2) continue
+        }
+        const dist=stops[j+1][0]-stops[j][0]
+        // Let the block ahead begin clearing before a convoy reaches it.
+        // The phase gap is greatest on the short bends beneath the el.
+        const gap=stops[j][1]-stops[j+1][1]
+        const pace=Math.max(5.05,cruise-Math.max(0,gap-3.14)*.49)
+        const duration=dist/pace+4
+        for (const car of line) {
+          const q=Math.max(0,seconds-car.lag)
+          const travel=q<4 ? .125*q*q : q<duration-4 ? q-2 :
+            q<duration ? duration-4-.125*(duration-q)**2 : duration-4
+          const distance=stops[j][0]+pace*travel-car.offset
+          path.at(out,car.id*4,distance)
+          if(active){
+            const dx=out[car.id*4]-around.x,dz=out[car.id*4+1]-around.z
+            if(dx*dx+dz*dz>radius*radius) continue
+            active.push(car.id)
+          }
+          if (meters) meters[car.id]=distance
+          if (speed) speed[car.id]=pace*Math.max(0,Math.min(1,.25*q,.25*(duration-q)))
+          if (motion) {
+            const turning=!path.side && (distance>-19&&distance<path.bend+2
+              || distance>path.last-path.bend-19&&distance<path.last+2)
+            const braking=q<.38 ? 1-q/.38 : Math.max(0,Math.min(1,(q+4.2-duration)*3.5))
+            motion[car.id*2]=braking
+            motion[car.id*2+1]=turning && mod(time*1.34+delay,.94)<.49 ? path.turn : 0
+          }
+        }
+      }
+    }
+  }
+}
+
+// The moving and parked fleet share models. Only the white paint mask gets
+// a custom finish. Parking also dims the light lenses without a second mesh.
+export function vehicleMaterial(ctx,map,bend='') {
+  return ctx.material({
+    dynamic:true,side:DoubleSide,map,
+    bendDecl:'attribute vec4 coat; attribute float travel; attribute vec3 movement; attribute vec3 restyle;',
+    bend:`
+      if (surface.x==3.0 && all(greaterThan(color,vec3(.999))))
+        pigment*=coat.rgb;
+      if (surface.x==15.0) pigment*=coat.w;
+      if (uv.x < -3.5) {
+        // The extra passenger rides only in some taxis.
+        if (coat.g<.72) wp=instanceMatrix[3].xyz;
+      } else if (uv.x < 0.) {
+        vec2 offset=position.yz-vec2(-uv.x,uv.y);
+        float a=-travel/uv.x;
+        vec2 moved=mat2(cos(a),sin(a),-sin(a),cos(a))*offset;
+        wp+=mat3(instanceMatrix)*vec3(0.,moved-offset);
+      }
+      ${bend}
+    `
+  })
+}
+
+function instances(ctx,type,lod,capacity,material,draw) {
+  const b=new Batch()
+  if(draw) draw(b,lod)
+  else if(type==='truck') haul(b,lod)
+  else motor(b,type,0xffffff,lod,false,{taxi:0,sedan:1,wagon:2,van:2,bus:0}[type])
+  capacity=Math.min(capacity,[48,96,176,384][lod])
+  const mesh=new InstancedMesh(b.geometry(),material,capacity)
+  if(!draw && type!=='truck') motorShapes(mesh.geometry,type,lod)
+  const coat=new InstancedBufferAttribute(new Float32Array(4*capacity),4)
+  mesh.geometry.setAttribute('coat',coat)
+  const travel=new InstancedBufferAttribute(new Float32Array(capacity),1)
+  mesh.geometry.setAttribute('travel',travel.setUsage(DynamicDrawUsage))
+  const movement=new InstancedBufferAttribute(new Float32Array(3*capacity),3)
+  mesh.geometry.setAttribute('movement',movement.setUsage(DynamicDrawUsage))
+  mesh.name=type+' · '+lod
+  mesh.frustumCulled=false
+  mesh.userData.dynamic=true
+  mesh.count=0
+  mesh.instanceMatrix.setUsage(DynamicDrawUsage)
+  coat.setUsage(DynamicDrawUsage)
+  ctx.scene.add(mesh)
+  return mesh
+}
+
+// Reserve space for one view per model and detail level. If an unusually
+// dense queue fills it, expand the instance streams on the existing mesh.
+function grow(mesh) {
+  function double(attribute) {
+    const array=new Float32Array(2*attribute.array.length)
+    array.set(attribute.array)
+    return new InstancedBufferAttribute(array,attribute.itemSize).setUsage(DynamicDrawUsage)
+  }
+  mesh.dispose()
+  mesh.geometry.dispose()
+  mesh.instanceMatrix=double(mesh.instanceMatrix)
+  for(const key of ['coat','travel','movement'])
+    mesh.geometry.setAttribute(key,double(mesh.geometry.attributes[key]))
+}
+
+function colliders(cars,positions,sizes=dimensions,profiles=cabins) {
+  const moving=cars.length, current=new Float32Array(moving*4),speed=new Float32Array(moving)
+  const ids=[], nearby=[], boxes=[],top=[]
+  function body(id,y,w,h,d){
+    return {id,x:0,y:asphalt+y,z:0,w,h,d,vx:0,vz:0,omega:0,camera:true,player:true,
+      roof:true,grip:false,r:0,yaw:0,tag:'car'}
+  }
+  for(let i=0;i<moving;i++) {
+    const type=cars[i].type,[w,h,d]=sizes[type], hood=profiles[type]?.[0]??h
+    boxes.push(body(i,hood/2,w,hood,d))
+  }
+  for(let i=0;i<moving;i++){
+    const type=cars[i].type
+    if(!profiles[type]) continue
+    const [hood,w,d]=profiles[type],h=sizes[type][1]
+    top[i]=body(boxes.length,(h+hood)/2,w,h-hood,d)
+    boxes.push(top[i])
+  }
+  return function at(t,position,radius=120) {
+    positions(current,t,null,speed,null,position,radius,position?ids:null)
+    const count=position?ids.length:moving
+    nearby.length=0
+    for (let k=0;k<count;k++) {
+      const i=position?ids[k]:k
+      const j=4*i,x=current[j],z=current[j+1]
+      const box=boxes[i],type=cars[i].type,[w,,d]=sizes[type]
+      const dx=current[j+2], dz=current[j+3], onX=dz===0, turning=!onX&&dx!==0
+      box.x=x;box.z=z;box.w=onX?d:w;box.d=onX?w:d
+      box.yaw=turning?Math.atan2(dx,dz):0
+      box.vx=speed[i]*dx;box.vz=speed[i]*dz
+      box.omega=turning?speed[i]*(cars[i].curve??0):0
+      if(position) nearby.push(box)
+      const cab=top[i]
+      if(!cab) continue
+      const [,width,length,offset]=profiles[type]
+      cab.x=x+dx*offset;cab.z=z+dz*offset
+      cab.w=onX?length:width;cab.d=onX?width:length;cab.yaw=box.yaw
+      // An off-centre passenger compartment sweeps a small extra arc at
+      // the waterfront bends. Riders inherit that tangential velocity.
+      cab.omega=box.omega
+      const drift=box.omega*offset
+      cab.vx=box.vx+drift*dz;cab.vz=box.vz-drift*dx
+      if(position) nearby.push(cab)
+    }
+    return position?nearby:boxes
+  }
+}
+
+function upload(attribute,count) {
+  attribute.clearUpdateRanges()
+  attribute.addUpdateRange(0,attribute.itemSize*count)
+  attribute.needsUpdate=true
+}
+
+// Keep the island and borough route solvers independent. They write into
+// slices of the same buffers so even a busy crossing needs only one set
+// of meshes, vehicle lights, contact shadows and physical support IDs.
+function cityTraffic(borough,island) {
+  const local=traffic(borough)
+  if(!island?.cars?.length)return local
+  const start=local.cars.length,end=start+island.cars.length,visible=[]
+  function positions(out,t,meters,speed,motion,around,radius,active) {
+    if(!around || around.z+radius>=-132) local.positions(out,t,meters,speed,motion,around,radius,active)
+    else if(active) active.length=0
+    if(around && around.z-radius> -645) return
+    visible.length=0
+    island.positions(out.subarray(start*4,end*4),t,meters?.subarray(start,end),
+      speed?.subarray(start,end),motion?.subarray(start*2,end*2),around,radius,active?visible:null)
+    if(active) for(let i=0;i<visible.length;i++) active.push(start+visible[i])
+  }
+  return {cars:local.cars.concat(island.cars),positions}
+}
+
+export function fleet(ctx,edges,lights) {
+  const island=ctx.crossing ? ctx.islandTraffic : null
+  // A map with its own streets brings its own traffic in place of the grid's.
+  const {cars,positions,parked:kerbside}=ctx.mapTraffic??cityTraffic(ctx.borough,island)
+  const custom=island?.models??{}, sizes={...envelope},profiles={...cabins}
+  for(const [type,spec] of Object.entries(custom)){
+    sizes[type]=spec.size
+    profiles[type]=spec.cabin
+  }
+  const query=colliders(cars,positions,{...sizes,bus:dimensions.bus},profiles)
+  // The bridge supplies its own colliders and tangent along the deck. Keep
+  // the IDs after both grids and before the parked cars for the light rig.
+  const bridge=ctx.crossing && ctx.roadPoses && ctx.roadFleet
+  const start=cars.length
+  if(bridge) {
+    ctx.roadVehicles=true
+    for(const car of bridge) cars.push(car)
+  }
+  const moving=cars.length
+  // The mills park after everything older, the island's cars and the
+  // loading-dock trucks included, so every other car keeps its number.
+  const kerbs=rng(914)
+  const areas=parked(ctx,edges.filter(e=>!e.mills),cars,kerbs)
+  for(const car of island?.parked??kerbside??[]) {
+    const {x,z,dx,dz,type}=car,start=cars.length
+    cars.push(car)
+    areas.add({x,z,start,end:start+1})
+    parkedBody(ctx,x,z,Math.atan2(dx,dz),sizes[type],profiles[type])
+  }
+  // Other road users may reserve a few loading-dock vehicles during setup.
+  // Fill their transforms once, after the adjoining blocks have loaded.
+  const freight=ctx.parkedTrucks??=[], firstTruck=cars.length, reserve=16
+  for(let i=0;i<reserve;i++)
+    cars.push({x:0,z:0,dx:0,dz:1,type:'truck',paint:haulColors[0]})
+  parked(ctx,edges.filter(e=>e.mills),cars,kerbs,areas)
+  let loaded=0
+  const poses=new Float32Array(cars.length*4),meters=new Float32Array(moving)
+  const motion=new Float32Array(2*moving)
+  const speed=new Float32Array(moving), passing=[]
+  let road
+  const onBridge=id=>id>=start && id<moving ? road[id-start] : null
+  for(let i=moving;i<cars.length;i++){
+    const {x,z,dx,dz}=cars[i]
+    poses.set([x,z,dx,dz],4*i)
+  }
+  const material=vehicleMaterial(ctx,motorPaint(ctx.borough),motorBend)
+  const cargo=vehicleMaterial(ctx,haulPaint(),haulBend)
+  const shadows=wheelShadows(ctx,cars.length), active=[]
+  const all=[],models={}
+  for (const type of Object.keys(sizes)) {
+    const count=cars.reduce((c,car)=>c+(car.type===type),0)
+    if(!count) continue
+    const spec=custom[type], paint=spec?.material??(type==='truck'?cargo:material)
+    const meshes=[0,1,2,3].map(lod=>instances(ctx,type,lod,count,paint,spec?.draw))
+    all.push(...meshes)
+    const [w,h,d]=sizes[type]
+    const axle=spec?.axle??(type==='bus'?3.05:type==='van'?1.75:type==='truck'?2.04:1.4)
+    const reach=Math.hypot(w/2,Math.max(1,h-1),d/2)+.48
+    models[type]={meshes,axle,reach}
+  }
+  for (let id=0;id<moving;id++) {
+    const type=cars[id].type
+    const w=type==='bus'?.89:type==='van'?.79:type==='truck'?.75:.70
+    const h=type==='bus'?.79:type==='van'?.74:type==='truck'?.8:.68
+    const pair=custom[type]?.lamp
+    lights.auto(id,pair?.[0]??w,pair?.[1]??h,sizes[type][2]/2)
+  }
+
+  const clip=new Matrix4(), frustum=new Frustum(), sphere=new Sphere()
+  const spray=roadSpray(ctx,{cars,models,sizes,poses,speed,motion})
+  const [near,mid,far]=(ctx.low ? [21,52,115] : [33,76,147]).map(range=>range*range)
+  ctx.tick((time,dt,camera)=>{
+    while(loaded<freight.length && loaded<reserve) {
+      const {x,z,yaw=0,paint=haulColors[0]}=freight[loaded]
+      const i=firstTruck+loaded++
+      poses.set([x,z,Math.sin(yaw),Math.cos(yaw)],i*4)
+      cars[i].paint=paint
+      areas.add({x,z,start:i,end:i+1})
+    }
+    const viewer=camera.position
+    const atCurb=viewer.y<12 && viewer.z> -150
+    // The quality setting shortens how far away traffic is animated.
+    const reach=317*(ctx.quality?.crowd??1)
+    positions(poses,time,meters,atCurb?speed:null,motion,viewer,reach,active)
+    passing.length=0
+    if(bridge) {
+      road=ctx.roadPoses(time,viewer)
+      for(let k=0;k<bridge.length;k++) {
+        const p=road[k]
+        if(!p)continue
+        const i=start+k
+        active.push(i)
+        poses[4*i]=p.x; poses[4*i+1]=p.z; poses[4*i+2]=p.dx; poses[4*i+3]=p.dz
+        motion[2*i]=p.brake??0; motion[2*i+1]=p.turn??0
+        meters[i]=p.travel??0
+      }
+    }
+    clip.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse)
+    frustum.setFromProjectionMatrix(clip)
+    for(const group of areas.visible(viewer,frustum)) for(const area of group){
+      if((area.x-viewer.x)**2+(area.z-viewer.z)**2>(reach+21)**2) continue
+      for(let i=area.start;i<area.end;i++) active.push(i)
+    }
+    for (const m of all) m.count=0
+    let contacts=0
+    for (let k=0;k<active.length;k++) {
+      const i=active[k]
+      const car=cars[i], {type,paint}=car
+      const j=i*4, idle=i>=moving
+      const x=poses[j], z=poses[j+1]
+      const deck=onBridge(i), y=deck?.y??asphalt, rise=deck?.rise??0
+      sphere.center.set(x,y+1,z)
+      const model=models[type]
+      sphere.radius=model.reach
+      const d=camera.position.distanceToSquared(sphere.center)
+      if(atCurb && i<start && d<43**2) {
+        if(speed[i]>1)passing.push(i)
+        spray.add(i,frustum)
+      }
+      if (d>310**2 || !frustum.intersectsSphere(sphere)) continue
+      const dx=poses[j+2], dz=poses[j+3]
+      if(d<138**2) {
+        const size=sizes[type]
+        shadows.attributes.pose.setXYZW(contacts,x,z,dx,dz)
+        shadows.attributes.footprint.setXYZ(contacts,size[0]/2,size[2]/2,model.axle)
+        shadows.attributes.grade.setXY(contacts,y,rise)
+        contacts++
+      }
+      const lod=d<near ? 0 : d<mid ? 1 : d<far ? 2 : 3
+      const mesh=model.meshes[lod]
+      if(mesh.count===mesh.instanceMatrix.count)grow(mesh)
+      const dst=mesh.count++
+      const c=rise?1/Math.sqrt(1+rise*rise):1,s=rise*c
+      clip.set(dz,-dx*s,dx*c,x, 0,c,s,y, -dx,-dz*s,dz*c,z, 0,0,0,1)
+      mesh.setMatrixAt(dst,clip)
+      mesh.geometry.attributes.travel.setX(dst,idle?0:meters[i])
+      mesh.geometry.attributes.movement.setXYZ(dst,idle?0:motion[2*i],idle?0:motion[2*i+1],i)
+      mesh.geometry.attributes.coat.setXYZW(dst,(paint>>16)/255,((paint>>8)&255)/255,(paint&255)/255,idle?.13:1)
+    }
+    spray.flush()
+    shadows.instanceCount=contacts
+    if(contacts) {
+      upload(shadows.attributes.pose,contacts)
+      upload(shadows.attributes.footprint,contacts)
+      upload(shadows.attributes.grade,contacts)
+    }
+    for (const m of all) {
+      m.visible=m.count>0
+      if (!m.visible) continue
+      upload(m.instanceMatrix,m.count)
+      upload(m.geometry.attributes.coat,m.count)
+      upload(m.geometry.attributes.travel,m.count)
+      upload(m.geometry.attributes.movement,m.count)
+    }
+  })
+  lights.traffic={poses,active,onBridge,passing,speed,tail:id=>sizes[cars[id].type][2]/2}
+  lights.motion=motion
+  return query
+}
+
+// Feather into the road along the sill, but keep the wheels grounded.
+// Both parked and rolling vehicles use the same one-quad contact print.
+function wheelShadows(ctx,capacity) {
+  const quad=new PlaneGeometry(2,2)
+  const geometry=new InstancedBufferGeometry()
+  geometry.setAttribute('position',quad.attributes.position)
+  geometry.setIndex(quad.index)
+  geometry.instanceCount=0
+  const pose=new InstancedBufferAttribute(new Float32Array(4*capacity),4)
+  const size=new InstancedBufferAttribute(new Float32Array(3*capacity),3)
+  const grade=new InstancedBufferAttribute(new Float32Array(2*capacity),2)
+  geometry.setAttribute('footprint',size.setUsage(DynamicDrawUsage))
+  geometry.setAttribute('grade',grade.setUsage(DynamicDrawUsage))
+  geometry.setAttribute('pose',pose.setUsage(DynamicDrawUsage))
+  const material=new ShaderMaterial({
+    transparent:true,depthWrite:false,
+    vertexShader:`
+      attribute vec4 pose;
+      attribute vec3 footprint;
+      attribute vec2 grade;
+      varying vec2 road;
+      varying vec3 span;
+      varying float weight;
+      void main(){
+        vec2 uvRoad=position.xy*(footprint.xy+.63);
+        vec2 xz=pose.xy+mat2(pose.w,-pose.z,pose.z,pose.w)*vec2(uvRoad.x,-uvRoad.y);
+        vec3 world=vec3(xz.x,grade.x+.038-grade.y*uvRoad.y,xz.y);
+        road=uvRoad;
+        span=footprint;
+        weight=1.-smoothstep(67.,135.,distance(world,cameraPosition));
+        gl_Position=projectionMatrix*viewMatrix*vec4(world,1.);
+      }
+    `,
+    fragmentShader:`
+      varying vec2 road;
+      varying vec3 span;
+      varying float weight;
+      void main(){
+        vec2 size=abs(road);
+        vec2 d=max(vec2(0.),size-span.xy+.36);
+        vec2 axle=size-vec2(span.x-.105,span.z);
+        float pad=1.-smoothstep(.14,.83,length(d));
+        float tire=1.-smoothstep(.11,.37,length(axle));
+        gl_FragColor=vec4(.042,.027,.098,max(.80*pad,.89*tire)*weight);
+      }
+    `
+  })
+  const mesh=new Mesh(geometry,material)
+  mesh.name='Tire shadows'
+  mesh.frustumCulled=false
+  mesh.userData.dynamic=true
+  mesh.renderOrder=-1
+  ctx.scene.add(mesh)
+  return geometry
+}
+
+// Headless movement tests use the same fixed vehicle IDs as the renderer.
+export function movingCars(borough=false) {
+  const {cars,positions}=traffic(borough)
+  return colliders(cars,positions)
+}

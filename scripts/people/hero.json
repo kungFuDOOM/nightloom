@@ -1,0 +1,6 @@
+{
+  "macro": {"gender": 0.0, "age": 0.5, "muscle": 0.62, "weight": 0.48, "height": 0.62, "proportions": 0.75,
+            "african": 0.3, "asian": 0.2, "caucasian": 0.5},
+  "targets": {},
+  "grey": 150
+}

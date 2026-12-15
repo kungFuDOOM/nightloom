@@ -1,20 +1,43 @@
 {
   "name": "nightloom",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
-  "description": "Nightloom - original movement prototype (wall-crawl, silk zip, heat-glide)",
+  "description": "NIGHTLOOM: a painterly, third-person rope-swinging game in the browser. Based on 2.5d by Jake Fitzgerald (earthtojake), MIT.",
+  "license": "MIT",
   "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
-    "dev": "vite",
-    "build": "tsc --noEmit && vite build",
-    "preview": "vite preview"
+    "pack": "node scripts/pack.mjs",
+    "sound": "node scripts/sound/record.mjs",
+    "build": "vite build",
+    "dev": "vite build && vite preview --outDir dist --port 4173",
+    "preview": "vite preview --outDir dist --port 4173",
+    "test": "npm run test:activity && vite build --mode test && node test/browser.mjs --local",
+    "test:activity": "node --test \"test/*.test.mjs\"",
+    "test:footing": "vite build --mode capture && node scripts/replay.mjs --footing --size 800x450",
+    "test:race": "vite build --mode capture && node test/race.mjs",
+    "test:course": "vite build --mode capture && node test/course.mjs",
+    "test:offload": "vite build --mode capture && node test/offload.mjs",
+    "capture": "vite build --mode capture",
+    "island:fetch": "node tools/island/fetch.mjs",
+    "island:data": "node tools/island/build.mjs",
+    "hero": "python3 scripts/hero.py \"$MPFB\"",
+    "generate": "npm run pack && npm run sound && node scripts/generated.mjs"
   },
   "dependencies": {
-    "three": "^0.170.0"
+    "@fontsource/barlow": "5.2.6",
+    "@fontsource/barlow-condensed": "5.2.6",
+    "meshoptimizer": "^1.3.0",
+    "three": "0.180.0"
   },
   "devDependencies": {
-    "@types/three": "^0.170.0",
-    "typescript": "^5.6.0",
-    "vite": "^6.0.0"
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
+    "playwright-core": "^1.56.1",
+    "sharp": "^0.35.6",
+    "vite": "^7.2.2"
   }
 }

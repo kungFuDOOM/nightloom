@@ -1,0 +1,136 @@
+/* The Character panel: in the pause card, placed just as the menu is, on
+   every screen, while a person or a set is tried on. Three swatches a row, each a 44 pixel target or
+   larger, named, a locked one with what it asks for. */
+.ink-controls dialog:has(>.panel:not([hidden])>.outfits)::backdrop {background:#100c2418}
+.ink-controls .outfits {outline:none}
+.ink-controls .outfits header {margin:0;padding-bottom:11px}
+.ink-controls .outfits h2 {font-size:34px}
+.ink-controls .outfits header button {height:44px;min-height:44px}
+.ink-controls .wardrobe {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 6px;margin-top:10px}
+.ink-controls .outfits .swatch {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-start;
+  gap:2px;
+  min-height:96px;
+  padding:6px 2px 5px;
+  color:var(--ink);
+}
+.ink-controls .outfits .swatch:is(:hover,:active) {background:#db845b26}
+.ink-controls .outfits .swatch i {
+  position:relative;
+  flex:none;
+  width:46px;
+  height:46px;
+  margin-bottom:3px;
+  border-radius:48% 53% 45% 56%;
+  background:linear-gradient(135deg,var(--main) 0 58%,var(--accent) 58%);
+  box-shadow:0 0 0 1.5px var(--ink);
+  transform:rotate(-8deg);
+}
+.ink-controls .outfits .swatch[aria-pressed="true"] i {box-shadow:0 0 0 2.5px var(--sheet),0 0 0 5px var(--ink)}
+.ink-controls .outfits .swatch[aria-pressed="true"] b::after {content:' \2713'}
+.ink-controls .outfits .swatch b {font:italic 800 16px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.02em}
+.ink-controls .outfits .swatch small {font-size:11.5px;line-height:1.1;color:#73444b;text-align:center}
+.ink-controls .outfits .swatch[aria-disabled="true"] i {filter:saturate(.45) brightness(.8)}
+.ink-controls .outfits .swatch[aria-disabled="true"] b {opacity:.7}
+.ink-controls .outfits .swatch .lock {
+  position:absolute;
+  width:22px;
+  height:22px;
+  inset:0;
+  margin:auto;
+  padding:3px;
+  border-radius:50%;
+  color:var(--sheet);
+  background:var(--ink);
+  transform:rotate(8deg);
+}
+.ink-controls .outfits .swatch .lock path {fill:currentColor}
+.ink-controls .outfits .swatch .lock .line {fill:none;stroke:currentColor;stroke-width:2.6}
+.ink-controls .outfit-say {min-height:18px;margin:6px 0 0;font:500 14px/1.25 Barlow,sans-serif;text-align:center}
+.ink-controls .outfit-say.locked {color:#b3262d}
+/* On a short screen held upright, closer set. */
+@media (max-width:539px) and (max-height:700px) {
+  .ink-controls .outfits {padding-block:12px}
+  .ink-controls .outfits h2 {font-size:30px}
+  .ink-controls .outfits header {padding-bottom:8px}
+  .ink-controls .wardrobe {margin-top:6px;row-gap:0}
+  .ink-controls .outfits .swatch {min-height:84px;padding-block:4px 3px}
+  .ink-controls .outfits .swatch i {width:40px;height:40px}
+  .ink-controls .outfit-say {margin-top:2px}
+}
+/* On its side, closer set. */
+@media (max-height:575px) and (min-width:540px) {
+  .ink-controls .outfits {display:block}
+  .ink-controls .outfits h2 {font-size:28px}
+  .ink-controls .outfits header {padding-bottom:7px}
+  .ink-controls .outfits header button {height:44px;min-height:44px}
+  .ink-controls .wardrobe {margin-top:4px;row-gap:0}
+  .ink-controls .outfits .swatch {min-height:82px;padding-block:3px}
+  .ink-controls .outfits .swatch i {width:40px;height:40px}
+  .ink-controls .outfit-say {margin-top:0}
+}
+/* A phone on its side: all six outfits in one row. */
+@media (max-height:440px) and (min-width:540px) {
+  .ink-controls .wardrobe {grid-template-columns:repeat(6,minmax(0,1fr))}
+  .ink-controls .outfits .swatch {min-height:76px}
+  .ink-controls .outfits .swatch small {font-size:10.5px;white-space:normal;max-width:100%}
+}
+@media (max-height:340px) and (min-width:540px) {
+  .ink-controls .outfits .swatch {min-height:74px}
+  .ink-controls .outfits .swatch i {width:34px;height:34px;margin-bottom:1px}
+  .ink-controls .outfits header {padding-bottom:5px}
+}
+/* The section heads, and the rope colors: one row of six. */
+.ink-controls .outfits h3 {margin:10px 0 0;font:500 13px/1.2 Barlow,sans-serif;color:#73444b;text-transform:uppercase;letter-spacing:.06em}
+.ink-controls .webs {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;margin-top:2px}
+.ink-controls .outfits .swatch.web {min-height:64px;padding-block:4px 3px}
+.ink-controls .outfits .swatch.web i {
+  width:34px;
+  height:34px;
+  margin-bottom:2px;
+  background:radial-gradient(circle at 50% 50%,transparent 30%,var(--main) 31% 64%,transparent 65%),#2a2146;
+}
+.ink-controls .outfits .swatch.web b {font-size:14px}
+@media (max-width:539px) and (max-height:700px) {
+  .ink-controls .outfits h3 {margin-top:4px}
+  .ink-controls .outfits .swatch.web {min-height:56px}
+  .ink-controls .outfits .swatch.web i {width:30px;height:30px}
+}
+@media (max-height:575px) and (min-width:540px) {
+  .ink-controls .outfits h3 {margin-top:3px}
+  .ink-controls .outfits .swatch.web {min-height:52px;padding-block:2px}
+  .ink-controls .outfits .swatch.web i {width:28px;height:28px;margin-bottom:1px}
+}
+/* The people: one row, a round portrait each over the name. */
+.ink-controls .people {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;margin-top:2px}
+.ink-controls .outfits .swatch.person {min-height:76px;padding-block:4px 3px}
+.ink-controls .outfits .swatch.person i {
+  width:52px;
+  height:52px;
+  margin-bottom:2px;
+  border-radius:50%;
+  overflow:hidden;
+  background:#2a2146;
+}
+.ink-controls .outfits .swatch.person img {display:block;width:100%;height:100%;object-fit:cover}
+.ink-controls .outfits .swatch.person b {font-size:14px}
+@media (max-width:539px) and (max-height:700px) {
+  .ink-controls .outfits .swatch.person {min-height:66px}
+  .ink-controls .outfits .swatch.person i {width:44px;height:44px}
+}
+@media (max-height:575px) and (min-width:540px) {
+  .ink-controls .outfits .swatch.person {min-height:58px;padding-block:2px}
+  .ink-controls .outfits .swatch.person i {width:40px;height:40px;margin-bottom:1px}
+}
+/* A small phone on its side: lower rows, so the whole panel fits. */
+@media (max-height:400px) and (min-width:540px) {
+  .ink-controls .outfits .swatch {min-height:64px}
+  .ink-controls .outfits .swatch.person {min-height:54px}
+  .ink-controls .outfits .swatch.web {min-height:48px}
+  .ink-controls .outfits .swatch i {width:34px;height:34px;margin-bottom:1px}
+  .ink-controls .outfits .swatch.person i {width:36px;height:36px}
+  .ink-controls .outfit-say {min-height:14px;font-size:13px;line-height:1.1}
+}
