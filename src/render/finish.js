@@ -1,6 +1,6 @@
 import * as T from 'three'
 import frag from './finish.frag?raw'
-import {loom} from './loom.js'
+import {loom,grade,gradeTier} from './loom.js'
 import dust from './dust.frag?raw'
 import wet from './puddles.frag?raw'
 import {gesture} from './gesture.js'
@@ -76,6 +76,7 @@ export function film(ctx){
     Object.assign(scatter.defines,{OWN_PLAN:1,'PLAN(q)':'.5+((q)-planCentre)*planScale'})
     scatter.needsUpdate=true
   }
+  gradeTier(!!low)
   const gestureLayer=gesture(ctx,hdr,quad)
   const climbing=wallShade()
   const surface=frag.replace('/* actor */',()=>edgeActor).replace('/* water */',()=>wet)
@@ -84,7 +85,7 @@ export function film(ctx){
   const output=new T.ShaderMaterial({vertexShader:quad,fragmentShader:surface,depthTest:false,depthWrite:false,
     defines:low?{SHORT_TRACE:1}:{},
     uniforms:{...lens,...gestureLayer.uniforms,...climbing.uniforms,film:value(hdr.texture),stepSize:value(new T.Vector2()),
-      loom,rain:ctx.rain,rainy:value(false),
+      loom,grade,rain:ctx.rain,rainy:value(false),
       shafts:value(rays.texture),reflected:value(rays.textures[1]),shaftPx:value(new T.Vector2()),
       aura1:value(pyramid[1].texture),aura2:value(pyramid[2].texture),aura3:value(pyramid[3].texture),aura4:value(pyramid[5].texture)}})
   const plane=new T.Mesh(new T.PlaneGeometry(2,2),blit)

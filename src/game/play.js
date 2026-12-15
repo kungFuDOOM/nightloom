@@ -28,6 +28,8 @@ export function play(ctx,asset,first){
   const routes=createRoutes(ctx)
   const shade=canyon(ctx.towers??ctx.shapes,ctx.canyon)
   const standoff=onSigns(ctx)
+  // NIGHTLOOM grades the sunset sky to dusk (render/finish.frag); Sky in
+  // the menu takes it on into full night.
   const state={paused:false,paint:true,night:false,summit:false}
   let frame=0,t=0,twilight=0,origin=0
 

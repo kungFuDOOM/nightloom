@@ -8,6 +8,7 @@ uniform float nearZ,farZ,focus,paint,night,vision,inkLoad;
 uniform vec3 sunRay;
 uniform vec4 press,extra,burst,dash,panel;
 uniform vec2 loom;
+uniform vec4 grade;
 varying vec2 point;
 vec4 filmDepths;
 float actorMask;
@@ -274,13 +275,43 @@ void main(){
   work=edgeActor(work,p,z);
   work=impressionInk(work,p,q,dots,grain);
   if(extra.x>.001)work=flourishes(work,p,grain);
+  // NIGHTLOOM's night grade: the city sinks into deep indigo and charcoal,
+  // mid tones lean teal and the upper ones magenta, and every warm light
+  // (windows, lamps, signs) stays amber and blooms into the fog.
+  if(grade.x>.001){
+    float L=gray(work);
+    float warm=smoothstep(.03,.26,work.r-work.b)*smoothstep(.32,.78,L);
+    float sh=1.-smoothstep(.04,.5,L);
+    vec3 g=work*vec3(.62,.6,.76);
+    g=mix(g,vec3(.05,.045,.1)+g*vec3(.42,.42,.7),sh*.55);
+    // A little more contrast, so the night still reads as drawn.
+    g=max(vec3(0.),(g-.16)*1.12+.16);
+    g+=vec3(-.018,.022,.03)*smoothstep(.12,.36,L)*(1.-smoothstep(.36,.62,L));
+    g+=vec3(.03,-.012,.02)*smoothstep(.42,.74,L)*(1.-warm);
+    g=mix(vec3(gray(g)),g,.8+.45*warm);
+    g=mix(g,work*vec3(1.1,.84,.5)+vec3(.035,.016,0.),warm*.78);
+    // Height fog: thick between the towers' feet, thin over the roofs.
+    vec3 ray=(invProj*vec4(p*2.-1.,0.,1.)).xyz;
+    vec3 at=(world*vec4(ray*(min(z,2600.)/max(1e-4,-ray.z)),1.)).xyz;
+    float fog=(1.-exp(-z/900.))*exp(-max(0.,at.y+19.)/80.)*.5*grade.y;
+    vec3 haze=vec3(.07,.065,.15)+veil*vec3(.55,.36,.2);
+    g=mix(g,haze,fog*(1.-.85*actorMask));
+    // Bloom: the lamps' halo again, warmer, through the screen.
+    g+=veil*vec3(1.,.66,.3)*.3*grade.z*raster*(1.-.5*actorMask);
+    // The hero keeps most of their own colour against the dark.
+    work=mix(work,g,grade.x*(1.-.55*actorMask));
+  }
   #ifndef SHORT_TRACE
   // NIGHTLOOM: a light comic screen in the shadows, and at speed the color
   // plates slip apart towards the frame's edges (misregistration).
   float shadeDots=1.-smoothstep(.12,.5,gray(work));
-  work*=1.-loom.x*.085*shadeDots*clamp(dots+.2,0.,1.)*(1.-.6*actorMask);
-  if(loom.y>.01){
-    vec2 slip=(p-.5)*loom.y*.0065+vec2(loom.y*.0012,0.);
+  work*=1.-loom.x*.16*shadeDots*clamp(dots+.2,0.,1.)*(1.-.6*actorMask);
+  // Mid tones take a magenta screen too, offset from the dark one.
+  float midDots=smoothstep(.18,.4,gray(work))*(1.-smoothstep(.45,.7,gray(work)));
+  work+=vec3(.05,-.01,.04)*loom.x*midDots*clamp(-dots,0.,1.)*(1.-actorMask);
+  float plates=max(loom.y,.22*grade.w*(1.-actorMask));
+  if(plates>.01){
+    vec2 slip=(p-.5)*plates*.0065+vec2(plates*.0012,0.);
     vec3 here=texture2D(film,p).rgb;
     float r=texture2D(film,p+slip).r, b=texture2D(film,p-slip).b;
     vec3 shift=vec3(r-here.r,0.,b-here.b)/(1.+gray(here));

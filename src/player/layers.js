@@ -171,7 +171,7 @@ void main(){
     dye=mix(back,front,ss(-23.,18.,z))*(.92+.31*shade);
     // Nightloom: the suit's trousers read charcoal with a deep-indigo cast,
     // not blue denim. Keep the painted marks; pull their hue to the suit.
-    dye=mix(dye,luma(dye)*vec3(.9,.86,1.14),.68)*.92;
+    dye=mix(dye,luma(dye)*vec3(.9,.86,1.1),.8)*.84;
     float aa=clamp(.45*fwidth(z),.07,4.);
     float seam=z+9.+8.*ss(831.,471.,rest.y)+3.4*sin(.017*rest.y);
     float outer=ss(10.,26.,mark.x);
