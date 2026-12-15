@@ -10,6 +10,7 @@ import { denim, redye } from './denim.js'
 import { dusk, outfit, dress, COAT, NONE } from './wardrobe.js'
 import { layers, depth } from './layers.js'
 import { cavities } from './occlusion.js'
+import { threads, lenses, hood, AMBER } from './nightloom.js'
 import { droplets } from './wet.js'
 import { wallContacts } from './climb.js'
 import { cadence, poseHold } from './cadence.js'
@@ -25,12 +26,17 @@ function assemble(asset, uniforms, look) {
   table.wear(COAT)
   tailor(table)
   table.wear(NONE)
-  const style = look.hair ?? hair
+  // Rook is the NIGHTLOOM hero: a hood instead of hair (other people keep theirs).
+  const style = look.hair ?? (look.portrait ? hair : hood)
   style(table)
   shoes(table)
   table.wear(NONE)
+  threads(table)
+  if (!look.portrait) lenses(table)
   const actor = table.finish(layers(uniforms, look.portrait, look.accent))
-  if (look.accent) accent(actor, look.accent)
+  // Rook's turquoise details turn amber for NIGHTLOOM.
+  const own = look.accent ?? (look.portrait ? null : AMBER)
+  if (own) accent(actor, own)
   cavities(actor.geometry)
   actor.castShadow = true
   actor.customDepthMaterial = depth(uniforms)

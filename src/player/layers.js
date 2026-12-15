@@ -43,7 +43,7 @@ varying vec4 swatch;
 varying vec2 mark, tex, polish;
 varying vec3 rest, toEye, surface;
 const int CLOTH = 0, INK = 1, METAL = 2, RIB = 3, COIL = 4, STROKE = 5;
-const int FACE = 6, HAND = 7, DENIM = 8, JACKET = 9, HOOD = 10, PRINT = 11, LEATHER = 12;
+const int FACE = 6, HAND = 7, DENIM = 8, JACKET = 9, HOOD = 10, PRINT = 11, LEATHER = 12, GLOW = 13;
 `
 
 const vertex = common + /* glsl */`
@@ -452,6 +452,8 @@ void main(){
   float pressure=hair?.44:skin?.42:metal?.28:.65;
   float grain=1.+.114*tooth+.10*fibre*(1.-.63*ss(.11,.82,lamp));
   c*=mix(1.,grain,pressure*paint);
+  // NIGHTLOOM: amber thread, lenses and hood piping glow on their own.
+  if(kind==GLOW) c=dye*(1.25+.45*night)*(.86+.14*edge)+vec3(.10,.05,.0);
   // The opaque figure leaves a coverage mask for the final ink pass.
   gl_FragColor=vec4(max(c,vec3(.005)),0.);
 }

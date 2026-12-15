@@ -202,9 +202,9 @@ test('the Outfit swatches: one a set, named, locks showing their requirement, th
   assert.equal(step(6,1,-COLUMNS),-1)
 })
 
-test('rope colors: white first, blue by default, each named, kept with the outfit',()=>{
+test('rope colors: white first, amber by default (NIGHTLOOM), each named, kept with the outfit',()=>{
   assert.equal(webs[0],white)
-  assert.equal(plain,web('blue'))
+  assert.equal(plain,web('amber'))
   assert.equal(white.name,'White')
   assert.equal(white.id,'white')
   assert.deepEqual(white.tint,[1,1,1])
@@ -297,7 +297,7 @@ test('people: each wears their own outfit until the player picks one, then the p
   for(const p of people){
     assert.ok(outfit(p.outfit)&&!outfit(p.outfit).unlock,p.id+' wears an open outfit of their own')
   }
-  assert.equal(rook.outfit,'tide','a new player starts in Tide')
+  assert.equal(rook.outfit,'loom','a new player starts in Nightloom')
   const store=storage()
   const c=closet({store})
   assert.equal(c.worn,start)

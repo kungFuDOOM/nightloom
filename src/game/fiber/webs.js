@@ -6,16 +6,16 @@
 // goes dim against a lit wall or a dark street.
 export const webs = [
   {id:'white', name:'White', tint:[1,1,1]},
+  {id:'amber', name:'Amber', tint:[1.7,1.02,.42]},
   {id:'blue', name:'Blue', tint:[.48,.95,1.6]},
   {id:'gold', name:'Gold', tint:[1.32,.98,.42]},
   {id:'coral', name:'Coral', tint:[1.5,.84,.7]},
-  {id:'mint', name:'Mint', tint:[.7,1.22,.9]},
   {id:'violet', name:'Violet', tint:[1.18,.86,1.4]},
 ]
 export const web = id => webs.find(r=>r.id === id)
 export const white = webs[0]
 // The rope a player starts with, until they pick one.
-export const plain = web('blue')
+export const plain = web('amber')
 // A swatch for the menu: the white rope's middle tone, scaled.
 export function swatch({tint}) {
   const hex = v => Math.round(255*Math.min(1,v)).toString(16).padStart(2,'0')
