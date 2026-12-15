@@ -18,7 +18,7 @@ function markup(options) {
           <span>${key('E')} Hold to swing</span>
           <span>${key('Space')} Jump</span>
           <span>${key('Q')} Dive</span>
-          <span class="roomy">${key('F')} Face checkpoint</span>
+          <span class="roomy">${key('F')} Face beacon</span>
           <span class="menu-key">${key('Esc')} Menu</span>
         </div>
         <div class="gamepad">

@@ -1,5 +1,6 @@
 // Screenshot a served build in headless Chromium (software WebGL).
-//   node test/shot.mjs URL OUT.png [--swing] [--wait ms]
+//   node test/shot.mjs URL OUT.png [--swing] [--pause] [--clean] [--wait ms]
+// --clean hides the interface, for the share card (scripts/brand.mjs).
 // Waits for the loading screen to finish (#dawn.ready), prints console
 // errors, and with --swing holds W+E to leap off the roof onto a line.
 import {chromium} from 'playwright-core'
@@ -9,6 +10,8 @@ import {join} from 'node:path'
 
 const [url,out]=process.argv.slice(2)
 const swing=process.argv.includes('--swing')
+const pause=process.argv.includes('--pause')
+const clean=process.argv.includes('--clean')
 const waitAt=process.argv.indexOf('--wait')
 const settle=waitAt>0?+process.argv[waitAt+1]:4000
 const cache=join(homedir(),'.cache/ms-playwright')
@@ -32,7 +35,14 @@ if(swing){
   await page.keyboard.down('KeyE')
   await page.waitForTimeout(+process.env.SWING_MS||5000)
 }
+if(clean)await page.addStyleTag({content:'.ink-route,.ink-controls,.ink-city,.ink-live,#loom-pops{display:none!important}'})
 await page.screenshot({path:out,timeout:600000})
+if(pause){
+  // Then the pause card, from the keyboard.
+  await page.keyboard.press('Escape')
+  await page.waitForTimeout(1500)
+  await page.screenshot({path:out.replace(/\.png$/,'-pause.png'),timeout:600000})
+}
 console.log('saved',out)
 console.log(errors.length?'console errors:\n'+errors.join('\n'):'no console errors')
 await browser.close()

@@ -1,24 +1,25 @@
 // Separate pen shapes for the solid marks and the lighter, broken outlines.
+// NIGHTLOOM's own marks: hard-edged, geometric shapes in the HUD's ink.
 const marks = {
-  gauge: '<path d="M2 17A10 10 0 0 1 22 16.4l-3.2.2A6.9 6.9 0 0 0 5.1 17zm8.6-.2 6-8.3-3 9.3a1.8 1.8 0 0 1-3-1Z"/>',
-  grip: '<path d="M1 7C2 25 15 24 19 7 14 19 5 23 1 7ZM21 0c-.5 3.7-1 4-5 5 3.6.3 4.1.5 4.3 4.6.9-3.8 1.6-4 4.7-4.7-3-.4-3.8-1.1-4-4.9ZM2 13q4 14 14 5Q6 29 2 13Z"/>',
-  jump: '<path d="m3 13 8.7-11.5 9.1 11.2-8.6-6.2zM10.8 9l2.7.1-1.3 13-.9-9.3zm-4.1 4.2 1.3-1.4.2 6.4zm9.5-1.6 1.4 1.7-1.8 6.1z"/>',
-  dive: '<path d="m3 10.4 9 5.3 9-5.7-8.9 10.2zm2.2-6 6.7 3.8 7.4-4-7.2 8.7z"/>',
-  pause: '<path d="m6 4 4.4-.5L9 20.6l-4 .5zm8-1 4.6-.3-1 17-4.3.4z"/>',
-  play: '<path d="M5 2.3 21.6 12 4.1 22.5z"/>',
-  sound: '<path d="m1 9 5.3-.4L12 3.7l-.7 16.6-5.6-4.7-4.8-.2z"/><path class="line" d="M15 8.6q4 3.5-.3 7.2m3.6-10.5q7 6.9-.2 13"/>',
-  muted: '<path d="m1 9 5.3-.4L12 3.7l-.7 16.6-5.6-4.7-4.8-.2z"/><path class="line" d="m15.6 9.2 6.5 6m-.2-6.4-6.8 6.9"/>',
-  sun: '<path d="M5 15a7 7 0 0 1 14 0zM1 17l22-.5-.2 2-22-.3zm5 4.2 11.6-.7-1 1.9z"/><path class="line" d="m12 5 .2-3M6 7 4 4m14 3 2.5-3M3 11l-2.1-1m20.2 1 2-1"/>',
-  moon: '<path d="M21 15A10 10 0 0 1 9 2C-.5 4-.5 18 8.1 21c5.5 2 11-.6 12.9-6Zm-3-14q0 4-5 4 4 1 4 5 1-4 5-4-4-1-4-5Z"/>',
-  full: '<path class="line" d="m3 9 .5-5.6L9 3m6 .5h6l-.4 6M3 15l.3 5.8L9 21m6 0 5.7-.5L21 15"/>',
-  exit: '<path class="line" d="m3 9 6-.3L9.4 3m6 0v6l5.6.3M3 15l5.7.3L9 21m6 0v-5.7l6-.3"/>',
-  reset: '<path d="M4 10A9.2 9.2 0 0 1 21 8.7c4 13-15 18-18 5.1 6.5 11 18.4 4 15-4.4-2.2-5.7-10-4.7-11.8.8l3.9 1-8.4 1.4L1 4z"/>',
-  trophy: '<path d="M6 2.6 18.3 2l-.6 5.2c3.9-1.7 4.8 2.9-.9 5.3-1 1.6-2.2 2.7-3.6 3.2l.3 2.8 3.3.4.3 2.6-10.5.3.2-2.8 3.5-.4.1-2.8C8.9 15.1 7.7 14 6.8 12.3 1.3 10.1 1.9 5.3 5.8 7.2zm-.1 6.7C4.6 8.3 4 9.2 6 10.4zm12 .2-.1 1.2c1.8-1.1 1.5-2.1.1-1.2z"/>',
+  gauge: '<path d="M2 18a10 10 0 0 1 20 0h-3.6a6.4 6.4 0 0 0-12.8 0z"/><path d="m10.6 17.2 6.8-8.4-4 9.6z"/>',
+  grip: '<path d="m17 1.5 5.5 5.5-5.5 5.5L11.5 7z"/><path class="line" style="stroke-width:3" d="M14.2 9.8 5 19"/><path d="M1.5 18.5 5.5 22.5 8 20l-4-4z"/>',
+  jump: '<path d="m12 2 9 9h-5.6L12 7.6 8.6 11H3z"/><path d="m12 11 9 9h-5.6L12 16.6 8.6 20H3z"/>',
+  dive: '<path d="m12 22-9-9h5.6l3.4 3.4 3.4-3.4H21z"/><path d="m12 13-9-9h5.6L12 7.4 15.4 4H21z"/>',
+  pause: '<path d="M5 3h5v18H5zm9 0h5v18h-5z"/>',
+  play: '<path d="M6 3l15 9-15 9z"/>',
+  sound: '<path d="M2 8.5h4.5L12 4v16l-5.5-4.5H2z"/><path class="line" d="M15.5 8.6a4.8 4.8 0 0 1 0 6.8M18.4 5.6a9 9 0 0 1 0 12.8"/>',
+  muted: '<path d="M2 8.5h4.5L12 4v16l-5.5-4.5H2z"/><path class="line" d="m15.5 9 6 6m0-6-6 6"/>',
+  sun: '<path d="m12 6.5 1.6 3.9 3.9 1.6-3.9 1.6-1.6 3.9-1.6-3.9-3.9-1.6 3.9-1.6z"/><path class="line" d="M12 1.5v2.6M12 19.9v2.6M1.5 12h2.6M19.9 12h2.6M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/>',
+  moon: '<path d="M20.5 15A9 9 0 0 1 9 3.5 9 9 0 1 0 20.5 15z"/><path d="m17 2 .9 2.1L20 5l-2.1.9L17 8l-.9-2.1L14 5l2.1-.9z"/>',
+  full: '<path class="line" d="M3 9V3h6m6 0h6v6M3 15v6h6m12-6v6h-6"/>',
+  exit: '<path class="line" d="M9 3v6H3m12-6v6h6M3 15h6v6m12-6h-6v6"/>',
+  reset: '<path class="line" style="stroke-width:2.6" d="M19.5 13A7.5 7.5 0 1 1 16 6.2"/><path d="M21.5 2.5v8h-8z"/>',
+  trophy: '<path d="M7 3h10v6.5a5 5 0 0 1-10 0zm3.5 12h3v3.5H17V21H7v-2.5h3.5z"/><path class="line" d="M7 5.5H3.5V7A3.5 3.5 0 0 0 7 10.5M17 5.5h3.5V7a3.5 3.5 0 0 1-3.5 3.5"/>',
   // The camera assist: a camera marked A, and struck through when off.
-  auto: '<path class="line" d="M3.2 7.6 14.2 7.2l.3 9.8-11.3.2ZM14.6 10.9 20.8 8l-.2 8.4-5.8-2.8"/><path class="line" style="stroke-width:1.6" d="M6.5 14.5 8.8 9.6l2.3 4.9M7.4 12.9h2.8"/>',
-  manual: '<path class="line" d="M3.2 7.6 14.2 7.2l.3 9.8-11.3.2ZM14.6 10.9 20.8 8l-.2 8.4-5.8-2.8M3 2.8l18 18.4"/><path class="line" style="stroke-width:1.6" d="M6.5 14.5 8.8 9.6l2.3 4.9M7.4 12.9h2.8"/>',
-  pulse: '<path class="line" d="M8.2 3.4 16 3.2l-.3 17.6-7.4-.2ZM3.6 8.2l-.3 7.6M20.6 8l-.2 7.8"/>',
-  still: '<path class="line" d="M8.2 3.4 16 3.2l-.3 17.6-7.4-.2ZM3 2.8l18 18.4"/>'
+  auto: '<path class="line" d="M3 7h11v10H3zm11 4 7-3.5v9L14 13"/><path class="line" style="stroke-width:1.6" d="m6.2 14.6 2.3-5 2.3 5M7 12.9h3"/>',
+  manual: '<path class="line" d="M3 7h11v10H3zm11 4 7-3.5v9L14 13M3 3l18 18"/><path class="line" style="stroke-width:1.6" d="m6.2 14.6 2.3-5 2.3 5M7 12.9h3"/>',
+  pulse: '<path class="line" d="M8 3h8v18H8zM4 8v8M20 8v8"/>',
+  still: '<path class="line" d="M8 3h8v18H8zM3 3l18 18"/>'
 }
 // The author's line at the foot of the pause menu and the race card, with
 // the game's source beside it.
@@ -29,7 +30,8 @@ export const credit = '<small class="credit">'+
 
 export const icon = name => '<svg aria-hidden="true" viewBox="0 0 24 24">'+marks[name]+'</svg>'
 
+// The frame of a touch button: an inked octagon, a comic panel's corner cut.
 export const ring = `<svg class="rim" aria-hidden="true" viewBox="0 0 80 80">
-  <path d="M41 3C19 2 4 19 4 40 3 59 20 77 39 77 62 77 76 59 76.5 39 77 19 61 4 41 3Z" fill="#140f28" fill-opacity=".52"/>
-  <path d="M20 10C3 23 0 46 11 61 33 91 74 71 75 43 77 23 64 8 45 4 72 6 84 35 73 57 60 82 26 84 10 62-1 46 2 22 20 10ZM7 34Q14 1 49 5C32 1 10 10 7 34ZM38 72c16 1 27-8 31-18-5 14-20 21-31 18Z"/>
+  <path d="M25 4h30l21 21v30L55 76H25L4 55V25z" fill="#121118" fill-opacity=".62"/>
+  <path fill-rule="evenodd" d="M25 4h30l21 21v30L55 76H25L4 55V25zm2.5 5L9 27.5v25L27.5 71h25L71 52.5v-25L52.5 9z"/>
 </svg>`

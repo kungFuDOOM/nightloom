@@ -3,22 +3,22 @@
 // once as the city appears. Plain DOM over the canvas; nothing is sent anywhere.
 const style = `
 #loom-pops{position:fixed;inset:0;pointer-events:none;z-index:4;overflow:hidden}
-#loom-pops .pop{position:absolute;left:0;top:0;font:italic 800 clamp(28px,6.4vmin,64px)/1 'Barlow Condensed',Impact,sans-serif;
-  letter-spacing:.04em;color:#ffb347;-webkit-text-stroke:.09em #15122a;paint-order:stroke fill;
-  text-shadow:.07em .08em 0 #15122a,0 0 .5em #ff9a2a66;white-space:nowrap;
+#loom-pops .pop{position:absolute;left:0;top:0;font:400 clamp(28px,6.4vmin,64px)/1 Bangers,Impact,sans-serif;
+  letter-spacing:.04em;color:#ffb22e;-webkit-text-stroke:.09em #07060b;paint-order:stroke fill;
+  text-shadow:.07em .08em 0 #07060b,0 0 .5em #ffb22e66;white-space:nowrap;
   animation:loom-pop .9s cubic-bezier(.2,1.6,.4,1) forwards;will-change:transform,opacity}
-#loom-pops .pop.cool{color:#ffe1a8}
+#loom-pops .pop.cool{color:#ffd27a}
 @keyframes loom-pop{
   0%{transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(.2);opacity:0}
   18%{transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(1.12);opacity:1}
   70%{transform:translate(var(--x),calc(var(--y) - 10px)) rotate(var(--r)) scale(1);opacity:1}
   100%{transform:translate(var(--x),calc(var(--y) - 26px)) rotate(var(--r)) scale(.92);opacity:0}}
 #loom-title{position:fixed;inset:0;display:grid;place-content:start center;padding-top:9vh;justify-items:center;gap:.6em;z-index:5;
-  pointer-events:none;transition:opacity 1.1s ease;background:radial-gradient(ellipse at 50% 16%,#14112a99 0,#14112a00 52%)}
-#loom-title h2{margin:0;font:italic 800 clamp(54px,14vmin,150px)/.9 'Barlow Condensed',Impact,sans-serif;letter-spacing:.06em;
-  color:#ffb347;-webkit-text-stroke:.05em #15122a;paint-order:stroke fill;text-shadow:.05em .06em 0 #15122a,0 0 .6em #ff9a2a55}
-#loom-title p{margin:0;padding:.35em .9em;background:#15122ad0;color:#ffe7c4;transform:rotate(-1.5deg);
-  font:600 clamp(14px,2.6vmin,22px)/1.2 Barlow,system-ui,sans-serif;letter-spacing:.03em}
+  pointer-events:none;transition:opacity 1.1s ease;background:radial-gradient(ellipse at 50% 16%,#0b0a1299 0,#0b0a1200 52%)}
+#loom-title h2{margin:0;font:400 clamp(54px,14vmin,150px)/.9 Bangers,Impact,sans-serif;letter-spacing:.06em;
+  color:#ffb22e;-webkit-text-stroke:.05em #07060b;paint-order:stroke fill;text-shadow:.05em .06em 0 #07060b,0 0 .6em #ffb22e55}
+#loom-title p{margin:0;padding:.35em .9em;background:#07060bd0;color:#f3ead8;transform:rotate(-1.5deg);
+  font:600 clamp(14px,2.6vmin,22px)/1.2 'Chakra Petch',system-ui,sans-serif;letter-spacing:.03em}
 #loom-title.gone{opacity:0}
 @media (prefers-reduced-motion:reduce){#loom-pops .pop{animation-duration:.01s}}
 `

@@ -1,5 +1,7 @@
-@import '@fontsource/barlow/latin-500.css';
-@import '@fontsource/barlow-condensed/latin-800-italic.css';
+@import '@fontsource/chakra-petch/latin-500.css';
+@import '@fontsource/chakra-petch/latin-600.css';
+@import '@fontsource/chakra-petch/latin-700.css';
+@import '@fontsource/bangers/latin-400.css';
 
 .play-surface {
   touch-action:none;
@@ -9,10 +11,10 @@
 }
 .play-surface.looking {cursor:grabbing}
 .ink-controls {
-  --ink:#201b34;
-  --sheet:#ffedcf;
-  --sun:#ffbd75;
-  --pop:#ef6161;
+  --ink:#121118;
+  --sheet:#f3ead8;
+  --sun:#ffb22e;
+  --pop:#ffb22e;
   --left:env(safe-area-inset-left,0px);
   --right:env(safe-area-inset-right,0px);
   --top:env(safe-area-inset-top,0px);
@@ -22,7 +24,7 @@
   z-index:2;
   pointer-events:none;
   color:var(--sheet);
-  font:500 15px/1.3 Barlow,sans-serif;
+  font:500 15px/1.3 'Chakra Petch',sans-serif;
   user-select:none;
   -webkit-user-select:none;
   -webkit-touch-callout:none;
@@ -56,7 +58,7 @@
 .ink-controls .line {stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round}
 .ink-controls button:focus-visible,.ink-controls.controller button:focus {outline:2px solid var(--pop);outline-offset:3px}
 .ink-controls kbd {
-  font:italic 800 14px/1 'Barlow Condensed',sans-serif;
+  font:400 14px/1 Bangers,sans-serif;
   text-transform:uppercase;
   letter-spacing:.03em;
   border:1px solid;
@@ -71,8 +73,8 @@
   left:50%;
   transform:translateX(-50%);
   padding:9px 22px 10px;
-  background:#161328df;
-  color:#fff3d8;
+  background:#121118df;
+  color:#f3ead8;
   white-space:nowrap;
   clip-path:polygon(.5% 5%,99.9% 0,99.2% 92%,97% 93%,98% 95%,0 100%,1% 34%);
   font-size:14px;
@@ -130,7 +132,7 @@
   position:absolute;
   touch-action:none;
   opacity:.66;
-  color:#fff2d9;
+  color:#f3ead8;
   transition:opacity .13s;
 }
 .ink-controls .rim {position:absolute;inset:0;width:100%;height:100%;z-index:-1}
@@ -162,7 +164,7 @@ body:has(>#open-full) .ink-controls .play .pause {top:calc(var(--top) + 50px)}
 /* A pressed action button reads at a glance, past the thumb on it: it
    swells, fills and glows, at once. */
 .ink-controls .pad button {transition:opacity .13s,transform .07s}
-.ink-controls .pad button.down {transform:scale(1.14);filter:drop-shadow(0 0 9px #ffb347cc)}
+.ink-controls .pad button.down {transform:scale(1.14);filter:drop-shadow(0 0 9px #ffb22ecc)}
 .ink-controls .pad .down .rim path:first-child {fill:var(--sun);fill-opacity:.42}
 @media (prefers-reduced-motion:reduce) {
   .ink-controls .pad button {transition:none}
@@ -204,7 +206,7 @@ body:has(>#open-full) .ink-controls .play .pause {top:calc(var(--top) + 50px)}
   height:31px;
   background:currentColor;
   border-radius:48% 53% 45% 56%;
-  box-shadow:1px 1px 3px #190e31aa;
+  box-shadow:1px 1px 3px #07060baa;
 }
 @media (max-width:370px) {
   .ink-controls .pad {--edge:8px}
@@ -238,12 +240,12 @@ body:has(>#open-full) .ink-controls .play .pause {top:calc(var(--top) + 50px)}
   overscroll-behavior:contain;
   touch-action:pan-y;
 }
-.ink-controls dialog::backdrop {background:#100c2461}
+.ink-controls dialog::backdrop {background:#07060b61}
 .ink-controls article {
   position:relative;
   padding:24px 24px 20px;
-  background:radial-gradient(ellipse at 12% 18%,#fff5d9 7%,transparent 63%), var(--sheet);
-  box-shadow:-2px 2px #1d1a36,2px 2px #1d1a36,4px 6px var(--pop);
+  background:radial-gradient(ellipse at 12% 18%,#2a2550 7%,transparent 63%), var(--sheet);
+  box-shadow:-2px 2px #07060b,2px 2px #07060b,4px 6px var(--pop);
   transform:rotate(-.55deg);
 }
 .ink-controls article::before {
@@ -271,11 +273,11 @@ body:has(>#open-full) .ink-controls .play .pause {top:calc(var(--top) + 50px)}
   clip-path:polygon(0 0,21% 22%,18% 9%,75% 38%,99% 28%,84% 46%,100% 62%,97% 86%,49% 76%,16% 71%,4% 100%,2% 76%);
 }
 .ink-controls h2 {
-  font:italic 800 41px/.94 'Barlow Condensed',sans-serif;
+  font:400 41px/.94 Bangers,sans-serif;
   letter-spacing:-.025em;
   text-transform:uppercase;
   margin:0;
-  text-shadow:-1.8px 1px #ff9f74;
+  text-shadow:-1.8px 1px #07060b;
 }
 .ink-controls header button {
   height:42px;
@@ -284,7 +286,7 @@ body:has(>#open-full) .ink-controls .play .pause {top:calc(var(--top) + 50px)}
   background:var(--ink);
   transform:rotate(1.1deg);
 }
-.ink-controls header button:is(:hover,:active) {background:#473150}
+.ink-controls header button:is(:hover,:active) {background:#ffd27a}
 .ink-controls header button svg {width:16px;color:var(--sun)}
 /* Restart and the Leaderboard: the two things to do, side by side and
    alike, in the ink outline of the email field below. A third, when the
@@ -299,11 +301,11 @@ body:has(>#open-full) .ink-controls .play .pause {top:calc(var(--top) + 50px)}
   gap:7px;
   position:relative;
   color:var(--ink);
-  background:#fff8e6;
+  background:#1b1828;
   border:2px solid var(--ink);
   font-size:16px;
 }
-.ink-controls .actions button:is(:hover,:active) {background:#ffe4bd}
+.ink-controls .actions button:is(:hover,:active) {background:#2a2550}
 .ink-controls .actions :is(svg,kbd,.swatch) {flex-shrink:0}
 .ink-controls .actions svg {width:20px;height:20px}
 .ink-controls .actions span {overflow:hidden;text-overflow:ellipsis}
@@ -337,29 +339,29 @@ body:has(>#open-full) .ink-controls .play .pause {top:calc(var(--top) + 50px)}
   white-space:nowrap;
   color:var(--ink);
 }
-.ink-controls .settings button:is(:hover,:active) svg {box-shadow:0 0 0 3px #db845b55}
+.ink-controls .settings button:is(:hover,:active) svg {box-shadow:0 0 0 3px #ffb22e40}
 .ink-controls .settings svg {
   width:44px;
   height:44px;
   padding:11px;
   margin-bottom:2px;
   border-radius:50%;
-  background:#ffc98b;
+  background:#ffb22e;
 }
 .ink-controls .settings span {font-size:12.5px;line-height:1.1}
 .ink-controls .settings b {
-  font:italic 800 11px/1 'Barlow Condensed',sans-serif;
+  font:400 11px/1 Bangers,sans-serif;
   letter-spacing:.04em;
   text-transform:uppercase;
 }
-.ink-controls .settings .switch[aria-pressed="false"] {color:#73444b}
-.ink-controls .settings .switch[aria-pressed="false"] svg {background:none;box-shadow:inset 0 0 0 1.5px #73444b66;opacity:.8}
+.ink-controls .settings .switch[aria-pressed="false"] {color:#aaa4cc}
+.ink-controls .settings .switch[aria-pressed="false"] svg {background:none;box-shadow:inset 0 0 0 1.5px #aaa4cc66;opacity:.8}
 .ink-controls .settings .switch[aria-pressed="false"] b {opacity:.8}
 /* The two links sit on one line, and wrap whole when they don't fit. Each
    reaches 8px above and below its line, for a finger, without moving it. */
 .ink-controls .credit {grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;margin:12px 0 -6px;font-size:13px;line-height:1}
-.ink-controls .credit a {display:inline-block;margin:-8px 0;padding:12px 8px;color:#73444b;text-decoration:none}
-.ink-controls .credit .dot {color:#73444b99}
+.ink-controls .credit a {display:inline-block;margin:-8px 0;padding:12px 8px;color:#aaa4cc;text-decoration:none}
+.ink-controls .credit .dot {color:#aaa4cc99}
 .ink-controls .credit a:is(:hover,:focus-visible) {color:var(--ink);text-decoration:underline}
 /* The sign-up row, under the options, and the same field on the results card. */
 .ink-controls .news {grid-column:1/-1;position:relative;margin-top:12px;padding-top:13px}
@@ -375,10 +377,10 @@ body:has(>#open-full) .ink-controls .play .pause {top:calc(var(--top) + 50px)}
 .ink-controls .signup {position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
 .ink-controls .signup label {
   justify-self:start;
-  font:italic 800 25px/.95 'Barlow Condensed',sans-serif;
+  font:400 25px/.95 Bangers,sans-serif;
   letter-spacing:-.01em;
   color:var(--ink);
-  text-shadow:-1.4px 1px #ff9f74;
+  text-shadow:-1.4px 1px #07060b;
 }
 .ink-controls .signup .join {display:flex;gap:8px}
 .ink-controls form.signup input {
@@ -387,10 +389,10 @@ body:has(>#open-full) .ink-controls .play .pause {top:calc(var(--top) + 50px)}
   height:42px;
   padding:0 10px;
   /* Sixteen pixels or more, or a phone zooms the page on focus. */
-  font:500 16px/1 Barlow,sans-serif;
+  font:500 16px/1 'Chakra Petch',sans-serif;
   letter-spacing:0;
   color:var(--ink);
-  background:#fff8e6;
+  background:#1b1828;
   border:2px solid var(--ink);
   border-radius:0;
   outline:none;
@@ -399,7 +401,7 @@ body:has(>#open-full) .ink-controls .play .pause {top:calc(var(--top) + 50px)}
   pointer-events:auto;
 }
 .ink-controls form.signup input:focus {box-shadow:3px 3px var(--pop)}
-.ink-controls form.signup input::placeholder {color:#73444b;opacity:.7}
+.ink-controls form.signup input::placeholder {color:#aaa4cc;opacity:.7}
 /* A field people never see or reach. */
 .ink-controls form.signup .hp {
   position:absolute;
@@ -419,22 +421,22 @@ body:has(>#open-full) .ink-controls .play .pause {top:calc(var(--top) + 50px)}
   padding:0 16px;
   color:var(--sheet);
   background:var(--ink);
-  font:italic 800 20px/1 'Barlow Condensed',sans-serif;
+  font:400 20px/1 Bangers,sans-serif;
   text-transform:uppercase;
 }
-.ink-controls form.signup button:is(:hover,:active) {background:#473150}
+.ink-controls form.signup button:is(:hover,:active) {background:#ffd27a}
 .ink-controls form.signup button:disabled {opacity:.6;cursor:default}
-.ink-controls .signup small {font-size:12px;line-height:1.2;color:#73444b}
-.ink-controls .signup .said {font-size:14px;line-height:1.25;color:#5a3340}
+.ink-controls .signup small {font-size:12px;line-height:1.2;color:#aaa4cc}
+.ink-controls .signup .said {font-size:14px;line-height:1.25;color:#cbc5e3}
 .ink-controls .signup .said:empty {display:none}
-.ink-controls .signup .said.bad {color:#b3262d}
+.ink-controls .signup .said.bad {color:#ff6b7d}
 .ink-controls .signup .said.good {color:var(--ink)}
 /* Once on the list: the same room as the field and the small line, so nothing below moves. */
 .ink-controls .signup .done {
   display:flex;
   align-items:center;
   min-height:62px;
-  font:italic 800 20px/1.1 'Barlow Condensed',sans-serif;
+  font:400 20px/1.1 Bangers,sans-serif;
   text-transform:uppercase;
 }
 .ink-controls .signup .done[hidden] {display:none}

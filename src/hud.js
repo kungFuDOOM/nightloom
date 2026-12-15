@@ -6,7 +6,7 @@ export function createHud(quality,renderer,governor){
   panel.id='frame-hud'
   panel.setAttribute('aria-hidden','true')
   panel.style.cssText='position:fixed;left:8px;top:8px;z-index:5;margin:0;padding:6px 8px;pointer-events:none;'+
-    'font:11px/1.35 ui-monospace,Menlo,Consolas,monospace;color:#ffedcf;background:#18152fcc;white-space:pre'
+    'font:11px/1.35 ui-monospace,Menlo,Consolas,monospace;color:#f3ead8;background:#121118cc;white-space:pre'
   document.body.append(panel)
   const size=120,times=new Float32Array(size),sorted=new Float32Array(size)
   const sums={step:0,world:0,shadow:0,draw:0,render:0}

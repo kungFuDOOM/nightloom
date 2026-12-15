@@ -48,14 +48,14 @@ test('the map in free roam keeps the plan, the player and north, and no checkpoi
   const run={state:'run',mark:1,motor,course:[{x:0,z:-60,r:8},{x:30,z:-90,r:8},{x:-40,z:-120,r:8}]}
   const fills=page()
   minimap({append(){}},new Float32Array(),null).draw(run,camera,0)
-  const cool='#47d8c7'
+  const cool='#38c9b4'
   assert.equal(fills.filter(c=>c===cool).length,2)
   const bare=page()
   const map=minimap({append(){}},new Float32Array(),null)
   map.draw(run,camera,0,false)
   assert.equal(bare.includes(cool),false)
   // Still the ground, the player's marker and the north letter.
-  assert.deepEqual(bare,['#2e2c3a','#ff7a4a','#ffedcf'])
+  assert.deepEqual(bare,['#15131f','#ffb22e','#f3ead8'])
   // Within a twelfth of a second the map waits, unless the marks come or go.
   map.draw(run,camera,.01,false)
   assert.equal(bare.length,3)

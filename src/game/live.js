@@ -107,8 +107,8 @@ const style = `
   padding:0;
   border:0;
   background:none;
-  color:#fff3dc;
-  font:italic 800 17px/1 'Barlow Condensed',sans-serif;
+  color:#f3ead8;
+  font:400 17px/1 Bangers,sans-serif;
   letter-spacing:.02em;
   text-transform:uppercase;
   cursor:pointer;
@@ -127,21 +127,21 @@ const style = `
   align-items:center;
   padding:8px 13px 8px 11px;
   border-radius:999px;
-  background:rgba(21,19,42,.72);
+  background:rgba(18,17,24,.72);
   box-shadow:0 2px 10px rgba(0,0,0,.25);
   white-space:nowrap;
   transition:background .15s;
 }
 .ink-live:focus {outline:none}
-.ink-live:focus-visible .chip {outline:2px solid #ef6161;outline-offset:3px}
-@media (hover:hover) {.ink-live:hover .chip {background:rgba(21,19,42,.9)}}
+.ink-live:focus-visible .chip {outline:2px solid #ffb22e;outline-offset:3px}
+@media (hover:hover) {.ink-live:hover .chip {background:rgba(18,17,24,.9)}}
 .ink-live .dot {
   flex:none;
   width:8px;
   height:8px;
   margin-right:8px;
   border-radius:50%;
-  background:#ff4d5e;
+  background:#e2487f;
   box-shadow:0 0 0 3px rgba(255,77,94,.28);
   animation:ink-live 1.6s ease-in-out infinite;
 }
@@ -220,10 +220,10 @@ body:has(>#open-full) .ink-live .chip {padding:7px 11px 7px 10px}
   display:flex;
   flex-direction:column;
   align-items:flex-end;
-  font:italic 800 17px/1 'Barlow Condensed',sans-serif;
+  font:400 17px/1 Bangers,sans-serif;
   letter-spacing:.02em;
   text-transform:uppercase;
-  color:#fff3dc;
+  color:#f3ead8;
   user-select:none;
   -webkit-user-select:none;
   opacity:0;
@@ -255,15 +255,15 @@ body:has(>#open-full) .ink-live .chip {padding:7px 11px 7px 10px}
   gap:7px;
   padding:8px 11px 8px 13px;
   border-radius:999px;
-  background:rgba(21,19,42,.72);
+  background:rgba(18,17,24,.72);
   box-shadow:0 2px 10px rgba(0,0,0,.25);
   white-space:nowrap;
   transition:background .15s;
 }
-.ink-city .chip svg {width:11px;height:8px;fill:#ffbd75;transition:transform .2s}
+.ink-city .chip svg {width:11px;height:8px;fill:#ffb22e;transition:transform .2s}
 .ink-city .open .chip svg {transform:rotate(180deg)}
-.ink-city .toggle:focus-visible .chip,.ink-city .menu button:focus-visible {outline:2px solid #ef6161;outline-offset:3px}
-@media (hover:hover) {.ink-city .toggle:hover .chip {background:rgba(21,19,42,.9)}}
+.ink-city .toggle:focus-visible .chip,.ink-city .menu button:focus-visible {outline:2px solid #ffb22e;outline-offset:3px}
+@media (hover:hover) {.ink-city .toggle:hover .chip {background:rgba(18,17,24,.9)}}
 .ink-city .menu {
   display:flex;
   flex-direction:column;
@@ -271,12 +271,12 @@ body:has(>#open-full) .ink-live .chip {padding:7px 11px 7px 10px}
   margin-top:2px;
   padding:5px;
   border-radius:14px;
-  background:rgba(21,19,42,.9);
+  background:rgba(18,17,24,.9);
   box-shadow:0 2px 10px rgba(0,0,0,.25);
 }
 .ink-city .menu[hidden] {display:none}
 .ink-city .menu button {justify-content:space-between;gap:12px;padding:0 10px;border-radius:9px;white-space:nowrap}
-.ink-city .menu button[aria-checked="true"] {color:#ffbd75}
+.ink-city .menu button[aria-checked="true"] {color:#ffb22e}
 .ink-city .menu button svg {width:14px;height:14px;fill:currentColor;visibility:hidden}
 .ink-city .menu button[aria-checked="true"] svg {visibility:visible}
 @media (hover:hover) {.ink-city .menu button:hover {background:rgba(255,243,220,.1)}}

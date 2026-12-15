@@ -1,7 +1,7 @@
 /* The Character panel: in the pause card, placed just as the menu is, on
    every screen, while a person or a set is tried on. Three swatches a row, each a 44 pixel target or
    larger, named, a locked one with what it asks for. */
-.ink-controls dialog:has(>.panel:not([hidden])>.outfits)::backdrop {background:#100c2418}
+.ink-controls dialog:has(>.panel:not([hidden])>.outfits)::backdrop {background:#07060b18}
 .ink-controls .outfits {outline:none}
 .ink-controls .outfits header {margin:0;padding-bottom:11px}
 .ink-controls .outfits h2 {font-size:34px}
@@ -17,7 +17,7 @@
   padding:6px 2px 5px;
   color:var(--ink);
 }
-.ink-controls .outfits .swatch:is(:hover,:active) {background:#db845b26}
+.ink-controls .outfits .swatch:is(:hover,:active) {background:#ffb22e22}
 .ink-controls .outfits .swatch i {
   position:relative;
   flex:none;
@@ -31,8 +31,8 @@
 }
 .ink-controls .outfits .swatch[aria-pressed="true"] i {box-shadow:0 0 0 2.5px var(--sheet),0 0 0 5px var(--ink)}
 .ink-controls .outfits .swatch[aria-pressed="true"] b::after {content:' \2713'}
-.ink-controls .outfits .swatch b {font:italic 800 16px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.02em}
-.ink-controls .outfits .swatch small {font-size:11.5px;line-height:1.1;color:#73444b;text-align:center}
+.ink-controls .outfits .swatch b {font:400 16px/1 Bangers,sans-serif;text-transform:uppercase;letter-spacing:.02em}
+.ink-controls .outfits .swatch small {font-size:11.5px;line-height:1.1;color:#aaa4cc;text-align:center}
 .ink-controls .outfits .swatch[aria-disabled="true"] i {filter:saturate(.45) brightness(.8)}
 .ink-controls .outfits .swatch[aria-disabled="true"] b {opacity:.7}
 .ink-controls .outfits .swatch .lock {
@@ -49,8 +49,8 @@
 }
 .ink-controls .outfits .swatch .lock path {fill:currentColor}
 .ink-controls .outfits .swatch .lock .line {fill:none;stroke:currentColor;stroke-width:2.6}
-.ink-controls .outfit-say {min-height:18px;margin:6px 0 0;font:500 14px/1.25 Barlow,sans-serif;text-align:center}
-.ink-controls .outfit-say.locked {color:#b3262d}
+.ink-controls .outfit-say {min-height:18px;margin:6px 0 0;font:500 14px/1.25 'Chakra Petch',sans-serif;text-align:center}
+.ink-controls .outfit-say.locked {color:#ff6b7d}
 /* On a short screen held upright, closer set. */
 @media (max-width:539px) and (max-height:700px) {
   .ink-controls .outfits {padding-block:12px}
@@ -84,14 +84,14 @@
   .ink-controls .outfits header {padding-bottom:5px}
 }
 /* The section heads, and the rope colors: one row of six. */
-.ink-controls .outfits h3 {margin:10px 0 0;font:500 13px/1.2 Barlow,sans-serif;color:#73444b;text-transform:uppercase;letter-spacing:.06em}
+.ink-controls .outfits h3 {margin:10px 0 0;font:500 13px/1.2 'Chakra Petch',sans-serif;color:#aaa4cc;text-transform:uppercase;letter-spacing:.06em}
 .ink-controls .webs {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;margin-top:2px}
 .ink-controls .outfits .swatch.web {min-height:64px;padding-block:4px 3px}
 .ink-controls .outfits .swatch.web i {
   width:34px;
   height:34px;
   margin-bottom:2px;
-  background:radial-gradient(circle at 50% 50%,transparent 30%,var(--main) 31% 64%,transparent 65%),#2a2146;
+  background:radial-gradient(circle at 50% 50%,transparent 30%,var(--main) 31% 64%,transparent 65%),#1d1a33;
 }
 .ink-controls .outfits .swatch.web b {font-size:14px}
 @media (max-width:539px) and (max-height:700px) {
@@ -113,7 +113,7 @@
   margin-bottom:2px;
   border-radius:50%;
   overflow:hidden;
-  background:#2a2146;
+  background:#1d1a33;
 }
 .ink-controls .outfits .swatch.person img {display:block;width:100%;height:100%;object-fit:cover}
 .ink-controls .outfits .swatch.person b {font-size:14px}

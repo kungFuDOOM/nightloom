@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>NIGHTLOOM</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#18152f">
+<meta name="theme-color" content="#121118">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -13,31 +13,26 @@
 <body>
 <canvas id="scene" aria-label="Move with WASD, hold Shift to sprint, press Space to jump, hold E to swing, and press Escape for all controls."></canvas>
 <div id="dawn">
-  <h1 id="dawn-title">NIGHTLOOM</h1>
-  <svg viewBox="0 0 256 112" id="dawn-progress" role="progressbar" aria-label="Loading the city of Nightloom"
-       aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-    <defs>
-      <linearGradient id="ember" x1="0" y1="0" x2="0" y2="1">
-        <stop stop-color="#ffe998"/><stop offset="1" stop-color="#ff5367"/>
-      </linearGradient>
-      <pattern id="dots" width="4.3" height="4.3" patternTransform="rotate(30)" patternUnits="userSpaceOnUse">
-        <circle cx="2" cy="2" r=".96" fill="#ed584b"/>
-      </pattern>
-    </defs>
-    <g class="sun">
-      <circle cx="132" cy="49" r="34" fill="url(#ember)"/>
-      <circle cx="132" cy="49" r="34" fill="url(#dots)" opacity=".27"/>
-      <path fill="#18152f" d="M51 40l74 1-34 1zm57-13 52 1.8 29-2.3-37 .2zM166 20l-18 2 51-1z"/>
-    </g>
-    <path fill="#18152f" d="M26 88l3-42 20-3 2 20h9l1-32 10-.8 2 31h5l1-16h10l.5 18h9l1-10 8-1 .6-17 9-1 1 35h8l.6-9 6-1v-8l7-4 .6 5 3 2v7h6l.5-16.5 13-2 .3 18h9l1-27 12 .7.3 30h7l1-19 11-3 2 25h11v26z"/>
-    <g fill="none" stroke="#ed8988" stroke-width="1.1" opacity=".65">
-      <path d="M38 57l10-.4v8m8 5 .5-9H61m11-22 .5 21h5m10-14 1 15.5H95M98 63l.8-10 8-.6 1-17.1 9-1 .8 32M126 70l1-9h6v-9l7-4m10 13 1-16 12-1.4.5 18M173 60l1-25 12 .5.4 18M197 69l-1-22m14 19 7 1"/>
-      <path d="M107 34l5-4 5 4m-5-3V17M172 40l8-13 8 10M180 27v-7m-80 46 3-.4m0-8-2 .6m60-10-6 .5m5 7-4-.1M137 57v3"/>
-    </g>
-    <path fill="#8a536e" d="M23 83l161-3 52 1-40 2-101 1-18-1.8z"/>
-    <path class="progress" fill="#ffcc8d" d="M23 81l170-1 43 2-57 1 12 1-168-1z"/>
-  </svg>
+  <div id="dawn-panel">
+    <p id="dawn-kicker">Issue #1 &middot; After Dark</p>
+    <h1 id="dawn-title">NIGHTLOOM</h1>
+    <svg viewBox="0 0 300 40" id="dawn-progress" role="progressbar" aria-label="Loading NIGHTLOOM"
+         aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <defs>
+        <pattern id="hatch" width="8" height="8" patternTransform="rotate(-35)" patternUnits="userSpaceOnUse">
+          <rect width="4" height="8" fill="#ffd27a"/>
+        </pattern>
+      </defs>
+      <rect x="6" y="12" width="290" height="24" fill="#07060b"/>
+      <rect x="1" y="7" width="290" height="24" fill="#1b1828" stroke="#07060b" stroke-width="2.5"/>
+      <g class="progress">
+        <rect x="3" y="9" width="286" height="20" fill="#ffb22e"/>
+        <rect x="3" y="9" width="286" height="20" fill="url(#hatch)" opacity=".55"/>
+      </g>
+      <path d="M3 19h286" stroke="#07060b" stroke-width="1" stroke-dasharray="2 5" opacity=".5"/>
+    </svg>
   <div id="dawn-percent" aria-hidden="true">0%</div>
+  </div>
   <div id="dawn-message" role="status"></div>
   <button type="button" hidden>Try again</button>
   <noscript>Enable JavaScript to play.</noscript>
@@ -48,7 +43,7 @@
 (()=>{
   const dawn=document.getElementById('dawn'),set=type=>{if(!dawn.dataset.type)dawn.dataset.type=type}
   if(!document.fonts)return set('plain')
-  document.fonts.load("italic 800 1em 'Barlow Condensed'",'NIGHTLOOM 0123456789%').then(f=>set(f.length?'ready':'plain'),()=>set('plain'))
+  document.fonts.load("400 1em Bangers",'NIGHTLOOM 0123456789%').then(f=>set(f.length?'ready':'plain'),()=>set('plain'))
   setTimeout(()=>set('plain'),2500)
 })()
 </script>

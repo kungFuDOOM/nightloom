@@ -16,7 +16,7 @@ const site={
   imageAlt:'The Nightloom hero stands on a rooftop over a painted city, amber silk at the ready.',
   // share/icon-16.png, -32.png, -48.png and -512.jpg
   icon:'share/icon',
-  color:'#18152f',
+  color:'#121118',
   // The X account credited on cards. Optional.
   handle:null,
   // On X the link plays the game inside the post, framed at this size (the
@@ -113,17 +113,17 @@ function bootstrap(html,version){
 #poster{position:fixed;inset:0;z-index:20;display:grid;place-items:center;width:100%;border:0;padding:0;cursor:pointer;
   background:${site.color} url(./share.jpg?v=${version}) center/cover no-repeat}
 #poster span{display:flex;align-items:center;gap:.5em;padding:.55em 1.2em .55em 1em;border-radius:2em;
-  background:#ffce94;color:${site.color};font:700 clamp(16px,3.4vmin,24px)/1 system-ui,sans-serif;
-  box-shadow:0 .2em 1.4em #18152f88}
+  background:#ffb22e;color:${site.color};font:700 clamp(16px,3.4vmin,24px)/1 system-ui,sans-serif;
+  box-shadow:0 .2em 1.4em #12111888}
 #poster span::before{content:"";border-style:solid;border-width:.5em 0 .5em .8em;border-color:transparent ${site.color}}
-#poster:hover span,#poster:focus-visible span{background:#ffe0a8}
+#poster:hover span,#poster:focus-visible span{background:#ffd27a}
 #open-full{position:fixed;z-index:30;top:env(safe-area-inset-top,0px);right:env(safe-area-inset-right,0px);
-  display:flex;align-items:center;min-width:44px;height:44px;padding:0 6px;color:#ffedcf;text-decoration:none;
+  display:flex;align-items:center;min-width:44px;height:44px;padding:0 6px;color:#f3ead8;text-decoration:none;
   font:600 14px/1 system-ui,sans-serif;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 #open-full>span{display:flex;align-items:center;gap:6px;padding:7px 11px 7px 9px;border-radius:2em;
-  background:#161328c4;box-shadow:0 1px 6px #18152f66}
-#open-full svg{width:16px;height:16px;flex:none;color:#ffbd75}
-#open-full:hover>span,#open-full:focus-visible>span{background:#161328f2}
+  background:#121118c4;box-shadow:0 1px 6px #12111866}
+#open-full svg{width:16px;height:16px;flex:none;color:#ffb22e}
+#open-full:hover>span,#open-full:focus-visible>span{background:#121118f2}
 @media (max-width:419px){
   #open-full{width:44px;padding:0;justify-content:center}
   #open-full>span{padding:7px;gap:0}

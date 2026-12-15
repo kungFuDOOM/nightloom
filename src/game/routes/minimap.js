@@ -4,12 +4,12 @@
 // are looking, as the stick steers. A checkpoint beyond the edge waits on
 // the rim, never hidden behind the player's marker. A 2D canvas, redrawn a
 // dozen times a second; nothing is allocated per redraw.
-const paper = '#ffedcf', ink = '#201b34', cool = '#47d8c7'
-const ground = '#2e2c3a', river = '#26548c', arrow = '#ff7a4a'
+const paper = '#f3ead8', ink = '#121118', cool = '#38c9b4'
+const ground = '#15131f', river = '#1d2f52', arrow = '#ffb22e'
 // The roofs, in bands of height above the street: low and dusky, the
 // towers warm, the tallest gold.
 const tiers = [30,80,150,250]
-const roofs = ['#5c5678','#8070a8','#b082be','#e896aa','#ffce78']
+const roofs = ['#2f2b4f','#463f75','#6a4f8c','#b0567f','#ffb22e']
 const reach = 420
 // Metres to a pixel of the plan of the city drawn under the map.
 const plan = 2
@@ -115,14 +115,19 @@ export function minimap(parent,blocks,water) {
     const fl = Math.hypot(fx,fz) || 1
     fx /= fl; fz /= fl
     const p = run.motor?.position || camera.position
-    const r = size/2, edge = r-5*scale, k = edge/reach
+    const r = size/2, edge = .92*(r-2*scale)-3*scale, k = edge/reach
     // Ground offsets to the canvas: forward is up, right is right.
     const sx = (x,z)=>r+((x-p.x)*-fz+(z-p.z)*fx)*k
     const sy = (x,z)=>r-((x-p.x)*fx+(z-p.z)*fz)*k
     c.clearRect(0,0,size,size)
     c.save()
+    // An octagon, a comic panel's cut corners.
     c.beginPath()
-    c.arc(r,r,r-1.5*scale,0,2*Math.PI)
+    for (let i = 0; i < 8; i++) {
+      const a = (i+.5)*Math.PI/4, R = r-2*scale
+      c.lineTo(r+Math.cos(a)*R,r+Math.sin(a)*R)
+    }
+    c.closePath()
     c.fillStyle = ground
     c.fill()
     if (!painted) { painted = true; city = paint(blocks,water) }
@@ -136,8 +141,11 @@ export function minimap(parent,blocks,water) {
       c.drawImage(city.canvas,0,0)
       c.restore()
     }
-    c.lineWidth = 2*scale
+    c.lineWidth = 4*scale
     c.strokeStyle = ink
+    c.stroke()
+    c.lineWidth = 1.5*scale
+    c.strokeStyle = arrow
     c.stroke()
     c.restore()
     // The checkpoint to reach, bright, and once one is passed the one after
@@ -184,7 +192,7 @@ export function minimap(parent,blocks,water) {
     c.stroke()
     // North, on the rim.
     const nx = sx(p.x,p.z+1)-r, ny = sy(p.x,p.z+1)-r, nl = Math.hypot(nx,ny) || 1
-    c.font = `800 ${9*scale}px Barlow,sans-serif`
+    c.font = `700 ${9*scale}px 'Chakra Petch',sans-serif`
     c.textAlign = 'center'
     c.textBaseline = 'middle'
     c.lineWidth = 3*scale

@@ -26,6 +26,7 @@ import {webs,swatch} from './game/fiber/webs.js'
 import {racePanel} from './game/routes/panel.js'
 import {island,remember} from './map.js'
 import {livePill,citySwitch} from './game/live.js'
+import './theme.css'
 
 const canvas=document.getElementById('scene')
 const screen=document.getElementById('dawn')
@@ -95,7 +96,7 @@ function fastest(){
 
 function realtime(ctx,game,wardrobe){
   const pops=comic()
-  pops.card()
+  // The start banner (routes/hud.js) is the one title card.
   const sound=createSound()
   const assist=cameraAssist(),pulse=haptics()
   // Sound and music are on by default. Browsers let them start on the first key or tap.

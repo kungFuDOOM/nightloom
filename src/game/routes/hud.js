@@ -6,14 +6,14 @@ const style = `
 .ink-route {
   --left:env(safe-area-inset-left,0px);
   --top:env(safe-area-inset-top,0px);
-  --paper:#ffedcf;
-  --light:#ffbd75;
-  --ink:#201b34;
+  --paper:#f3ead8;
+  --light:#ffb22e;
+  --ink:#121118;
   position:fixed;
   inset:0;
   z-index:1;
   color:var(--paper);
-  font:500 14px/1.2 Barlow,sans-serif;
+  font:500 14px/1.2 'Chakra Petch',sans-serif;
   pointer-events:none;
   user-select:none;
   -webkit-user-select:none;
@@ -33,7 +33,7 @@ const style = `
   width:var(--map);
   height:var(--map);
   border-radius:50%;
-  filter:drop-shadow(0 3px 0 #161328a0);
+  filter:drop-shadow(0 3px 0 #121118a0);
 }
 .ink-route.mapped .watch {left:calc(var(--left) + clamp(12px, 2vw, 36px) + var(--map) + 10px)}
 .ink-route .face {
@@ -44,11 +44,11 @@ const style = `
   grid-template-columns:92px 37px;
   align-items:center;
   gap:1px 6px;
-  background:#161328e8;
+  background:#121118e8;
   clip-path:polygon(2% 3%,91% 0,84% 2%,100% 1%,97% 87%,98% 83%,97% 95%,52% 100%,0 95%,1% 52%,0 60%);
 }
 .ink-route .leg, .ink-route time {
-  font:italic 800 17px/1 'Barlow Condensed',sans-serif;
+  font:400 17px/1 Bangers,sans-serif;
   text-transform:uppercase;
 }
 .ink-route .leg {color:var(--light);letter-spacing:.015em;min-width:0;overflow:hidden;white-space:nowrap}
@@ -75,15 +75,15 @@ const style = `
   left:158px;
   top:9px;
   padding:5px 10px 6px 9px;
-  font:italic 800 21px/1 'Barlow Condensed',sans-serif;
+  font:400 21px/1 Bangers,sans-serif;
   font-variant-numeric:tabular-nums;
   color:var(--ink);
   background:var(--paper);
   clip-path:polygon(0 9%,100% 0,97% 88%,3% 100%);
   transform:rotate(-2deg);
 }
-.ink-route .split.ahead {background:#5fe3cb}
-.ink-route .split.behind {background:#ff8f7c}
+.ink-route .split.ahead {background:#38c9b4}
+.ink-route .split.behind {background:#e2487f}
 .ink-route .hint {
   position:absolute;
   top:calc(var(--top) + 20vh);
@@ -93,7 +93,7 @@ const style = `
   align-items:center;
   max-width:calc(100% - 24px);
   white-space:nowrap;
-  font:italic 800 21px/1 'Barlow Condensed',sans-serif;
+  font:400 21px/1 Bangers,sans-serif;
   letter-spacing:.02em;
   text-transform:uppercase;
   transform:translateX(-50%) rotate(-1deg);
@@ -104,7 +104,7 @@ const style = `
   padding:10px 28px 12px;
   font-size:clamp(40px,7.5vmin,66px);
   color:var(--paper);
-  background:#161328e8;
+  background:#121118e8;
   clip-path:polygon(2% 3%,91% 0,84% 2%,100% 1%,97% 87%,98% 83%,97% 95%,52% 100%,0 95%,1% 52%,0 60%);
 }
 .ink-route .hint .line {
@@ -138,7 +138,7 @@ body:has(.ink-city.open) .ink-route .hint > * {opacity:0}
   left:clamp(calc(var(--left) + var(--l)),var(--x),calc(100% - env(safe-area-inset-right,0px) - var(--r)));
   top:calc(clamp(calc(var(--top) + var(--t)),var(--y),calc(100% - env(safe-area-inset-bottom,0px) - var(--b))) + var(--dy,0px));
   text-align:center;
-  filter:drop-shadow(0 1px 1px #160e23aa);
+  filter:drop-shadow(0 1px 1px #07060baa);
 }
 .ink-route .tip.thumbs {
   --edge:clamp(18px,5vw,60px);
@@ -156,7 +156,7 @@ body:has(.ink-city.open) .ink-route .hint > * {opacity:0}
 .ink-route .tip .pulse {animation:ink-pulse 1.1s ease-in-out infinite}
 @keyframes ink-pulse {50% {scale:1.12}}
 @media(prefers-reduced-motion:reduce){.ink-route .tip .pulse {animation:none}}
-.ink-route .tip.past svg {filter:drop-shadow(0 1px 2px #130c24)}
+.ink-route .tip.past svg {filter:drop-shadow(0 1px 2px #07060b)}
 .ink-route .tip .chevron {display:none;width:44px;height:30px;margin:2px auto 0}
 .ink-route .tip.mark {translate:0 -100%;margin-top:-6px}
 .ink-route .tip.mark .chevron {display:block}
@@ -166,11 +166,11 @@ body:has(.ink-city.open) .ink-route .hint > * {opacity:0}
 .ink-route .range {
   display:inline-block;
   color:var(--paper);
-  font:italic 800 25px/1 'Barlow Condensed',sans-serif;
+  font:400 25px/1 Bangers,sans-serif;
   padding:4px 10px 5px;
-  border:2px solid #47d8c7;
+  border:2px solid #38c9b4;
   white-space:nowrap;
-  background:#161328df;
+  background:#121118df;
   clip-path:polygon(0 8%,100% 0,96% 91%,3% 100%);
 }
 @media(max-height:480px),(max-width:450px){
@@ -202,23 +202,23 @@ const markup = `<style>${style}</style>
       <span class="total" aria-live="polite"></span>
       <time role="timer"></time>
       <svg class="quill" viewBox="0 0 38 24" aria-hidden="true">
-        <path fill="#39d7be" d="M4 9Q13 10 16 17Q9 16 7 13L13 14Q6 12 4 9M22 17Q25 11 34 9L27 14L32 13Q26 17 22 17M12 18L16 19L12 20Z M21 19L27 18L25 20Z"/>
-        <path fill="#ffbd75" d="M1 2C6 6 17 3 17 17Q14 11 10 10L14 10Q6 9 1 2M21 17C20 4 29 9 37 2L31 9L24 12L30 10Z"/>
-        <path fill="#fff1d6" d="M2 3Q16 5 16 12Q13 8 2 3M22 12Q24 7 35 4Z"/>
+        <path fill="#38c9b4" d="M4 9Q13 10 16 17Q9 16 7 13L13 14Q6 12 4 9M22 17Q25 11 34 9L27 14L32 13Q26 17 22 17M12 18L16 19L12 20Z M21 19L27 18L25 20Z"/>
+        <path fill="#ffb22e" d="M1 2C6 6 17 3 17 17Q14 11 10 10L14 10Q6 9 1 2M21 17C20 4 29 9 37 2L31 9L24 12L30 10Z"/>
+        <path fill="#f3ead8" d="M2 3Q16 5 16 12Q13 8 2 3M22 12Q24 7 35 4Z"/>
       </svg>
     </div>
     <span class="split" hidden></span>
     <span class="note" role="status"></span>
   </div>
-  <div class="hint" role="status" hidden><span class="city"></span><span class="line">Hit every checkpoint</span></div>
+  <div class="hint" role="status" hidden><span class="city">NIGHTLOOM</span><span class="line">Thread the beacons before dawn</span><span class="where"></span></div>
   <div class="tip" aria-hidden="true">
     <svg class="arrow pulse" viewBox="0 0 32 28">
-      <path fill="#47d8c7" stroke="#161328" stroke-width="3" stroke-linejoin="round" d="M2 2L31 14L2 26L9 14Z"/>
-      <path fill="#d8fff8" d="M6 5L26 14L11 13Z"/>
+      <path fill="#38c9b4" stroke="#121118" stroke-width="3" stroke-linejoin="round" d="M2 2L31 14L2 26L9 14Z"/>
+      <path fill="#c8fff4" d="M6 5L26 14L11 13Z"/>
     </svg>
     <span class="range"></span>
     <svg class="chevron pulse" viewBox="0 0 28 18">
-      <path fill="#47d8c7" stroke="#161328" stroke-width="2.6" stroke-linejoin="round" d="M2 2L14 8L26 2L14 16Z"/>
+      <path fill="#38c9b4" stroke="#121118" stroke-width="2.6" stroke-linejoin="round" d="M2 2L14 8L26 2L14 16Z"/>
     </svg>
   </div>`
 
@@ -236,7 +236,7 @@ function note(run) {
   const {state,mark,elapsed,best}=run
   if (state==='left') return 'Free roam'
   if (state==='run' && run.t-run.missed < 2.5 && run.missed > run.passed) return 'Missed: turn back'
-  if (state==='run' && mark<=1 && elapsed<4) return best ? 'Best  '+time(best.at(-1)) : 'Hit the checkpoints'
+  if (state==='run' && mark<=1 && elapsed<4) return best ? 'Best  '+time(best.at(-1)) : 'Thread the beacons'
   return ''
 }
 
@@ -249,7 +249,7 @@ export function hud(blocks,water) {
   const get = s=>root.querySelector(s)
   const watch=get('.watch'),leg=get('.leg'),total=get('.total'),timer=get('time'),caption=get('.note')
   const split=get('.split'),hint=get('.hint')
-  get('.hint .city').textContent=cityName()
+  get('.hint .where').textContent=cityName()
   const calm=matchMedia('(prefers-reduced-motion: reduce)')
   let fade=0
   const tip=get('.tip'),arrow=get('.tip .arrow'),range=get('.range')

@@ -46,5 +46,6 @@ shipped by NIGHTLOOM. If you build Kai, include the ICT-FaceKit MIT notice.
 
 ## npm packages
 
-Three.js (MIT), meshoptimizer (MIT), @fontsource/barlow and @fontsource/barlow-condensed
+Three.js (MIT), meshoptimizer (MIT), @fontsource/bangers (Bangers by Vernon Adams) and @fontsource/chakra-petch
+(Chakra Petch by Cadson Demak), both
 (SIL Open Font License 1.1); see each package's license in `node_modules/`.

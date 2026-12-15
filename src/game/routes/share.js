@@ -4,7 +4,7 @@ import { time } from './hud.js'
 import { cityName } from '../../map.js'
 
 const W = 1200, H = 630
-const face = "'Barlow Condensed',sans-serif"
+const face = "Bangers,sans-serif"
 // A shared run always points at the game's own address, from wherever it was played.
 const home = __SITE__
 export const site = new URL(home.origin).host
@@ -35,16 +35,16 @@ function dusk(c) {
   const sky = c.createLinearGradient(0,0,0,H)
   sky.addColorStop(0,'#2a1d4d')
   sky.addColorStop(.55,'#b3505c')
-  sky.addColorStop(1,'#ffbd75')
+  sky.addColorStop(1,'#ffb22e')
   c.fillStyle = sky
   c.fillRect(0,0,W,H)
-  c.fillStyle = '#18152f'
+  c.fillStyle = '#121118'
   let x = 380
   for (const [w,h] of [[70,210],[46,320],[90,170],[58,400],[84,250],[40,300],[96,190],[66,360],[110,230],[60,280],[90,330]]) {
     c.fillRect(x,H-h,w,h)
     x += w+8
   }
-  for (const [color,width] of [['#201b34',96],['#ff8a3d',80],['#ffbd61',52],['#fff1d2',16]]) {
+  for (const [color,width] of [['#121118',96],['#ff8a3d',80],['#ffbd61',52],['#fff1d2',16]]) {
     const light = c.createLinearGradient(0,0,0,H)
     light.addColorStop(0,color+'00')
     light.addColorStop(.5,color+'c0')
@@ -56,7 +56,7 @@ function dusk(c) {
 
 export async function picture({frame,result,name,rank}) {
   const { title } = course
-  await Promise.all([document.fonts?.load("italic 800 100px "+face),document.fonts?.load("500 30px Barlow")]).catch(()=>{})
+  await Promise.all([document.fonts?.load("400 100px "+face),document.fonts?.load("500 30px 'Chakra Petch'")]).catch(()=>{})
   const canvas = document.createElement('canvas')
   canvas.width = W
   canvas.height = H
@@ -64,43 +64,43 @@ export async function picture({frame,result,name,rank}) {
   if (frame) c.drawImage(frame,0,0,W,H)
   else dusk(c)
   const shade = c.createLinearGradient(0,0,W,0)
-  shade.addColorStop(0,'#161328f2')
-  shade.addColorStop(.42,'#161328c0')
-  shade.addColorStop(.78,'#16132800')
+  shade.addColorStop(0,'#121118f2')
+  shade.addColorStop(.42,'#121118c0')
+  shade.addColorStop(.78,'#12111800')
   c.fillStyle = shade
   c.fillRect(0,0,W,H)
   const floor = c.createLinearGradient(0,H-170,0,H)
-  floor.addColorStop(0,'#16132800')
-  floor.addColorStop(1,'#161328d9')
+  floor.addColorStop(0,'#12111800')
+  floor.addColorStop(1,'#121118d9')
   c.fillStyle = floor
   c.fillRect(0,H-170,W,170)
   c.textBaseline = 'alphabetic'
-  const text = (value,x,y,size,color,weight='italic 800',family=face)=>{
+  const text = (value,x,y,size,color,weight='400',family=face)=>{
     c.font = weight+' '+size+'px '+family
     c.fillStyle = color
     c.fillText(value,x,y)
     return c.measureText(value).width
   }
   // The course and the time are the picture's words; the game names nothing.
-  text(title.toUpperCase(),59,117,86,'#ef6161')
-  text(title.toUpperCase(),54,112,86,'#ffedcf')
-  text(cityName().toUpperCase(),58,160,36,'#ffbd75')
+  text(title.toUpperCase(),59,117,86,'#ffb22e')
+  text(title.toUpperCase(),54,112,86,'#f3ead8')
+  text(cityName().toUpperCase(),58,160,36,'#ffb22e')
   if (result.record) {
-    const w = (c.font = 'italic 800 34px '+face, c.measureText('NEW BEST').width)
-    slab(c,[[58,190],[94+w,184],[90+w,234],[54,238]],'#5fe3cb')
-    text('NEW BEST',72,225,34,'#201b34')
+    const w = (c.font = '400 34px '+face, c.measureText('NEW BEST').width)
+    slab(c,[[58,190],[94+w,184],[90+w,234],[54,238]],'#38c9b4')
+    text('NEW BEST',72,225,34,'#121118')
   }
   const clock = time(result.time)
-  text(clock,62,438,196,'#ef6161')
-  text(clock,54,430,196,'#ffedcf')
+  text(clock,62,438,196,'#ffb22e')
+  text(clock,54,430,196,'#f3ead8')
   // A typed name is drawn as text. Nothing a player enters is ever markup.
   const line = [name,rank].filter(Boolean).join('  ·  ').toUpperCase()
-  if (line) text(line,58,496,40,'#ffedcf')
-  c.font = 'italic 800 40px '+face
+  if (line) text(line,58,496,40,'#f3ead8')
+  c.font = '400 40px '+face
   const w = c.measureText(site).width
-  slab(c,[[40,538],[98+w,532],[94+w,598],[44,602]],'#ffedcf')
-  text(site,66,584,40,'#201b34')
-  text(home.title+'. Beat the clock.',124+w,582,30,'#ffedcf','500','Barlow,sans-serif')
+  slab(c,[[40,538],[98+w,532],[94+w,598],[44,602]],'#f3ead8')
+  text(site,66,584,40,'#121118')
+  text(home.title+'. Beat the clock.',124+w,582,30,'#f3ead8','500',"'Chakra Petch',sans-serif")
   return canvas
 }
 

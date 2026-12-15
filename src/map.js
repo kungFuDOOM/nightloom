@@ -6,8 +6,8 @@
 // so only one city is ever in memory.
 const key = 'swing-map'
 export const cities = [
-  {name:'manhattan',label:'Manhattan'},
-  {name:'sunset',label:'Sunset City'}
+  {name:'manhattan',label:'Loom Island'},
+  {name:'sunset',label:'Ember Bay'}
 ]
 const names = cities.map(c=>c.name)
 const capture = () => typeof __CAPTURE__ !== 'undefined' && !!__CAPTURE__
