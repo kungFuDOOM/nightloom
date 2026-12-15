@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>swingverse</title>
+<title>NIGHTLOOM</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#18152f">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
@@ -13,8 +13,8 @@
 <body>
 <canvas id="scene" aria-label="Move with WASD, hold Shift to sprint, press Space to jump, hold E to swing, and press Escape for all controls."></canvas>
 <div id="dawn">
-  <h1 id="dawn-title">swingverse</h1>
-  <svg viewBox="0 0 256 112" id="dawn-progress" role="progressbar" aria-label="Loading the city"
+  <h1 id="dawn-title">NIGHTLOOM</h1>
+  <svg viewBox="0 0 256 112" id="dawn-progress" role="progressbar" aria-label="Loading the city of Nightloom"
        aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
     <defs>
       <linearGradient id="ember" x1="0" y1="0" x2="0" y2="1">
@@ -48,7 +48,7 @@
 (()=>{
   const dawn=document.getElementById('dawn'),set=type=>{if(!dawn.dataset.type)dawn.dataset.type=type}
   if(!document.fonts)return set('plain')
-  document.fonts.load("italic 800 1em 'Barlow Condensed'",'swingverse 0123456789%').then(f=>set(f.length?'ready':'plain'),()=>set('plain'))
+  document.fonts.load("italic 800 1em 'Barlow Condensed'",'NIGHTLOOM 0123456789%').then(f=>set(f.length?'ready':'plain'),()=>set('plain'))
   setTimeout(()=>set('plain'),2500)
 })()
 </script>

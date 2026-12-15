@@ -8,19 +8,20 @@ import { framed, fullGame } from './src/card.js'
 // HTML and need absolute URLs, so the page head is written for one address:
 // change `origin` in a fork.
 const site={
-  origin:'https://swingverse.app',
-  title:'swingverse',
-  description:'Swing between towers through a painted city at sunset. Free in your browser: explore, or race the clock.',
+  // Set NIGHTLOOM_ORIGIN at build time to the deployed address (e.g. on Vercel).
+  origin:(process.env.NIGHTLOOM_ORIGIN||(process.env.VERCEL_PROJECT_PRODUCTION_URL?'https://'+process.env.VERCEL_PROJECT_PRODUCTION_URL:'https://nightloom.vercel.app')).replace(/\/$/,''),
+  title:'NIGHTLOOM',
+  description:'Spin amber silk between towers through a painted city at night. Free in your browser: explore, or race the clock.',
   image:'share/card.jpg',
-  imageAlt:'Rook swings on a line over a painted city at sunset, the sun low above the river and its bridge.',
+  imageAlt:'The Nightloom hero stands on a rooftop over a painted city, amber silk at the ready.',
   // share/icon-16.png, -32.png, -48.png and -512.jpg
   icon:'share/icon',
   color:'#18152f',
   // The X account credited on cards. Optional.
-  handle:'@earthtojake',
+  handle:null,
   // On X the link plays the game inside the post, framed at this size (the
   // share image's shape). Set it to null for a large image card instead.
-  player:{width:1200,height:630}
+  player:null
 }
 
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex')
@@ -86,7 +87,7 @@ async function icons(out){
   writeFileSync(out+'/apple-touch-icon.png',await draw(180))
   for(const size of [192,512])writeFileSync(out+`/icon-${size}.png`,await draw(size))
   writeFileSync(out+'/manifest.webmanifest',JSON.stringify({
-    name:site.title,short_name:'swingverse',start_url:'/',display:'standalone',
+    name:site.title,short_name:'NIGHTLOOM',start_url:'/',display:'standalone',
     background_color:site.color,theme_color:site.color,
     icons:[
       {src:'/icon-192.png',sizes:'192x192',type:'image/png'},

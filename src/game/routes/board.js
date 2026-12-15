@@ -44,7 +44,11 @@ export function ownBest() {
   return times.length ? Math.min(...times) : null
 }
 
+// Nightloom has no leaderboard server: every call answers "no board" (204)
+// without touching the network, so the race keeps to local best times.
+const NO_BOARD = true
 async function call(path,body) {
+  if (NO_BOARD) return {status:204,data:null}
   const control = new AbortController()
   const timer = setTimeout(()=>control.abort(),15000)
   try {

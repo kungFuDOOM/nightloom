@@ -127,11 +127,11 @@ test('the menu lists no controls: they are on the strip at the start',()=>{
   assert.doesNotMatch(css,/\.ink-controls \.(guide|extra|more)\b/)
 })
 
-test('the credit ends the card: the author, and the game\'s source beside it',()=>{
+test('the credit ends the card: NIGHTLOOM, based on 2.5d (MIT)',()=>{
   const line = html.slice(html.indexOf('class="credit"'))
   const links = [...line.matchAll(/<a ([^>]*)>([^<]+)<\/a>/g)].map(([,attrs,text])=>[attrs.match(/href="([^"]+)"/)[1],text,attrs])
   assert.deepEqual(links.map(([href,text])=>[href,text]),
-    [['https://x.com/earthtojake','Made by @earthtojake'],['https://github.com/earthtojake/swingverse','Code on GitHub']])
+    [['https://github.com/earthtojake/2.5d','Based on 2.5d by Jake Fitzgerald (earthtojake), MIT']])
   // Each opens apart from the game, without a hold on it.
   for (const [,,attrs] of links) assert.match(attrs,/target="_blank" rel="noopener"/)
   // The mark between them is not read out.
