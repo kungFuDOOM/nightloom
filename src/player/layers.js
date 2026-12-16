@@ -35,7 +35,7 @@ export function depth(uniforms) {
 }
 
 const common = /* glsl */`
-uniform float wind, time, paint, lit, night;
+uniform float wind, time, paint, lit, night, loom;
 varying float pocket;
 uniform vec3 sun, flow, curlLag, recognition;
 uniform vec4 motion, look;
@@ -43,7 +43,7 @@ varying vec4 swatch;
 varying vec2 mark, tex, polish;
 varying vec3 rest, toEye, surface;
 const int CLOTH = 0, INK = 1, METAL = 2, RIB = 3, COIL = 4, STROKE = 5;
-const int FACE = 6, HAND = 7, DENIM = 8, JACKET = 9, HOOD = 10, PRINT = 11, LEATHER = 12, GLOW = 13;
+const int FACE = 6, HAND = 7, DENIM = 8, JACKET = 9, HOOD = 10, PRINT = 11, LEATHER = 12, GLOW = 13, SILK = 14;
 `
 
 const vertex = common + /* glsl */`
@@ -98,6 +98,16 @@ void main(){
     vec3 wake=vec3(.51*sin(19.3*time+wave),.54*cos(14.7*time-wave),.47*sin(24.4*time+wave));
     drift+=wake*(gust+.24*roof);
     transformed+=.001*brush.x*(drift+breeze*(.52+.33*sin(time*4.+brush.y))-.039*stream);
+  } else if(kind==SILK){
+    // A cheap trail: the free end lags opposite the flight and wags in the
+    // wind. One sine, no extra bones, the same cost as the hood's hem.
+    float along=brush.x;
+    float span=brush.y-.5;
+    float wag=sin(time*(1.4+along*1.8)+along*7.5)+.35*sin(time*3.1+span*5.);
+    vec3 trail=-stream*along*along*.035;
+    trail+=vec3(wag*.04*along+wind*sin(time*1.7+along*5.)*.028*along,
+      -along*along*.07+.01*wag*along, -along*.1);
+    transformed+=trail;
   }
   surface=mat3(modelMatrix)*objectNormal;
   vec4 p=modelMatrix*vec4(transformed,1.);
@@ -156,7 +166,7 @@ void main(){
   bool cloth=kind==PRINT||kind==JACKET||kind==DENIM;
   bool ink=kind==INK||kind==STROKE;
   float pigment=0., ao=1.;
-  if(kind==PRINT && gl_FrontFacing){
+  if(kind==PRINT && gl_FrontFacing && loom<.5){
     vec4 design=texture2D(art,tex);
     if(min(min(tex.x,tex.y),min(1.-tex.x,1.-tex.y))>0.){
       pigment=design.a;
@@ -181,10 +191,14 @@ void main(){
     dye+=vec3(.28,.19,.19)*outer*thread*(.5+.5*ss(-.5,.5,sin(.91*rest.y)));
     ao=1.-.37*ss(745.,908.,rest.y)-.17*ss(59.,5.,abs(rest.x));
   }else if(kind==HAND){
+    // Nightloom's gloves: the hands take the suit's charcoal.
+    if(loom>.5) dye=mix(dye,vec3(.11,.105,.15),.9);
     float shade=luma(texture2D(scan,tex).rgb);
     dye*=.86+.7*shade;
     ao=.52+.48*ss(1040.,993.,rest.y);
   }else if(kind==FACE){
+    // The mask covers the face. Anything that still peeks stays in shadow.
+    if(loom>.5) dye=vec3(.04,.035,.06);
     ao=(.48+.52*ss(1500.,1545.,mark.y))*(1.-.29*ss(51.,73.,abs(mark.x)));
   }else if(hair){
     ao=.53+.47*sat(mark.y);
@@ -238,10 +252,16 @@ void main(){
     nylon+=vec3(.036,.037,.081)*fold*ss(-.56,.41,diffuse+.4*sky);
     c=mix(nylon,c,max(pigment,ss(.2,.42,luma(dye))));
   }else if(kind==HOOD){
-    // A crimson dye with magenta in the folds and hot coral ridges.
     float ridge=ss(.145,.22,N.y+.37*cool+.09*tooth);
-    c=dye*(vec3(.57,.31,.58)+vec3(.19,.19,.15)*ridge+vec3(.34,.41,.18)*lamp);
-    c+=vec3(.028,.004,.075)+bounce*.61+vec3(.108,.034,.026)*lamp;
+    if(loom>.5){
+      // Indigo cloth, not the crimson lining filter.
+      c=dye*(vec3(.24,.22,.4)+vec3(.08,.08,.12)*ridge+vec3(.14,.12,.08)*lamp);
+      c+=vec3(.012,.01,.028)+bounce*.45;
+    }else{
+      // A crimson dye with magenta in the folds and hot coral ridges.
+      c=dye*(vec3(.57,.31,.58)+vec3(.19,.19,.15)*ridge+vec3(.34,.41,.18)*lamp);
+      c+=vec3(.028,.004,.075)+bounce*.61+vec3(.108,.034,.026)*lamp;
+    }
   }else if(skin){
     vec3 cinnamon=vec3(.275,.23,.43)+vec3(.181,.128,.151)*soft;
     c=dye*(cinnamon+vec3(.458,.377,.23)*lamp);
@@ -381,11 +401,11 @@ void main(){
        (.82+.18*chalk)*(1.-.72*lamp);
     c+=warm*denimLight*.14*strand*outside*sunward*(.51+.49*chalk);
   }
-  if(kind==HOOD) c+=vec3(.22,.033,.048)*signal*(.51+.56*openness);
-  if(skin) c+=vec3(.25,.107,.089)*signal*ao*(.57+.48*facingUp+.22*sky);
-  if(kind==PRINT) c+=dye*pigment*(.29+.13*night)*signal;
+  if(kind==HOOD && loom<.5) c+=vec3(.22,.033,.048)*signal*(.51+.56*openness);
+  if(skin && loom<.5) c+=vec3(.25,.107,.089)*signal*ao*(.57+.48*facingUp+.22*sky);
+  if(kind==PRINT && loom<.5) c+=dye*pigment*(.29+.13*night)*signal;
   c=mix(base,c,paint);
-  if(kind==FACE && rest.z>53.) c=portrait(c,mark,lamp,sky);
+  if(kind==FACE && rest.z>53. && loom<.5) c=portrait(c,mark,lamp,sky);
 
   if(kind==HAND){
     float a=clamp(.45*max(fwidth(mark.x),fwidth(mark.y)),.005,2.);
@@ -455,8 +475,28 @@ void main(){
   float pressure=hair?.44:skin?.42:metal?.28:.65;
   float grain=1.+.114*tooth+.10*fibre*(1.-.63*ss(.11,.82,lamp));
   c*=mix(1.,grain,pressure*paint);
-  // NIGHTLOOM: amber thread, lenses and hood piping glow on their own.
-  if(kind==GLOW) c=dye*(1.25+.45*night)*(.86+.14*edge)+vec3(.10,.05,.0);
+  // Amber stitching woven into the suit, from each panel's own UV: a spine
+  // line, the selvedges, and a few weft bands. Skip it once the panel is
+  // only a few pixels wide, or the seams fill the whole figure and bloom.
+  if(loom>.5 && (kind==JACKET || kind==HOOD)){
+    float ax=fwidth(tex.x), ay=fwidth(tex.y);
+    if(ax<.03 && ay<.05){
+      float spine=1.-smoothstep(.006,.006+ax,abs(tex.x-.5));
+      float selvedge=max(1.-smoothstep(.004,.004+ax,tex.x),1.-smoothstep(.004,.004+ax,1.-tex.x));
+      float stitch=max(spine,selvedge*.65);
+      c=mix(c,vec3(1.05,.58,.16),stitch*.55);
+      c+=vec3(.22,.08,.02)*stitch*(.6+.4*night);
+    }
+  }
+  if(kind==SILK){
+    float sheen=pow(sat(dot(N,normalize(V+vec3(0.,.3,.2)))),5.);
+    float hem=smoothstep(.12,0.,min(tex.x,1.-tex.x));
+    c=dye*(.45+.65*sheen)+vec3(.16,.07,.01)*sheen;
+    c+=vec3(.9,.42,.1)*hem*(.35+.4*night);
+  }
+  // Amber thread, lenses and hood piping glow on their own, past the
+  // bloom threshold, so the lines halo against the night.
+  if(kind==GLOW) c=dye*(1.55+.4*night)*(.86+.14*edge)+vec3(.06,.02,0.);
   // The opaque figure leaves a coverage mask for the final ink pass.
   gl_FragColor=vec4(max(c,vec3(.005)),0.);
 }

@@ -48,7 +48,7 @@ const style = `
   clip-path:polygon(2% 3%,91% 0,84% 2%,100% 1%,97% 87%,98% 83%,97% 95%,52% 100%,0 95%,1% 52%,0 60%);
 }
 .ink-route .leg, .ink-route time {
-  font:400 17px/1 Bangers,sans-serif;
+  font:400 17px/1 Cinzel,sans-serif;
   text-transform:uppercase;
 }
 .ink-route .leg {color:var(--light);letter-spacing:.015em;min-width:0;overflow:hidden;white-space:nowrap}
@@ -75,7 +75,7 @@ const style = `
   left:158px;
   top:9px;
   padding:5px 10px 6px 9px;
-  font:400 21px/1 Bangers,sans-serif;
+  font:400 21px/1 Cinzel,sans-serif;
   font-variant-numeric:tabular-nums;
   color:var(--ink);
   background:var(--paper);
@@ -93,30 +93,32 @@ const style = `
   align-items:center;
   max-width:calc(100% - 24px);
   white-space:nowrap;
-  font:400 21px/1 Bangers,sans-serif;
+  font:400 21px/1 Cinzel,sans-serif;
   letter-spacing:.02em;
   text-transform:uppercase;
-  transform:translateX(-50%) rotate(-1deg);
-  animation:ink-hint .5s ease both;
+  transform:translateX(-50%);
+  animation:ink-hint 1.1s ease both;
 }
-/* The title card: the city's name, large, and the line under it. */
+/* The title card: NIGHTLOOM, and the line under it. */
 .ink-route .hint .city {
-  padding:10px 28px 12px;
-  font-size:clamp(40px,7.5vmin,66px);
-  color:var(--paper);
-  background:#121118e8;
-  clip-path:polygon(2% 3%,91% 0,84% 2%,100% 1%,97% 87%,98% 83%,97% 95%,52% 100%,0 95%,1% 52%,0 60%);
+  padding:10px 28px 4px;
+  font-size:clamp(36px,7.5vmin,68px);
+  letter-spacing:.16em;
+  color:var(--light);
+  background:transparent;
 }
 .ink-route .hint .line {
-  margin-top:-3px;
-  padding:7px 18px 9px;
-  color:var(--ink);
-  background:var(--light);
-  clip-path:polygon(1% 8%,100% 0,99% 57%,100% 45%,99% 93%,12% 100%,15% 97%,0 100%);
+  margin-top:2px;
+  padding:6px 14px 7px;
+  color:var(--light);
+  background:#100e18d8;
+  border:1px solid #c9924a55;
+  letter-spacing:.16em;
+  font:600 13px/1.2 'Chakra Petch',sans-serif;
 }
 /* Gone, it fades for a moment. */
 .ink-route .hint.fading[hidden] {display:flex!important;animation:ink-hint-out .6s ease both}
-@keyframes ink-hint {from {opacity:0;transform:translateX(-50%) translateY(8px) rotate(-1deg)}}
+@keyframes ink-hint {from {opacity:0;transform:translateX(-50%) translateY(8px)}}
 @keyframes ink-hint-out {to {opacity:0}}
 /* The city list open (live.js): the card steps aside until it closes. */
 .ink-route .hint > * {transition:opacity .25s}
@@ -166,7 +168,7 @@ body:has(.ink-city.open) .ink-route .hint > * {opacity:0}
 .ink-route .range {
   display:inline-block;
   color:var(--paper);
-  font:400 25px/1 Bangers,sans-serif;
+  font:400 25px/1 Cinzel,sans-serif;
   padding:4px 10px 5px;
   border:2px solid #38c9b4;
   white-space:nowrap;
@@ -210,7 +212,7 @@ const markup = `<style>${style}</style>
     <span class="split" hidden></span>
     <span class="note" role="status"></span>
   </div>
-  <div class="hint" role="status" hidden><span class="city">NIGHTLOOM</span><span class="line">Thread the beacons before dawn</span><span class="where"></span></div>
+  <div class="hint" role="status" hidden><span class="city">NIGHTLOOM</span><span class="line">THREAD THE BEACONS BEFORE DAWN</span><span class="where"></span></div>
   <div class="tip" aria-hidden="true">
     <svg class="arrow pulse" viewBox="0 0 32 28">
       <path fill="#38c9b4" stroke="#121118" stroke-width="3" stroke-linejoin="round" d="M2 2L31 14L2 26L9 14Z"/>

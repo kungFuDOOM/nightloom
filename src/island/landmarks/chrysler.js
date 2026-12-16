@@ -281,6 +281,17 @@ function far(F,crest) {
   drum(F,CX,CZ,crest,at(TIP),1.2,.05,3,steel,{glow:[.8,.4]})
 }
 
+// Where a new game stands: the shaft roof beside the crown, looking back
+// down the island. The race still starts on the Empire State's antenna.
+export const perch = {
+  // Downtown side of the shaft, so the crown is behind and the avenues
+  // open in front. Not the antenna, which stays the race start.
+  position:[CX-14, at(SHAFT.top)+.25, CZ],
+  yaw:Math.atan2(CX-14, CZ),
+  pitch:.22,
+  zoom:4.6
+}
+
 export const chrysler = {
   key:'chrysler',
   name:'Chrysler Building',

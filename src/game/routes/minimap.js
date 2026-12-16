@@ -4,12 +4,11 @@
 // are looking, as the stick steers. A checkpoint beyond the edge waits on
 // the rim, never hidden behind the player's marker. A 2D canvas, redrawn a
 // dozen times a second; nothing is allocated per redraw.
-const paper = '#f3ead8', ink = '#121118', cool = '#38c9b4'
-const ground = '#15131f', river = '#1d2f52', arrow = '#ffb22e'
-// The roofs, in bands of height above the street: low and dusky, the
-// towers warm, the tallest gold.
+const paper = '#cbb89a', ink = '#0c0b14', cool = '#e0b15a'
+const ground = '#0c0b14', river = '#12182c', arrow = '#c9924a'
+// The roofs, in bands of height above the street: low indigo, then deeper.
 const tiers = [30,80,150,250]
-const roofs = ['#2f2b4f','#463f75','#6a4f8c','#b0567f','#ffb22e']
+const roofs = ['#1a1830','#242044','#2e2858','#3a3068','#4a3c58']
 const reach = 420
 // Metres to a pixel of the plan of the city drawn under the map.
 const plan = 2
@@ -121,13 +120,9 @@ export function minimap(parent,blocks,water) {
     const sy = (x,z)=>r-((x-p.x)*fx+(z-p.z)*fz)*k
     c.clearRect(0,0,size,size)
     c.save()
-    // An octagon, a comic panel's cut corners.
+    // A round well with a thread rim, clipped for the plan.
     c.beginPath()
-    for (let i = 0; i < 8; i++) {
-      const a = (i+.5)*Math.PI/4, R = r-2*scale
-      c.lineTo(r+Math.cos(a)*R,r+Math.sin(a)*R)
-    }
-    c.closePath()
+    c.arc(r,r,r-2*scale,0,Math.PI*2)
     c.fillStyle = ground
     c.fill()
     if (!painted) { painted = true; city = paint(blocks,water) }

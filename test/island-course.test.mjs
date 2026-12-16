@@ -8,6 +8,7 @@ import * as loop from '../src/game/routes/course.js'
 import * as island from '../src/game/routes/manhattan.js'
 import {course} from '../src/game/routes/chosen.js'
 import {empire} from '../src/island/landmarks/empire.js'
+import {perch} from '../src/island/landmarks/chrysler.js'
 import {groundAt} from '../src/island/landmarks/kit.js'
 
 test('the loop is the course off the island, unchanged',()=>{
@@ -50,7 +51,7 @@ test('the island course has the loop\'s shape and its own key',()=>{
   assert.ok(Math.max(...gaps.slice(3))<=450,'gaps '+gaps.map(Math.round))
 })
 
-test('the island course starts where the island puts the player',()=>{
+test('the race still starts on the antenna, apart from the opening perch',()=>{
   const [x,y,z]=empire.start.position
   assert.ok(Math.hypot(x-island.start.x,z-island.start.z)<island.start.r)
   assert.ok(Math.abs(y-island.start.y)<1)
@@ -73,6 +74,14 @@ test('only the island turns the course on, and only the island hands over its co
   // loads names it, only the island's own module does.
   const chosen=readFileSync(new URL('../src/game/routes/chosen.js',import.meta.url),'utf8')
   assert.doesNotMatch(chosen,/manhattan/)
+})
+
+test('the opening perch is a different roof from the race plate',()=>{
+  const [x,y,z]=empire.start.position
+  const [px,py,pz]=perch.position
+  assert.ok(Math.hypot(px-x,pz-z)>400,'the perch is across town from the antenna')
+  assert.notEqual(Math.round(py),Math.round(y))
+  assert.ok(perch.yaw!==empire.start.yaw)
 })
 
 test('the island starts on the plate at the very top of the summit tower',()=>{

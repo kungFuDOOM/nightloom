@@ -1,7 +1,8 @@
 @import '@fontsource/chakra-petch/latin-500.css';
 @import '@fontsource/chakra-petch/latin-600.css';
 @import '@fontsource/chakra-petch/latin-700.css';
-@import '@fontsource/bangers/latin-400.css';
+@import '@fontsource/cinzel/latin-400.css';
+@import '@fontsource/cinzel/latin-600.css';
 
 .play-surface {
   touch-action:none;
@@ -58,7 +59,7 @@
 .ink-controls .line {stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round}
 .ink-controls button:focus-visible,.ink-controls.controller button:focus {outline:2px solid var(--pop);outline-offset:3px}
 .ink-controls kbd {
-  font:400 14px/1 Bangers,sans-serif;
+  font:400 14px/1 Cinzel,sans-serif;
   text-transform:uppercase;
   letter-spacing:.03em;
   border:1px solid;
@@ -273,7 +274,7 @@ body:has(>#open-full) .ink-controls .play .pause {top:calc(var(--top) + 50px)}
   clip-path:polygon(0 0,21% 22%,18% 9%,75% 38%,99% 28%,84% 46%,100% 62%,97% 86%,49% 76%,16% 71%,4% 100%,2% 76%);
 }
 .ink-controls h2 {
-  font:400 41px/.94 Bangers,sans-serif;
+  font:400 41px/.94 Cinzel,sans-serif;
   letter-spacing:-.025em;
   text-transform:uppercase;
   margin:0;
@@ -350,7 +351,7 @@ body:has(>#open-full) .ink-controls .play .pause {top:calc(var(--top) + 50px)}
 }
 .ink-controls .settings span {font-size:12.5px;line-height:1.1}
 .ink-controls .settings b {
-  font:400 11px/1 Bangers,sans-serif;
+  font:400 11px/1 Cinzel,sans-serif;
   letter-spacing:.04em;
   text-transform:uppercase;
 }
@@ -377,7 +378,7 @@ body:has(>#open-full) .ink-controls .play .pause {top:calc(var(--top) + 50px)}
 .ink-controls .signup {position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
 .ink-controls .signup label {
   justify-self:start;
-  font:400 25px/.95 Bangers,sans-serif;
+  font:400 25px/.95 Cinzel,sans-serif;
   letter-spacing:-.01em;
   color:var(--ink);
   text-shadow:-1.4px 1px #07060b;
@@ -421,7 +422,7 @@ body:has(>#open-full) .ink-controls .play .pause {top:calc(var(--top) + 50px)}
   padding:0 16px;
   color:var(--sheet);
   background:var(--ink);
-  font:400 20px/1 Bangers,sans-serif;
+  font:400 20px/1 Cinzel,sans-serif;
   text-transform:uppercase;
 }
 .ink-controls form.signup button:is(:hover,:active) {background:#ffd27a}
@@ -436,7 +437,7 @@ body:has(>#open-full) .ink-controls .play .pause {top:calc(var(--top) + 50px)}
   display:flex;
   align-items:center;
   min-height:62px;
-  font:400 20px/1.1 Bangers,sans-serif;
+  font:400 20px/1.1 Cinzel,sans-serif;
   text-transform:uppercase;
 }
 .ink-controls .signup .done[hidden] {display:none}

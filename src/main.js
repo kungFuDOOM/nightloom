@@ -388,7 +388,7 @@ async function start(){
   game.actor.wear(wardrobe.worn)
   game.web(wardrobe.web)
   ctx.shapes.length=0
-  if(!proof)game.summit()
+  if(!proof)game.opening()
   ctx.prime()
   release(ctx,game.actor.root)
   mark=perf.span('player',mark)
@@ -427,7 +427,7 @@ async function start(){
     screen.hidden=true
     window.study=study(ctx,game)
     if(live){
-      game.summit()
+      game.opening()
       realtime(ctx,game,wardrobe)
     }
   }else{

@@ -13,6 +13,7 @@ import {fit} from '../render/shadows.js'
 import {aerial} from '../render/aerial.js'
 import {perf} from '../perf.js'
 import {TILE} from './format.js'
+import {perch} from './landmarks/chrysler.js'
 import {STREET,WATER} from './build.js'
 import {landMask} from './land.js'
 import {Layer,lid,paint} from './build.js'
@@ -1301,8 +1302,8 @@ export async function island(ctx,progress) {
   // evening's light down into night between the towers (canyon.js).
   ctx.canyon = {lead:1.6,reach:160,clear:16,rise:.35,slow:30,fast:80,drop:.34,air:.3,fade:.12}
 
-  // Start on the tallest roof at the origin.
-  player.set(0,0,0)
+  // Tiles round the opening roof, not the race plate at the origin.
+  player.fromArray(perch.position)
   plan(player)
   const total = tiles.size
   while (tiles.size && [...tiles.values()].some(t => !settled(t))) {
@@ -1353,7 +1354,9 @@ export async function island(ctx,progress) {
   // Looking down the avenues to the south, toward the harbour.
   // At the roof's downtown edge, so the view opens straight onto the city.
   ctx.summit = start ?? {position:summit ? [Math.min(summit.x,summit.minX+4),summit.maxY+.05,summit.z] : [0,STREET+400,0],yaw:Math.PI/2}
-  player.fromArray(ctx.summit.position)
+  // The race restarts on the summit. A new game opens on the perch.
+  ctx.perch = perch
+  player.fromArray(perch.position)
   baked.copy(player)
 
   let frameWork = 0

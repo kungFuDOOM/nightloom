@@ -31,7 +31,7 @@
 }
 .ink-controls .outfits .swatch[aria-pressed="true"] i {box-shadow:0 0 0 2.5px var(--sheet),0 0 0 5px var(--ink)}
 .ink-controls .outfits .swatch[aria-pressed="true"] b::after {content:' \2713'}
-.ink-controls .outfits .swatch b {font:400 16px/1 Bangers,sans-serif;text-transform:uppercase;letter-spacing:.02em}
+.ink-controls .outfits .swatch b {font:600 13px/1.1 Cinzel,serif;text-transform:uppercase;letter-spacing:.06em}
 .ink-controls .outfits .swatch small {font-size:11.5px;line-height:1.1;color:#aaa4cc;text-align:center}
 .ink-controls .outfits .swatch[aria-disabled="true"] i {filter:saturate(.45) brightness(.8)}
 .ink-controls .outfits .swatch[aria-disabled="true"] b {opacity:.7}
