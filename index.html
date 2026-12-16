@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>NIGHTLOOM</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#121118">
+<meta name="theme-color" content="#07060c">
 <link rel="icon" href="./favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <link rel="manifest" href="./manifest.webmanifest">
@@ -14,22 +14,14 @@
 <canvas id="scene" aria-label="Move with WASD, hold Shift to sprint, press Space to jump, hold E to swing, and press Escape for all controls."></canvas>
 <div id="dawn">
   <div id="dawn-panel">
-    <p id="dawn-kicker">Issue #1 &middot; After Dark</p>
+    <p id="dawn-kicker">Before dawn</p>
     <h1 id="dawn-title">NIGHTLOOM</h1>
-    <svg viewBox="0 0 300 40" id="dawn-progress" role="progressbar" aria-label="Loading NIGHTLOOM"
+    <svg viewBox="0 0 300 28" id="dawn-progress" role="progressbar" aria-label="Loading NIGHTLOOM"
          aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-      <defs>
-        <pattern id="hatch" width="8" height="8" patternTransform="rotate(-35)" patternUnits="userSpaceOnUse">
-          <rect width="4" height="8" fill="#ffd27a"/>
-        </pattern>
-      </defs>
-      <rect x="6" y="12" width="290" height="24" fill="#07060b"/>
-      <rect x="1" y="7" width="290" height="24" fill="#1b1828" stroke="#07060b" stroke-width="2.5"/>
+      <rect x="2" y="12" width="296" height="3" fill="#1c1830"/>
       <g class="progress">
-        <rect x="3" y="9" width="286" height="20" fill="#ffb22e"/>
-        <rect x="3" y="9" width="286" height="20" fill="url(#hatch)" opacity=".55"/>
+        <rect x="2" y="11" width="296" height="5" fill="#c9924a"/>
       </g>
-      <path d="M3 19h286" stroke="#07060b" stroke-width="1" stroke-dasharray="2 5" opacity=".5"/>
     </svg>
   <div id="dawn-percent" aria-hidden="true">0%</div>
   </div>
@@ -43,7 +35,7 @@
 (()=>{
   const dawn=document.getElementById('dawn'),set=type=>{if(!dawn.dataset.type)dawn.dataset.type=type}
   if(!document.fonts)return set('plain')
-  document.fonts.load("400 1em Bangers",'NIGHTLOOM 0123456789%').then(f=>set(f.length?'ready':'plain'),()=>set('plain'))
+  document.fonts.load("600 1em Cinzel",'NIGHTLOOM 0123456789%').then(f=>set(f.length?'ready':'plain'),()=>set('plain'))
   setTimeout(()=>set('plain'),2500)
 })()
 </script>

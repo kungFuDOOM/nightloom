@@ -15,7 +15,7 @@ const ink='#07060b',char='#121118',amber='#ffb22e'
 const font=(pkg,file)=>'data:font/woff2;base64,'+readFileSync(resolve('node_modules/@fontsource',pkg,'files',file)).toString('base64')
 const bg='data:image/png;base64,'+(await sharp(shot).resize(1200,630,{fit:'cover'}).png().toBuffer()).toString('base64')
 const html=`<!doctype html><style>
-@font-face{font-family:Bangers;src:url(${font('bangers','bangers-latin-400-normal.woff2')})}
+@font-face{font-family:Cinzel;src:url(${font('cinzel','cinzel-latin-600-normal.woff2')})}
 @font-face{font-family:Chakra;font-weight:700;src:url(${font('chakra-petch','chakra-petch-latin-700-normal.woff2')})}
 body{margin:0;width:1200px;height:630px;position:relative;overflow:hidden;background:url(${bg}) center/cover}
 .shade{position:absolute;inset:0;background:radial-gradient(circle,#07060b55 1.6px,transparent 2.2px) 0 0/9px 9px;
@@ -23,8 +23,7 @@ body{margin:0;width:1200px;height:630px;position:relative;overflow:hidden;backgr
 .panel{position:absolute;left:52px;bottom:58px;padding:18px 40px 12px;transform:rotate(-1.5deg);
   background:radial-gradient(circle,#ffb22e26 1.3px,transparent 1.8px) 0 0/8px 8px,linear-gradient(165deg,#26225a,#17152f 60%,${char});
   border:4px solid ${ink};box-shadow:11px 11px 0 #e2487f,11px 11px 0 4px ${ink}}
-h1{margin:0;font:400 128px/1 Bangers;letter-spacing:.06em;color:${amber};-webkit-text-stroke:4px ${ink};paint-order:stroke fill;
-  text-shadow:6px 6px 0 ${ink},10px 10px 0 #38c9b466}
+h1{margin:0;font:600 96px/1 Cinzel;letter-spacing:.14em;color:${amber};text-shadow:0 0 24px #c9924a88}
 p{position:absolute;left:96px;bottom:32px;margin:0;padding:9px 20px 8px;transform:rotate(1.5deg);
   font:700 25px/1 Chakra;letter-spacing:.12em;text-transform:uppercase;color:${char};background:${amber};
   border:3px solid ${ink};box-shadow:5px 5px 0 ${ink}}

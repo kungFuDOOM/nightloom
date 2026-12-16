@@ -10,14 +10,13 @@
 }
 .ink-controls .race section:not([hidden]) {display:flex;flex-direction:column;gap:10px;min-height:0;flex:1 1 auto}
 .ink-controls .race section>* {flex:none}
-.ink-controls .race .credit {flex:none}
 .ink-controls .race .unsent {display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;color:#cbc5e3}
 .ink-controls .race .unsent[hidden] {display:none}
 .ink-controls .race .offer {min-height:40px;padding:0 12px;color:var(--sheet);background:var(--ink);
-  font:400 18px/1 Bangers,sans-serif;text-transform:uppercase}
+  font:400 18px/1 Cinzel,sans-serif;text-transform:uppercase}
 .ink-controls .race header {margin:0;padding-bottom:13px}
 /* The city and its course, under the card's title. */
-.ink-controls .race h2 .where {display:block;margin-top:5px;font:400 16px/1 Bangers,sans-serif;
+.ink-controls .race h2 .where {display:block;margin-top:5px;font:400 16px/1 Cinzel,sans-serif;
   letter-spacing:.02em;text-transform:uppercase;color:#aaa4cc;white-space:nowrap}
 .ink-controls .race time,.ink-controls .race .time,.ink-controls .race .rank,.ink-controls .race .place {font-variant-numeric:tabular-nums}
 .ink-controls .race svg {width:18px;height:18px}
@@ -27,13 +26,13 @@
 .ink-controls .race .results {gap:14px}
 .ink-controls .race .clock {margin-top:2px}
 .ink-controls .race .clock time {
-  font:400 66px/.86 Bangers,sans-serif;
+  font:400 66px/.86 Cinzel,sans-serif;
   letter-spacing:-.01em;
   text-shadow:-2px 1.5px #07060b;
 }
 /* One line, the same height whether the rank is in or on its way. */
 .ink-controls .race .standing {display:flex;align-items:center;gap:12px;flex-wrap:wrap;min-height:34px;margin:0}
-.ink-controls .race .place,.ink-controls .race .versus {font:400 19px/1 Bangers,sans-serif;text-transform:uppercase}
+.ink-controls .race .place,.ink-controls .race .versus {font:400 19px/1 Cinzel,sans-serif;text-transform:uppercase}
 .ink-controls .race .place:empty {display:none}
 .ink-controls .race .place.rank {
   font-size:22px;
@@ -89,7 +88,7 @@
   height:46px;
   padding:0 12px;
   /* Sixteen pixels or more, or a phone zooms the page on focus. */
-  font:400 24px/1 Bangers,sans-serif;
+  font:400 24px/1 Cinzel,sans-serif;
   letter-spacing:.04em;
   color:var(--ink);
   background:#1b1828;
@@ -110,7 +109,7 @@
   padding:0 14px;
   color:var(--sheet);
   background:var(--ink);
-  font:400 20px/1 Bangers,sans-serif;
+  font:400 20px/1 Cinzel,sans-serif;
   text-transform:uppercase;
 }
 .ink-controls .race .keep svg {color:var(--sun)}
@@ -141,7 +140,7 @@
   gap:7px;
   padding:0 8px;
   border:2px solid var(--ink);
-  font:400 21px/1 Bangers,sans-serif;
+  font:400 21px/1 Cinzel,sans-serif;
   text-transform:uppercase;
 }
 .ink-controls .race footer button {min-height:50px}
@@ -160,9 +159,9 @@
   padding:5px 6px;
   border-top:1px solid #ffffff1f;
 }
-.ink-controls .race li .rank {font:400 18px/1 Bangers,sans-serif;color:#aaa4cc}
+.ink-controls .race li .rank {font:400 18px/1 Cinzel,sans-serif;color:#aaa4cc}
 .ink-controls .race li .name {overflow:hidden;text-overflow:ellipsis;white-space:pre;font-weight:500}
-.ink-controls .race li .time {font:400 19px/1 Bangers,sans-serif}
+.ink-controls .race li .time {font:400 19px/1 Cinzel,sans-serif}
 .ink-controls .race li .date {font-size:12px;color:#aaa4cc;text-align:right;white-space:nowrap}
 .ink-controls .race li.own {background:var(--ink);color:var(--sheet);border-color:transparent}
 .ink-controls .race li.own :is(.rank,.date) {color:var(--sun)}
@@ -183,16 +182,16 @@
 .ink-controls .race .list:focus-visible,.ink-controls.controller .race .list:focus {outline:2px solid var(--pop);outline-offset:2px}
 .ink-controls .race .list li:first-child {border-top:0}
 /* How many have played, in either city, at the top above the city tabs. */
-.ink-controls .race .everyone {margin:-2px 0 0;font:400 18px/1 Bangers,sans-serif;text-transform:uppercase;color:var(--ink);font-variant-numeric:tabular-nums}
+.ink-controls .race .everyone {margin:-2px 0 0;font:400 18px/1 Cinzel,sans-serif;text-transform:uppercase;color:var(--ink);font-variant-numeric:tabular-nums}
 /* The course, and how many names the board holds, above its rows. */
-.ink-controls .race .over {display:flex;gap:.45em;margin-top:-4px;font:400 16px/1 Bangers,sans-serif;text-transform:uppercase;color:#aaa4cc}
+.ink-controls .race .over {display:flex;gap:.45em;margin-top:-4px;font:400 16px/1 Cinzel,sans-serif;text-transform:uppercase;color:#aaa4cc}
 .ink-controls .race .over:has(.course:empty):has(.count[hidden]) {display:none}
 .ink-controls .race .course:not(:empty)+.count:not([hidden])::before {content:'·';margin-right:.45em}
-.ink-controls .race .count {font:400 16px/1 Bangers,sans-serif;text-transform:uppercase;color:#aaa4cc;font-variant-numeric:tabular-nums}
+.ink-controls .race .count {font:400 16px/1 Cinzel,sans-serif;text-transform:uppercase;color:#aaa4cc;font-variant-numeric:tabular-nums}
 .ink-controls .race .state {padding:18px 6px;text-align:center;color:#aaa4cc}
 .ink-controls .race .state:empty {display:none}
 .ink-controls .race .mine {display:grid;gap:3px}
-.ink-controls .race .mine .label {font:400 15px/1 Bangers,sans-serif;text-transform:uppercase;color:#aaa4cc}
+.ink-controls .race .mine .label {font:400 15px/1 Cinzel,sans-serif;text-transform:uppercase;color:#aaa4cc}
 .ink-controls .race .rename input {flex:1;height:44px;font-size:22px}
 .ink-controls .race .rename .keep {height:44px;font-size:19px}
 
@@ -202,11 +201,10 @@
   .ink-controls .race li {grid-template-columns:30px 1fr auto 46px;gap:6px}
 }
 /* Short screens. The time, the rank, the name with Change and both buttons
-   always show. What gives way first is the credit, then the rows around the
-   player, then spacing and type. If the card still overflows, its body
-   scrolls and the buttons stay pinned at the foot of it. */
+   always show. What gives way first is the rows around the player, then
+   spacing and type. If the card still overflows, its body scrolls and the
+   buttons stay pinned at the foot of it. */
 @media (max-height:575px) {
-  .ink-controls .race .credit {display:none}
   .ink-controls .race .results footer {position:sticky;bottom:0;z-index:1;background:var(--sheet);box-shadow:0 0 0 8px var(--sheet)}
   .ink-controls .race .list {height:auto;flex:1 1 auto;min-height:64px}
   .ink-controls .race .board {gap:7px}

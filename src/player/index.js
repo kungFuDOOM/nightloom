@@ -10,7 +10,7 @@ import { denim, redye } from './denim.js'
 import { dusk, outfit, dress, COAT, NONE } from './wardrobe.js'
 import { layers, depth } from './layers.js'
 import { cavities } from './occlusion.js'
-import { threads, lenses, hood, AMBER } from './nightloom.js'
+import { threads, lenses, hood, mask, scarf, AMBER } from './nightloom.js'
 import { droplets } from './wet.js'
 import { wallContacts } from './climb.js'
 import { cadence, poseHold } from './cadence.js'
@@ -26,11 +26,16 @@ function assemble(asset, uniforms, look) {
   table.wear(COAT)
   tailor(table)
   table.wear(NONE)
-  // Rook is the NIGHTLOOM hero: a hood instead of hair (other people keep theirs).
+  // Rafi is the NIGHTLOOM hero: a mask, a hood and a scarf instead of hair
+  // (other people keep theirs).
   const style = look.hair ?? (look.portrait ? hair : hood)
   style(table)
   shoes(table)
   table.wear(NONE)
+  if (!look.portrait) {
+    mask(table)
+    scarf(table)
+  }
   threads(table)
   if (!look.portrait) lenses(table)
   const actor = table.finish(layers(uniforms, look.portrait, look.accent))
@@ -81,7 +86,7 @@ export function makePlayer(asset, shared = {}, look = {}) {
   if (look.height) asset.scene.scale.setScalar(look.height)
   const uniforms = {
     sun:u(new T.Vector3(.26,.225,-.94).normalize()), paint:u(1), wind:u(.65),
-    night:u(0), lit:u(1), time:u(0), ...shared,
+    night:u(0), lit:u(1), time:u(0), loom:u(look.portrait ? 0 : 1), ...shared,
     art:u(print()), twill:u(denim()),
     look:u(new T.Vector4()), motion:u(new T.Vector4()), recognition:u(new T.Vector3()),
     flow:u(new T.Vector3()), curlLag:u(new T.Vector3()), damp:u(new T.Vector2(-1e4,0))

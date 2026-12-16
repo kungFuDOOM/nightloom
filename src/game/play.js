@@ -28,9 +28,8 @@ export function play(ctx,asset,first){
   const routes=createRoutes(ctx)
   const shade=canyon(ctx.towers??ctx.shapes,ctx.canyon)
   const standoff=onSigns(ctx)
-  // NIGHTLOOM grades the sunset sky to dusk (render/finish.frag); Sky in
-  // the menu takes it on into full night.
-  const state={paused:false,paint:true,night:false,summit:false}
+  // Night is the default. Sky in the menu brings the sunset back (dusk).
+  const state={paused:false,paint:true,night:true,summit:false}
   let frame=0,t=0,twilight=0,origin=0
 
   function animate(first=false){
@@ -103,6 +102,18 @@ export function play(ctx,asset,first){
     routes.painted(dt,ctx.canvas)
   }
 
+  // Ember Bay has no perch of its own: a setback of the west tower, wide
+  // of the mast, not the race plate at the tip.
+  const bay={position:[107,406.5,294],yaw:1.15,pitch:.36,zoom:8}
+  // The first view. The race still restarts from the summit.
+  function opening(){
+    const spot=ctx.perch||bay
+    const yaw=spot.yaw??0
+    reset({position:spot.position,heading:Math.PI+yaw,start:t,
+      view:{yaw,pitch:spot.pitch??.4,zoom:spot.zoom??7.6}})
+    state.summit=true
+  }
+
   // The race starts from the summit: the clock starts on leaving the roof.
   function summit(){
     // Look out toward the river, down at the first sphere. Keep Rook
@@ -132,6 +143,6 @@ export function play(ctx,asset,first){
   }
 
   reset()
-  return {lens,get actor(){return actor},get playing(){return playing},swap,motor,step,render,reset,summit,state,listen,race:routes,web:fiber.dye,
+  return {lens,get actor(){return actor},get playing(){return playing},swap,motor,step,render,reset,summit,opening,state,listen,race:routes,web:fiber.dye,
     get t(){return t},get challengeOn(){return routes.active},get finished(){return routes.finished}}
 }

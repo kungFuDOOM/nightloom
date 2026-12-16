@@ -4,7 +4,7 @@ import { time } from './hud.js'
 import { cityName } from '../../map.js'
 
 const W = 1200, H = 630
-const face = "Bangers,sans-serif"
+const face = "Cinzel,serif"
 // A shared run always points at the game's own address, from wherever it was played.
 const home = __SITE__
 export const site = new URL(home.origin).host

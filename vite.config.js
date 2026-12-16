@@ -1,5 +1,7 @@
 import { defineConfig } from 'vite'
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { createHash } from 'node:crypto'
 import sharp from 'sharp'
 import { framed, fullGame } from './src/card.js'
@@ -225,6 +227,9 @@ export default defineConfig(({command,mode})=>{
         writeFileSync(out+'/share.jpg',card)
         writeFileSync(out+'/index.html',bootstrap(readFileSync(out+'/index.html','utf8'),version))
         await icons(out)
+        // The MIT grant stays with the built files. It is not drawn in the game.
+        const root = fileURLToPath(new URL('.', import.meta.url))
+        for (const name of ['LICENSE-2.5d', 'THIRD_PARTY_NOTICES.md']) cpSync(join(root, name), join(out, name))
       }
     },{
       // The island map's tiles, made by tools/island from open city data.

@@ -108,7 +108,7 @@ const style = `
   border:0;
   background:none;
   color:#f3ead8;
-  font:400 17px/1 Bangers,sans-serif;
+  font:400 17px/1 Cinzel,sans-serif;
   letter-spacing:.02em;
   text-transform:uppercase;
   cursor:pointer;
@@ -220,7 +220,7 @@ body:has(>#open-full) .ink-live .chip {padding:7px 11px 7px 10px}
   display:flex;
   flex-direction:column;
   align-items:flex-end;
-  font:400 17px/1 Bangers,sans-serif;
+  font:400 17px/1 Cinzel,sans-serif;
   letter-spacing:.02em;
   text-transform:uppercase;
   color:#f3ead8;

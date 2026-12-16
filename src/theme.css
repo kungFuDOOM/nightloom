@@ -1,228 +1,244 @@
-/* NIGHTLOOM's interface: comic-panel frames over the city at night.
-   Inked borders, halftone fills and offset print shadows, in charcoal,
-   deep indigo and amber, with teal and magenta for accents. Loaded last;
-   the `html body` prefix sets it over the styles each part injects. */
+/* NIGHTLOOM's interface: near-black and deep indigo, thin amber thread,
+   a little grain, and low amber type. Loaded last; the `html body` prefix
+   sets it over the styles each part injects. */
+@import '@fontsource/cinzel/latin-600.css';
 :root{
-  --nl-black:#07060b;
-  --nl-char:#121118;
-  --nl-char2:#1b1828;
-  --nl-indigo:#26225a;
-  --nl-indigo2:#17152f;
-  --nl-amber:#ffb22e;
-  --nl-amber2:#ffd27a;
-  --nl-paper:#f3ead8;
-  --nl-mute:#aaa4cc;
-  --nl-teal:#38c9b4;
-  --nl-mag:#e2487f;
-  --nl-dots:radial-gradient(circle,#ffffff12 1px,transparent 1.45px) 0 0/6px 6px;
-  --nl-amberdots:radial-gradient(circle,#ffb22e26 1.15px,transparent 1.6px) 0 0/7px 7px;
-  --nl-panel:var(--nl-amberdots),linear-gradient(165deg,var(--nl-indigo) 0%,var(--nl-indigo2) 58%,var(--nl-char) 100%);
-  --nl-oct:polygon(9px 0,calc(100% - 9px) 0,100% 9px,100% calc(100% - 9px),calc(100% - 9px) 100%,9px 100%,0 calc(100% - 9px),0 9px);
+  --nl-black:#07060c;
+  --nl-char:#100e18;
+  --nl-char2:#16141f;
+  --nl-indigo:#1c1833;
+  --nl-indigo2:#12101c;
+  --nl-amber:#c9924a;
+  --nl-amber2:#e0b15a;
+  --nl-paper:#cbb89a;
+  --nl-mute:#7d7568;
+  --nl-thread:#c9924a55;
+  --nl-weave:repeating-linear-gradient(115deg,transparent 0 9px,#c9924a14 9px 10px);
+  --nl-panel:var(--nl-weave),linear-gradient(180deg,var(--nl-indigo) 0%,var(--nl-indigo2) 70%,var(--nl-char) 100%);
+}
+@keyframes nl-breathe{
+  0%,100%{opacity:.72}
+  50%{opacity:1}
+}
+@media (prefers-reduced-motion:reduce){
+  html body :is(#dawn-panel,.ink-route .hint .city,.ink-controls article){animation:none}
+}
+
+/* Grain and a vignette over the city, under the HUD and the menus. */
+html body #scene{z-index:0}
+html body::after{
+  content:"";
+  pointer-events:none;
+  position:fixed;
+  inset:0;
+  z-index:0;
+  background:
+    radial-gradient(ellipse at 50% 42%,transparent 38%,#05040acc 100%),
+    repeating-radial-gradient(circle at 0 0,#ffffff14 0 .6px,transparent .9px);
+  background-size:auto,3px 3px;
 }
 
 /* ---- Menus: pause, results, leaderboard and the Character panel ---- */
-html body .ink-controls{--pop:var(--nl-amber);--sun:var(--nl-amber)}
-html body .ink-controls dialog::backdrop{background:
-  radial-gradient(circle,#00000055 1.4px,transparent 1.9px) 0 0/7px 7px,#07060b8c}
+html body .ink-controls{--pop:var(--nl-amber);--sun:var(--nl-amber);--ink:var(--nl-paper);--sheet:var(--nl-char)}
+html body .ink-controls dialog::backdrop{background:#05040acc}
 html body .ink-controls article{
   --ink:var(--nl-paper);
   --sheet:var(--nl-char);
   color:var(--nl-paper);
   background:var(--nl-panel);
-  border:3px solid var(--nl-black);
-  box-shadow:8px 8px 0 var(--nl-amber),8px 8px 0 3px var(--nl-black);
+  border:1px solid var(--nl-amber);
+  box-shadow:0 0 28px #c9924a22,inset 0 0 0 1px #2a245055;
   transform:none;
-  margin:0 11px 11px 0;
+  margin:0;
+  animation:nl-breathe 6s ease-in-out infinite;
 }
 html body .ink-controls article::before{
-  background:radial-gradient(circle,#e2487f66 1.1px,transparent 1.5px) 0 0/5px 5px;
-  mask-image:linear-gradient(215deg,#000 0%,transparent 26%,transparent 80%,#0008 100%);
-  -webkit-mask-image:linear-gradient(215deg,#000 0%,transparent 26%,transparent 80%,#0008 100%);
+  background:var(--nl-weave);
+  opacity:.45;
+  mask-image:linear-gradient(180deg,#000 0%,transparent 40%);
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 40%);
 }
-html body .ink-controls header::after{
-  clip-path:none;height:4px;background:var(--nl-amber);box-shadow:0 3px 0 var(--nl-black);
+html body .ink-controls header::after,
+html body .ink-controls .news::before{
+  clip-path:none;height:1px;background:var(--nl-amber);box-shadow:none;opacity:.7;
 }
-html body .ink-controls .news::before{clip-path:none;height:3px;background:var(--nl-amber)}
 html body .ink-controls h2{
   color:var(--nl-amber);
-  letter-spacing:.045em;
-  -webkit-text-stroke:1.5px var(--nl-black);
-  paint-order:stroke fill;
-  text-shadow:3px 3px 0 var(--nl-black);
+  font-family:Cinzel,serif;
+  font-weight:600;
+  letter-spacing:.12em;
+  -webkit-text-stroke:0;
+  paint-order:normal;
+  text-shadow:0 0 .4em #c9924a55;
 }
-html body .ink-controls .race h2 .where{color:var(--nl-teal);-webkit-text-stroke:0;text-shadow:none;letter-spacing:.08em}
+html body .ink-controls .race h2 .where{color:var(--nl-mute);-webkit-text-stroke:0;text-shadow:none;letter-spacing:.16em;font-family:'Chakra Petch',sans-serif}
 html body .ink-controls header button{
-  color:var(--nl-char);background:var(--nl-amber);
-  border:2px solid var(--nl-black);box-shadow:3px 3px 0 var(--nl-black);transform:none;
-  font:700 14px/1 'Chakra Petch',sans-serif;text-transform:uppercase;letter-spacing:.06em;
+  color:var(--nl-amber);background:transparent;
+  border:1px solid var(--nl-amber);box-shadow:none;transform:none;
+  font:600 13px/1 'Chakra Petch',sans-serif;text-transform:uppercase;letter-spacing:.12em;
+  min-height:44px;
 }
-html body .ink-controls header button svg{color:var(--nl-char)}
-html body .ink-controls header button:is(:hover,:active){background:var(--nl-amber2)}
-html body .ink-controls header button kbd{border-color:var(--nl-char)}
-/* Buttons in a card: charcoal tiles with an inked edge that press in. */
+html body .ink-controls header button svg{color:var(--nl-amber)}
+html body .ink-controls header button:is(:hover,:active){background:#c9924a18}
+html body .ink-controls header button kbd{border-color:var(--nl-amber)}
 html body .ink-controls .actions button,
 html body .ink-controls .race footer button,
 html body .ink-controls .race .tabs button{
   color:var(--nl-paper);background:var(--nl-char2);
-  border:2px solid var(--nl-black);
-  box-shadow:3px 3px 0 var(--nl-black),inset 0 0 0 1px #ffb22e44;
-  font-family:'Chakra Petch',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.05em;
-  transition:transform .06s,box-shadow .06s,background .12s;
+  border:1px solid var(--nl-thread);
+  box-shadow:none;
+  font-family:'Chakra Petch',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.08em;
+  min-height:44px;
+  transition:background .16s,border-color .16s;
 }
-html body .ink-controls .race footer button,html body .ink-controls .race .tabs button{font:400 21px/1 Bangers,sans-serif;letter-spacing:.06em}
+html body .ink-controls .race footer button,html body .ink-controls .race .tabs button{font:600 15px/1 Cinzel,serif;letter-spacing:.1em}
 html body .ink-controls .actions button svg{color:var(--nl-amber)}
-html body .ink-controls :is(.actions,.race footer,.race .tabs) button:is(:hover,:focus-visible){background:#2a2550}
-html body .ink-controls :is(.actions,.race footer,.race .tabs) button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--nl-black)}
+html body .ink-controls :is(.actions,.race footer,.race .tabs) button:is(:hover,:focus-visible){background:#221c38;border-color:var(--nl-amber)}
+html body .ink-controls :is(.actions,.race footer,.race .tabs) button:active{transform:none;box-shadow:none;background:#2a2450}
 html body .ink-controls .race footer .again,
 html body .ink-controls .race .tabs [aria-selected="true"],
 html body .ink-controls .race .keep,
 html body .ink-controls .race .offer,
 html body .ink-controls form.signup button{
-  color:var(--nl-char);background:var(--nl-amber);border:2px solid var(--nl-black);box-shadow:3px 3px 0 var(--nl-black);
+  color:var(--nl-black);background:var(--nl-amber);border:1px solid var(--nl-amber);box-shadow:none;
 }
-html body .ink-controls .race footer .again svg,html body .ink-controls .race .keep svg{color:var(--nl-char)}
+html body .ink-controls .race footer .again svg,html body .ink-controls .race .keep svg{color:var(--nl-black)}
 html body .ink-controls .race footer .again:is(:hover,:active){background:var(--nl-amber2)}
-html body .ink-controls article kbd{border-color:#ffb22e99;color:var(--nl-amber2)}
-html body .ink-controls .actions .swatch{border-color:var(--nl-black)}
-/* Settings: octagonal amber chips; an off switch is an empty inked frame. */
+html body .ink-controls article kbd{border-color:#c9924a99;color:var(--nl-amber2);font-family:'Chakra Petch',sans-serif}
+html body .ink-controls .actions .swatch{border-color:var(--nl-amber)}
 html body .ink-controls .settings button{color:var(--nl-paper)}
 html body .ink-controls .settings svg{
-  color:var(--nl-char);background:var(--nl-amber);border-radius:0;
-  clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%);
+  color:var(--nl-black);background:var(--nl-amber);border-radius:50%;
+  clip-path:none;
 }
-html body .ink-controls .settings button:is(:hover,:active) svg{box-shadow:none;background:var(--nl-amber2)}
-html body .ink-controls .settings b{font:700 10.5px/1 'Chakra Petch',sans-serif;letter-spacing:.08em;color:var(--nl-amber2)}
+html body .ink-controls .settings button:is(:hover,:active) svg{box-shadow:0 0 10px #c9924a88;background:var(--nl-amber2)}
+html body .ink-controls .settings b{font:600 10px/1 'Chakra Petch',sans-serif;letter-spacing:.08em;color:var(--nl-amber2)}
 html body .ink-controls .settings .switch[aria-pressed="false"]{color:var(--nl-mute)}
 html body .ink-controls .settings .switch[aria-pressed="false"] svg{
-  color:var(--nl-mute);background:#2a2550;box-shadow:none;opacity:1}
+  color:var(--nl-mute);background:#241f38;box-shadow:none;opacity:1}
 html body .ink-controls .settings .switch[aria-pressed="false"] b{color:var(--nl-mute)}
-html body .ink-controls .credit a,html body .ink-controls .credit{color:var(--nl-mute)}
-html body .ink-controls .credit span:first-child{font:400 15px/1 Bangers,sans-serif;letter-spacing:.08em;color:var(--nl-amber)}
-html body .ink-controls .credit a:is(:hover,:focus-visible){color:var(--nl-paper)}
-/* Fields. */
 html body .ink-controls :is(form.signup,.race) input{
-  color:var(--nl-paper);background:var(--nl-char);border:2px solid var(--nl-black);box-shadow:inset 0 0 0 1px #ffb22e55}
-html body .ink-controls :is(form.signup,.race) input:focus{box-shadow:3px 3px 0 var(--nl-amber),inset 0 0 0 1px var(--nl-amber)}
-html body .ink-controls .race input::selection{background:var(--nl-amber);color:var(--nl-char)}
-html body .ink-controls .signup label{color:var(--nl-amber);text-shadow:2px 2px 0 var(--nl-black)}
-/* Results. */
+  color:var(--nl-paper);background:var(--nl-char);border:1px solid var(--nl-thread);box-shadow:none}
+html body .ink-controls :is(form.signup,.race) input:focus{box-shadow:0 0 0 1px var(--nl-amber)}
+html body .ink-controls .race input::selection{background:var(--nl-amber);color:var(--nl-black)}
+html body .ink-controls .signup label{color:var(--nl-amber);text-shadow:none;font-family:Cinzel,serif}
 html body .ink-controls .race .clock time{
-  color:var(--nl-paper);-webkit-text-stroke:2px var(--nl-black);paint-order:stroke fill;
-  text-shadow:4px 4px 0 var(--nl-black),7px 7px 0 var(--nl-mag);letter-spacing:.03em}
-html body .ink-controls .race .place.rank{clip-path:none;color:var(--nl-char);background:var(--nl-amber);border:2px solid var(--nl-black)}
-html body .ink-controls .race .versus.ahead{clip-path:none;color:var(--nl-char);background:var(--nl-teal);border:2px solid var(--nl-black)}
-html body .ink-controls .race li.own{background:var(--nl-amber);color:var(--nl-char)}
-html body .ink-controls .race li.own :is(.rank,.date){color:var(--nl-char)}
-html body .ink-controls .race li.own.would{background:var(--nl-teal)}
-html body .ink-controls .race .prize i{border-radius:0;transform:rotate(45deg) scale(.8);box-shadow:0 0 0 2px var(--nl-black)}
+  color:var(--nl-paper);-webkit-text-stroke:0;paint-order:normal;
+  text-shadow:0 0 .35em #c9924a44;letter-spacing:.04em;font-family:Cinzel,serif}
+html body .ink-controls .race .place.rank{clip-path:none;color:var(--nl-black);background:var(--nl-amber);border:1px solid var(--nl-amber)}
+html body .ink-controls .race .versus.ahead{clip-path:none;color:var(--nl-black);background:#8a9a88;border:1px solid #8a9a88}
+html body .ink-controls .race li.own{background:var(--nl-amber);color:var(--nl-black)}
+html body .ink-controls .race li.own :is(.rank,.date){color:var(--nl-black)}
+html body .ink-controls .race li.own.would{background:#8a9a88}
+html body .ink-controls .race .prize i{border-radius:50%;transform:none;box-shadow:0 0 0 1px var(--nl-black)}
 @media (max-height:575px){
   html body .ink-controls .race .results footer{background:var(--nl-indigo2);box-shadow:0 0 0 8px var(--nl-indigo2)}
 }
-/* Character panel: swatches as cut gems in an ink frame. */
 html body .ink-controls .outfits .swatch{color:var(--nl-paper)}
 html body .ink-controls .outfits .swatch i{
-  border-radius:0;transform:none;
-  clip-path:polygon(25% 0,75% 0,100% 25%,100% 75%,75% 100%,25% 100%,0 75%,0 25%);
-  box-shadow:none;outline:0;
+  border-radius:50%;transform:none;
+  clip-path:none;
+  box-shadow:0 0 0 1px var(--nl-thread);outline:0;
 }
-html body .ink-controls .outfits .swatch[aria-pressed="true"]{background:#ffb22e22;box-shadow:inset 0 0 0 2px var(--nl-amber)}
-html body .ink-controls .outfits .swatch[aria-pressed="true"] i{box-shadow:none}
+html body .ink-controls .outfits .swatch[aria-pressed="true"]{background:#c9924a14;box-shadow:inset 0 0 0 1px var(--nl-amber)}
+html body .ink-controls .outfits .swatch[aria-pressed="true"] i{box-shadow:0 0 0 1px var(--nl-amber)}
 html body .ink-controls .outfits .swatch[aria-pressed="true"] b{color:var(--nl-amber)}
 html body .ink-controls .outfits .swatch .lock{border-radius:0;transform:none;color:var(--nl-amber);background:var(--nl-black)}
-html body .ink-controls .outfits h3{color:var(--nl-teal);font-weight:700;letter-spacing:.14em}
+html body .ink-controls .outfits h3{color:var(--nl-amber2);font-weight:600;letter-spacing:.16em}
 
 /* ---- The strip of controls and the notice ---- */
 html body .ink-controls .cue,html body .ink-controls output{
   clip-path:none;color:var(--nl-paper);
-  background:var(--nl-dots),#121118e8;
-  border:2px solid var(--nl-black);border-left:6px solid var(--nl-amber);
-  box-shadow:4px 4px 0 #07060bcc;
-  font-family:'Chakra Petch',sans-serif;font-weight:600;letter-spacing:.02em;
+  background:#100e18ee;
+  border:1px solid var(--nl-thread);border-left:2px solid var(--nl-amber);
+  box-shadow:none;
+  font-family:'Chakra Petch',sans-serif;font-weight:600;letter-spacing:.04em;
 }
-html body .ink-controls output{border-left-color:var(--nl-mag)}
-html body .ink-controls .cue kbd{background:var(--nl-paper);color:var(--nl-char);border-radius:0;box-shadow:2px 2px 0 var(--nl-amber)}
-html body .ink-controls .cue span:nth-child(3) kbd{background:var(--nl-amber);box-shadow:2px 2px 0 var(--nl-paper)}
+html body .ink-controls output{border-left-color:var(--nl-amber2)}
+html body .ink-controls .cue kbd{background:#1c1833;color:var(--nl-paper);border-radius:2px;box-shadow:none}
+html body .ink-controls .cue span:nth-child(3) kbd{background:var(--nl-amber);color:var(--nl-black);box-shadow:none}
 html body .ink-controls .cue svg{color:var(--nl-amber)}
 
-/* ---- Touch: octagon frames (ink.js), a diamond stick ---- */
+/* ---- Touch ---- */
 html body .ink-controls .play button{color:var(--nl-paper)}
 html body .ink-controls .play button.down{color:var(--nl-amber)}
-html body .ink-controls .down .rim{transform:scale(1.06)}
-html body .ink-controls .pad button.down{filter:drop-shadow(0 0 10px #ffb22ecc)}
+html body .ink-controls .down .rim{transform:scale(1.04)}
+html body .ink-controls .pad button.down{filter:drop-shadow(0 0 8px #c9924a99)}
 html body .ink-controls .stick i{
-  border-radius:0;background:var(--nl-amber);
-  clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);box-shadow:none;
+  border-radius:50%;background:var(--nl-amber);
+  clip-path:none;box-shadow:0 0 8px #c9924a88;
 }
 html body .ink-controls .stick.run{color:var(--nl-amber)}
 
 /* ---- The race HUD ---- */
 html body .ink-route{--paper:var(--nl-paper);--light:var(--nl-amber);--ink:var(--nl-char)}
 html body .ink-route .face{
-  clip-path:none;background:var(--nl-dots),#121118ec;
-  border:3px solid var(--nl-black);box-shadow:5px 5px 0 var(--nl-amber),5px 5px 0 3px var(--nl-black);
+  clip-path:none;background:#100e18e8;
+  border:1px solid var(--nl-thread);box-shadow:0 0 16px #05040a88;
 }
-html body .ink-route time{letter-spacing:.05em;-webkit-text-stroke:1px var(--nl-black);paint-order:stroke fill;text-shadow:2px 2px 0 var(--nl-black)}
-html body .ink-route .leg{letter-spacing:.07em}
-html body .ink-route .total{font:400 17px/1 Bangers,sans-serif;color:var(--nl-teal);letter-spacing:.05em}
-html body .ink-route .note{clip-path:none;margin:8px 0 0 6px;background:var(--nl-amber);color:var(--nl-char);
-  border:2px solid var(--nl-black);box-shadow:3px 3px 0 var(--nl-black);font-weight:700;transform:skewX(-6deg)}
-html body .ink-route .split{clip-path:none;border:2px solid var(--nl-black);box-shadow:3px 3px 0 var(--nl-black);color:var(--nl-char)}
+html body .ink-route time{letter-spacing:.08em;-webkit-text-stroke:0;text-shadow:0 0 .35em #c9924a44;font-family:Cinzel,serif}
+html body .ink-route .leg{letter-spacing:.1em;font-family:'Chakra Petch',sans-serif}
+html body .ink-route .total{font:600 13px/1 'Chakra Petch',sans-serif;color:var(--nl-amber2);letter-spacing:.08em}
+html body .ink-route .note{clip-path:none;margin:8px 0 0 0;background:#100e18ee;color:var(--nl-amber);
+  border:1px solid var(--nl-thread);box-shadow:none;font-weight:600;transform:none}
+html body .ink-route .split{clip-path:none;border:1px solid var(--nl-thread);box-shadow:none;color:var(--nl-paper);background:#100e18ee}
 html body .ink-route .split.behind{color:var(--nl-paper)}
 html body .ink-route .range{
-  clip-path:none;background:#121118e8;border:2px solid var(--nl-black);
-  box-shadow:3px 3px 0 var(--nl-teal);letter-spacing:.06em;font-size:22px;
+  clip-path:none;background:#100e18e8;border:1px solid var(--nl-thread);
+  box-shadow:none;letter-spacing:.08em;font-size:18px;color:var(--nl-paper);
 }
-/* The start banner: NIGHTLOOM on an indigo halftone panel, tagline in amber. */
-html body .ink-route .hint{transform:translateX(-50%) rotate(-1.5deg)}
-@keyframes ink-hint{from{opacity:0;transform:translateX(-50%) translateY(10px) rotate(-1.5deg) scale(.94)}}
+html body .ink-route .hint{transform:translateX(-50%)}
 html body .ink-route .hint .city{
   clip-path:none;
-  padding:12px 34px 8px;
-  font-size:clamp(48px,10vmin,92px);
-  letter-spacing:.06em;
+  padding:14px 28px 6px;
+  font-family:Cinzel,serif;
+  font-size:clamp(36px,8vmin,72px);
+  letter-spacing:.18em;
   color:var(--nl-amber);
-  -webkit-text-stroke:2px var(--nl-black);paint-order:stroke fill;
-  text-shadow:4px 4px 0 var(--nl-black),7px 7px 0 #38c9b466;
-  background:var(--nl-panel);
-  border:3px solid var(--nl-black);
-  box-shadow:8px 8px 0 var(--nl-mag),8px 8px 0 3px var(--nl-black);
+  -webkit-text-stroke:0;
+  text-shadow:0 0 .5em #c9924a77;
+  background:transparent;
+  border:0;
+  box-shadow:none;
+  animation:nl-breathe 5s ease-in-out infinite;
 }
 html body .ink-route .hint .line{
-  clip-path:none;margin-top:-8px;
-  padding:7px 16px 6px;
-  font:700 clamp(13px,1.9vmin,17px)/1.1 'Chakra Petch',sans-serif;letter-spacing:.12em;
-  color:var(--nl-char);background:var(--nl-amber);
-  border:2px solid var(--nl-black);box-shadow:3px 3px 0 var(--nl-black);
-  transform:rotate(2deg);
+  clip-path:none;margin-top:0;
+  padding:6px 14px 7px;
+  font:600 clamp(11px,1.7vmin,15px)/1.2 'Chakra Petch',sans-serif;letter-spacing:.18em;
+  color:var(--nl-amber);background:#100e18d8;
+  border:1px solid var(--nl-thread);box-shadow:none;
+  transform:none;
 }
 html body .ink-route .hint .where{
   margin-top:8px;padding:3px 10px;
-  font:700 12px/1.2 'Chakra Petch',sans-serif;letter-spacing:.2em;
-  color:var(--nl-teal);background:#121118d8;border:1px solid var(--nl-black);
+  font:600 11px/1.2 'Chakra Petch',sans-serif;letter-spacing:.2em;
+  color:var(--nl-mute);background:#100e18cc;border:1px solid var(--nl-thread);
 }
 html body .ink-route .hint .where:empty{display:none}
-/* Minimap: an octagon (minimap.js) with an offset amber print shadow. */
-html body .ink-route .map{border-radius:0;filter:drop-shadow(4px 4px 0 var(--nl-amber)) drop-shadow(2px 2px 0 var(--nl-black))}
+html body .ink-route .map{border-radius:50%;filter:drop-shadow(0 0 6px #c9924a55)}
 
-/* ---- City switch and the live count (live.js) ---- */
+/* ---- City switch and the live count ---- */
 html body :is(.ink-city,.ink-live) .chip{
-  border-radius:0;background:var(--nl-dots),#121118e8;
-  border:2px solid var(--nl-black);box-shadow:3px 3px 0 var(--nl-amber);
-  font-family:Bangers,sans-serif;letter-spacing:.08em;color:var(--nl-paper);
+  border-radius:2px;background:#100e18ee;
+  border:1px solid var(--nl-thread);box-shadow:none;
+  font-family:'Chakra Petch',sans-serif;letter-spacing:.08em;color:var(--nl-paper);
+  min-height:44px;
 }
-html body .ink-city .menu{border-radius:0;background:var(--nl-panel);border:2px solid var(--nl-black);box-shadow:4px 4px 0 var(--nl-amber)}
-html body .ink-city .menu button{border-radius:0;font-family:Bangers,sans-serif;letter-spacing:.08em}
+html body .ink-city .menu{border-radius:2px;background:var(--nl-panel);border:1px solid var(--nl-amber);box-shadow:0 0 18px #05040a}
+html body .ink-city .menu button{border-radius:0;font-family:'Chakra Petch',sans-serif;letter-spacing:.08em;min-height:44px}
 html body .ink-city .chip svg{fill:var(--nl-amber)}
 
-/* ---- Comic pop-ups (comic.js): lettered in a burst ---- */
+/* ---- Swing words: a quiet amber line, not a burst ---- */
 html body #loom-pops .pop{
-  color:var(--nl-mag);
-  -webkit-text-stroke:.07em var(--nl-black);paint-order:stroke fill;
-  text-shadow:.06em .06em 0 var(--nl-black);
-  background:radial-gradient(circle,#07060b33 1.2px,transparent 1.6px) 0 0/6px 6px,#f3ead8;
-  clip-path:polygon(0 18%,14% 14%,8% 0,26% 10%,40% 0,50% 12%,66% 2%,72% 16%,92% 6%,86% 26%,100% 34%,90% 50%,100% 66%,86% 72%,94% 94%,72% 84%,62% 100%,50% 86%,34% 100%,28% 84%,6% 94%,12% 72%,0 60%,10% 46%);
-  padding:.55em .9em .45em;
+  color:var(--nl-amber);
+  -webkit-text-stroke:0;
+  text-shadow:0 0 .55em #c9924a88;
+  background:transparent;
+  clip-path:none;
+  padding:.2em .4em;
+  font-family:Cinzel,serif;
 }
-html body #loom-pops .pop.cool{color:var(--nl-teal);background:radial-gradient(circle,#07060b33 1.2px,transparent 1.6px) 0 0/6px 6px,var(--nl-amber2)}
-html body .ink-controls .actions button{font-size:14px;letter-spacing:.02em}
-html body .ink-controls .actions[data-n="3"] button{font-size:12.5px}
+html body #loom-pops .pop.cool{color:var(--nl-amber2);background:transparent}
+html body .ink-controls .actions button{font-size:13px;letter-spacing:.08em}
+html body .ink-controls .actions[data-n="3"] button{font-size:12px}

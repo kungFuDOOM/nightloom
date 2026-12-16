@@ -41,7 +41,7 @@ export function firmament(ctx,sky){
         float lit=smoothstep(-.09,.12,dot(sphere,sun));
         float bands=sin(1620.*dl.x+3070.*dl.y)*.023+cos(892.*dl.z-1051.*dl.y)*.037;
         float face=(1.-smoothstep(.017,.0187,dist))*(.115+(.89+bands)*lit);
-        return vec3(.449,.638,.96)*(glow+light*.72)+vec3(1.18,1.12,1.04)*face;
+        return vec3(.22,.32,.55)*(glow+light*.45)+vec3(.62,.6,.55)*face;
       }
       void main(){
         vec3 ray=normalize(direction);
@@ -70,11 +70,13 @@ export function firmament(ctx,sky){
         air=mix(air,zenith,smoothstep(.817,1.445,height));
         float clouds=(mix(cloud,dot(direct,vec3(.31,.56,.13)),west)-.45)*(1.-smoothstep(.54,1.05,height));
         float nightPhase=max(0.,glowDir);
-        vec3 evening=mix(vec3(.214,.314,.572)+vec3(.279,.103,.052)*pow(nightPhase,4.),vec3(.025,.071,.203),smoothstep(-.055,.413,height));
-        evening+=vec3(.222,.166,.287)*clouds*(1.-.71*h);
-        evening+=vec3(.116,.049,.101)*back.r*back.r*(1.-h)*(1.-west);
-        evening+=vec3(.068,.005,.082)*smoothstep(-.8,.87,east.x)*(1.-h);
-        evening-=vec3(.064,.043,0.)*smoothstep(.045,.23,height)*(1.-h);
+        // Full night is near-black indigo, with a thin amber stain on the
+        // horizon. Dusk (night = 0) still paints the sunset above.
+        vec3 evening=mix(vec3(.07,.08,.18)+vec3(.09,.04,.015)*pow(nightPhase,4.),vec3(.008,.016,.05),smoothstep(-.02,.55,height));
+        evening+=vec3(.06,.04,.1)*clouds*(1.-.85*h);
+        evening+=vec3(.05,.02,.04)*back.r*back.r*(1.-h)*(1.-west);
+        evening+=vec3(.03,.008,.04)*smoothstep(-.8,.87,east.x)*(1.-h);
+        evening-=vec3(.02,.015,0.)*smoothstep(.045,.23,height)*(1.-h);
         if(night>.001)evening+=twilight(ray,height);
 
         // A narrow peach wash still catches the underside of the cloud bank.

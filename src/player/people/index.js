@@ -5,7 +5,7 @@
 // own outfit), for the Character panel and its menu entry. `outfit` is the
 // one they wear until the player picks another.
 export const people = [
-  {id:'rook', picture:new URL('../../../art/people/rook.webp',import.meta.url).href, name:'Rook', outfit:'loom'},
+  {id:'rook', picture:new URL('../../../art/people/rook.webp',import.meta.url).href, name:'Rafi', outfit:'loom'},
   {id:'tam', picture:new URL('../../../art/people/tam.webp',import.meta.url).href, name:'Tam', outfit:'tide', look:()=>import('./tam.js').then(m=>m.look)},
   {id:'nia', picture:new URL('../../../art/people/nia.webp',import.meta.url).href, name:'Nia', outfit:'chalk', look:()=>import('./nia.js').then(m=>m.look)},
   {id:'kai', picture:new URL('../../../art/people/kai.webp',import.meta.url).href, name:'Kai', outfit:'moss', look:()=>import('./kai.js').then(m=>m.look)},
