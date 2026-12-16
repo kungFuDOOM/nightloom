@@ -4,7 +4,7 @@
 // and Get Updates with the author's line. The controls are shown on the
 // screen at the start, not here. Plain markup, kept apart from the page so
 // it can be read and tested.
-import { icon, credit } from './ink.js'
+import { icon } from './ink.js'
 
 export const key = text => '<kbd>'+text+'</kbd>'
 const button = (action, label, glyph, code='') => `
@@ -76,6 +76,5 @@ export function markup({signup=false, state={}, device={}, mode='keys'}={}) {
         <div class="settings" role="group" aria-label="Settings">
           ${SETTINGS.map(entry=>setting(entry,state,device,mode)).join('\n          ')}
         </div>
-        ${signup ? '<div class="news"></div>' : ''}
-        ${credit}`
+        ${signup ? '<div class="news"></div>' : ''}`
 }

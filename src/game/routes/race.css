@@ -10,7 +10,6 @@
 }
 .ink-controls .race section:not([hidden]) {display:flex;flex-direction:column;gap:10px;min-height:0;flex:1 1 auto}
 .ink-controls .race section>* {flex:none}
-.ink-controls .race .credit {flex:none}
 .ink-controls .race .unsent {display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;color:#cbc5e3}
 .ink-controls .race .unsent[hidden] {display:none}
 .ink-controls .race .offer {min-height:40px;padding:0 12px;color:var(--sheet);background:var(--ink);
@@ -202,11 +201,10 @@
   .ink-controls .race li {grid-template-columns:30px 1fr auto 46px;gap:6px}
 }
 /* Short screens. The time, the rank, the name with Change and both buttons
-   always show. What gives way first is the credit, then the rows around the
-   player, then spacing and type. If the card still overflows, its body
-   scrolls and the buttons stay pinned at the foot of it. */
+   always show. What gives way first is the rows around the player, then
+   spacing and type. If the card still overflows, its body scrolls and the
+   buttons stay pinned at the foot of it. */
 @media (max-height:575px) {
-  .ink-controls .race .credit {display:none}
   .ink-controls .race .results footer {position:sticky;bottom:0;z-index:1;background:var(--sheet);box-shadow:0 0 0 8px var(--sheet)}
   .ink-controls .race .list {height:auto;flex:1 1 auto;min-height:64px}
   .ink-controls .race .board {gap:7px}

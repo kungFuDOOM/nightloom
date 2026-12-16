@@ -21,13 +21,6 @@ const marks = {
   pulse: '<path class="line" d="M8 3h8v18H8zM4 8v8M20 8v8"/>',
   still: '<path class="line" d="M8 3h8v18H8zM3 3l18 18"/>'
 }
-// The author's line at the foot of the pause menu and the race card, with
-// the game's source beside it.
-export const credit = '<small class="credit">'+
-  '<span>NIGHTLOOM</span>'+
-  '<span class="dot" aria-hidden="true">·</span>'+
-  '<a href="https://github.com/earthtojake/2.5d" target="_blank" rel="noopener">Based on 2.5d by Jake Fitzgerald (earthtojake), MIT</a></small>'
-
 export const icon = name => '<svg aria-hidden="true" viewBox="0 0 24 24">'+marks[name]+'</svg>'
 
 // The frame of a touch button: a thin amber thread around a dark well.

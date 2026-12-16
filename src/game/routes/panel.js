@@ -3,7 +3,7 @@
 // A finished run goes on the board by itself under the player's name; the
 // card gives the time, the rank and the name, which can be changed in place.
 import './race.css'
-import { icon, credit } from '../input/ink.js'
+import { icon } from '../input/ink.js'
 import { course } from './chosen.js'
 import { time } from './hud.js'
 import { check, reasons, suggest, tidy, longest, plain } from './names.js'
@@ -87,8 +87,7 @@ const markup = title => `
       <button type="button" class="change">Change</button>
       <button type="submit" class="keep" hidden>Save</button>
     </form>
-  </section>
-  ${credit}`
+  </section>`
 
 const stale = 'The game has been updated. Reload the page to race for the board. This time is saved on this device.'
 const unreachable = 'Couldn’t reach the leaderboard. Try again'

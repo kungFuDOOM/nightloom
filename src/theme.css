@@ -117,9 +117,6 @@ html body .ink-controls .settings .switch[aria-pressed="false"]{color:var(--nl-m
 html body .ink-controls .settings .switch[aria-pressed="false"] svg{
   color:var(--nl-mute);background:#241f38;box-shadow:none;opacity:1}
 html body .ink-controls .settings .switch[aria-pressed="false"] b{color:var(--nl-mute)}
-html body .ink-controls .credit a,html body .ink-controls .credit{color:var(--nl-mute)}
-html body .ink-controls .credit span:first-child{font:600 12px/1 Cinzel,serif;letter-spacing:.14em;color:var(--nl-amber)}
-html body .ink-controls .credit a:is(:hover,:focus-visible){color:var(--nl-paper)}
 html body .ink-controls :is(form.signup,.race) input{
   color:var(--nl-paper);background:var(--nl-char);border:1px solid var(--nl-thread);box-shadow:none}
 html body .ink-controls :is(form.signup,.race) input:focus{box-shadow:0 0 0 1px var(--nl-amber)}

@@ -20,7 +20,9 @@ test('the card reads: Resume, the actions, the settings, then Get Updates',()=>{
   assert(at('<header>') < at('class="actions"'))
   assert(at('class="actions"') < at('class="settings"'))
   assert(at('class="settings"') < at('class="news"'))
-  assert(at('class="news"') < at('class="credit"'))
+  assert(!html.includes('class="credit"'))
+  assert(!html.includes('Based on 2.5d'))
+  assert(!html.includes('Jake Fitzgerald'))
   // Restart and the Leaderboard are alike, with their keys.
   const actions = between(html,'class="actions"','class="settings"')
   assert.match(actions,/data-do="reset"[^>]*aria-keyshortcuts="R"[\s\S]*<span>Restart<\/span><kbd>R<\/kbd>/)
@@ -58,7 +60,7 @@ test('a setting is one entry in the list',()=>{
   SETTINGS.push(entry)
   try {
     const card = markup({state:{test:true}})
-    assert.match(between(card,'class="settings"','class="credit"'),/<button data-do="toggleTest" type="button" class="switch" aria-pressed="true" aria-label="Test">/)
+    assert.match(card.slice(card.indexOf('class="settings"')),/<button data-do="toggleTest" type="button" class="switch" aria-pressed="true" aria-label="Test">/)
     // Shown to one kind of player: one more field.
     entry.only = ['controller']
     assert.match(markup({state:{}, mode:'keys'}),/data-do="toggleTest"[^>]* hidden>/)
@@ -127,16 +129,10 @@ test('the menu lists no controls: they are on the strip at the start',()=>{
   assert.doesNotMatch(css,/\.ink-controls \.(guide|extra|more)\b/)
 })
 
-test('the credit ends the card: NIGHTLOOM, based on 2.5d (MIT)',()=>{
-  const line = html.slice(html.indexOf('class="credit"'))
-  const links = [...line.matchAll(/<a ([^>]*)>([^<]+)<\/a>/g)].map(([,attrs,text])=>[attrs.match(/href="([^"]+)"/)[1],text,attrs])
-  assert.deepEqual(links.map(([href,text])=>[href,text]),
-    [['https://github.com/earthtojake/2.5d','Based on 2.5d by Jake Fitzgerald (earthtojake), MIT']])
-  // Each opens apart from the game, without a hold on it.
-  for (const [,,attrs] of links) assert.match(attrs,/target="_blank" rel="noopener"/)
-  // The mark between them is not read out.
-  assert.match(line,/<span class="dot" aria-hidden="true">·<\/span>/)
-  // One line that wraps whole, and a finger's reach above and below each link.
-  assert.match(css,/\.ink-controls \.credit \{[^}]*display:flex;flex-wrap:wrap/)
-  assert.match(css,/\.ink-controls \.credit a \{[^}]*margin:-8px 0;padding:12px 8px/)
+test('the pause card shows no attribution line',()=>{
+  assert(!html.includes('class="credit"'))
+  assert(!html.includes('Based on 2.5d'))
+  assert(!html.includes('Jake Fitzgerald'))
+  assert(!html.includes('earthtojake/2.5d'))
+  assert.doesNotMatch(css,/\.ink-controls \.credit\b/)
 })
